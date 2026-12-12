@@ -32,11 +32,11 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 18 sources reviewed at metadata/abstract level |
 | Source-level evidence rules | [`docs/RESEARCH-ATLAS.md`](docs/RESEARCH-ATLAS.md) | Defined; ongoing review required |
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
-| Browser reception and initial demonstrations | [`app/`](app/) | Built; runtime browser listening not independently qualified |
+| Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
-| Scientific observation notes + conventional changelog | [`reports/`](reports/) | OBS-0001 prepared |
+| Scientific observation notes + conventional changelog | [`reports/`](reports/) | OBS-0001 through OBS-0003 prepared |
 | OMP handover | [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) | Ready |
-| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation; deployment requires your repo |
+| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation passed; Pages deployment verified for `app/` |
 
 ## Core research distinction
 
@@ -75,7 +75,7 @@ The website contains no CDN dependencies, account sign-in, remote font loading o
 
 The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
 
-**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). The integrity workflow passed; the Pages workflow needs GitHub Pages enabled under Settings → Pages → Source: **GitHub Actions**. **No public site has yet been verified.** See [OBS-0002](reports/observations/OBS-0002.md).
+**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). GitHub Pages is enabled for GitHub Actions. Deployment run [48974958003](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) passed for `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`; [`https://geeboh.github.io/LIMEN/`](https://geeboh.github.io/LIMEN/) returned HTTP 200. The earlier setup failure remains documented in [OBS-0002](reports/observations/OBS-0002.md). Browser smoke and limits are recorded in [OBS-0003](reports/observations/OBS-0003.md).
 
 ---
 

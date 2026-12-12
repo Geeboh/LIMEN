@@ -198,6 +198,28 @@
       "reviewed": "2026-12-12",
       "verification": "metadata_or_abstract_checked",
       "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-019",
+      "authors": "Banica & Schwarzkopf (2016)",
+      "title": "Induction of Kanizsa Contours Requires Awareness of the Inducing Context",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0161177",
+      "doi": "10.1371/journal.pone.0161177",
+      "kind": "primary",
+      "reviewed": "2026-12-13",
+      "verification": "full_text_checked",
+      "limits": "Two experiments on awareness and Kanizsa-contour judgments under specific masking and training conditions; not a universal test of contour completion or evidence for LIMEN composition."
+    },
+    {
+      "id": "SRC-020",
+      "authors": "Körding, Beierholm, Ma, Quartz, Tenenbaum & Shams (2007)",
+      "title": "Causal Inference in Multisensory Perception",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000943",
+      "doi": "10.1371/journal.pone.0000943",
+      "kind": "primary",
+      "reviewed": "2026-12-13",
+      "verification": "full_text_checked",
+      "limits": "Spatial audiovisual localization and common-versus-independent-cause model fits in specific experiments; one analysis reuses prior data. Does not validate causal-inference claims across tasks or establish any LIMEN composition."
     }
   ]
 }

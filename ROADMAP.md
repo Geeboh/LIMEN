@@ -4,7 +4,7 @@ The project is a research programme. The status **planned** must not be promoted
 
 | Milestone | Scope | Acceptance evidence | Status |
 | --- | --- | --- | --- |
-| **M0** | Bootstrap, manifesto, gallery, initial apparatus, source inventory, observation protocol | ZIP passes static validation; files can be inspected | **Packaged; local validation pending** |
+| **M0** | Bootstrap, manifesto, gallery, initial apparatus, source inventory, observation protocol | ZIP passes static validation; files can be inspected | **Package checks, local smoke and Pages deployment verified; human/device qualification pending** |
 | **M1** | Atlas qualification | All P0 entries have checked primary sources, operational definitions and evidence limitations; 20+ carefully reviewed candidate entries | Planned |
 | **M2** | Experiment kernel and reproducibility | Schema-validated stimuli/trials, seeded generations, controls, export/import and version lock; tests | Planned |
 | **M3** | PHONOMA validation | Stereo device matrix, independent listening, phase/spectral tests, observed clarity vs mono; failures included | Planned |

@@ -1,10 +1,10 @@
 # Project State — Administrative Ledger
 
-- As of: **2026-12-12**
+- As of: **2026-12-13**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current artifact: **bootstrap v0.1.0 (committed; Pages pending)**
-- Repository: **https://github.com/Geeboh/LIMEN — bootstrap committed to `main`**
-- Programme phase: **M0 / repository commissioned, static checks passing; Pages and browser qualification pending**
+- Current artifact: **bootstrap v0.1.0; Pages enabled and deployed**
+- Repository: **https://github.com/Geeboh/LIMEN — `main` at assessed revision `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`**
+- Programme phase: **M0 package checks and headless WebKit smoke passed; human and device qualification pending**
 - Architecture decision: **HTML-first, offline-first, transparent experiment controls**
 
 ## Verified within this package
@@ -12,23 +12,21 @@
 - 149 structured seed phenomena across 12 categories.
 - 18 bibliography records with source pages checked at metadata/abstract level; 34 phenomena initially linked to at least one of these references.
 - Portal, PHONOMA legacy educational demonstration and Boundary Lab source files included.
-- Static tests and file checks provided; they must be run after extraction.
-- No external JS, CSS, font or image runtime dependency in the portal.
+- `python3 tools/validate.py`, the Python unit tests, inline JavaScript parsing, and requested local browser smoke checks pass; see OBS-0003 for exact results and limits.
+- Portal runtime uses local assets; no external runtime JavaScript, CSS, fonts, telemetry or upload service was observed.
 
 ## Not verified / not accomplished
 
 - No human perception, hearing or illusion success measured for these experiments.
-- No live browser playback regression run in this package.
-- Repository publication: `main` commit `a5d6755cd734c8fa7b2d392741d43427bcc27ba2` verified. GitHub Actions Facility Integrity passed (run `48974665202`). GitHub Pages deploy failed at `actions/configure-pages@v5` because Pages has not been enabled (run `48974665182`). **No live Pages URL confirmed.**
-- No claim of exhaustive scientific coverage; 115 seed entries still require primary source mapping.
+- Browser qualification is limited to OMP-managed headless WebKit on Linux; no Chromium/Firefox, physical audio device or headphone listening qualification.
+- GitHub Pages is enabled. Deployment run `48974958003` succeeded for `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`; the published URL returned HTTP 200. The earlier failed run `48974665182` remains in OBS-0002.
+- No claim of exhaustive scientific coverage; 115 seed entries remain without linked sources. Eight P0 entries remain abstract-checked at most; P-0035 lacks a linked source, and full methods were not reviewed.
 - No general-purpose inverse perceptual compiler or cognitive workload measurement implemented.
 
 ## Immediately next
 
-1. Verify extracted files and tests in the target environment.
-2. In repository Settings → Pages, set Build and deployment Source to **GitHub Actions**; rerun Pages workflow and verify actual URL.
-3. Perform M1 source-by-source atlas vetting, prioritizing P0/P1 and recording uncertainty.
-4. Browser-test both apparatuses on supported devices and record exact outcomes; local headless Chromium was blocked by policy (`ERR_BLOCKED_BY_ADMINISTRATOR`), not qualified.
-5. Approve and implement M2 experiment schema + persistent calibration with opt-in privacy.
+1. Review P0 primary-source methods and operational definitions; source P-0035 before changing its status.
+2. Qualify local and hosted behavior in supported Chromium and Firefox, then test physical audio hardware without claiming human outcomes.
+3. Review the minimal M2 trial-record proposal before changing either experiment's capture format.
 
-**Management status:** The facility has been declared operational. The experimental claims have not.
+**Management status:** Pages is open. The experimental claims remain unverified.

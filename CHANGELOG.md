@@ -2,6 +2,20 @@
 
 This is the technical release history, distinct from fictional scientific bulletins in `reports/observations/`.
 
+## [Unreleased] — 2026-12-13
+
+### Updated
+- Requalified the deployed Pages site and local file entrypoints; recorded actual browser smoke results, source-review limits and current repository state in OBS-0003.
+- Added an accessible Reception digest for OBS-0003. Updated the README, deployment guide, roadmap and project state with verified Pages status.
+- No experiment implementation, trial schema, bibliography entry or atlas evidence status changed.
+
+### Verification
+- `python3 tools/validate.py`, `python3 -m unittest discover -s tests -v`, Node syntax checks and targeted headless WebKit smoke checks passed after the record was prepared.
+- No participant data, perceptual outcome or physical audio measurement was collected. Chromium/Firefox and human/device listening remain unqualified.
+- Pages run 48974958003 succeeded for assessed revision `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`; no push or deployment of this local documentation change is claimed.
+
+**Paired report:** [OBS-0003](reports/observations/OBS-0003.md) and [Reception digest](app/observations/OBS-0003.html).
+
 ## [0.1.0] — 2026-12-12 (bootstrap committed; Pages not yet deployed)
 
 ### Added
