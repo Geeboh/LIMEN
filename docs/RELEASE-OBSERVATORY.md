@@ -13,9 +13,9 @@ Read [`OFFICE-OF-PUBLIC-REASSURANCE.md`](OFFICE-OF-PUBLIC-REASSURANCE.md) before
 
 ## Release records
 
-- `reports/observations/OBS-0001.md` is the first report; future reports use sequential immutable IDs.
+- `reports/observations/OBS-0001.md` is the bootstrap report; `OBS-0002.md` is the first commissioning incident. Future reports use sequential immutable IDs.
 - `reports/observations/TEMPLATE.md` is the standard copy template.
-- `app/observations/OBS-0001.html` is the browseable digest. Each shipped release needs a page accessible from Reception.
+- `app/observations/OBS-0001.html` and `OBS-0002.html` are browseable digests. Each shipped release needs a page accessible from Reception.
 - `CHANGELOG.md` is the conventional technical ledger.
 - `PROJECT_STATE.md` and roadmap milestones must reflect actual release readiness.
 - When published, record the Git tag, commit SHA, packaged artifacts and SHA-256 hashes. No fabricated SHA or release link.

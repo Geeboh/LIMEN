@@ -56,7 +56,7 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 - **Perceptual Compiler (future):** searches for stimuli that make a target percept more likely for a particular calibrated listener.
 - **Experience Composer (future):** combines tested primitives and interaction operators while preserving honest evidence labels.
 
-### Initial release
+### Initial release and commissioning
 
 [`reports/observations/OBS-0001.md`](reports/observations/OBS-0001.md) is written as a departmental Observation Report. [`CHANGELOG.md`](CHANGELOG.md) tracks the actual modifications. The difference between these documents is deliberate: creative narration is never allowed to replace technical evidence.
 
@@ -75,7 +75,7 @@ The website contains no CDN dependencies, account sign-in, remote font loading o
 
 The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
 
-**Repository status:** [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) was commissioned on 2026-12-12. This kit was prepared separately; verify the exact publication commit before treating any hosted deployment as live.
+**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). The integrity workflow passed; the Pages workflow needs GitHub Pages enabled under Settings → Pages → Source: **GitHub Actions**. **No public site has yet been verified.** See [OBS-0002](reports/observations/OBS-0002.md).
 
 ---
 

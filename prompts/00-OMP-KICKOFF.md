@@ -36,7 +36,7 @@ LIMEN studies and composes differences among physical stimulus, expectation, rep
 
 **T4 — Release Observatory:** write or amend one accurate Observation Report and `CHANGELOG.md` describing actual changes, tests, limitations and outstanding anomalies. Any comedic language must be labelled narrative; scientific observations must be literal.
 
-**T5 — Publication readiness:** check GitHub Pages workflow, README banner, source licensing, privacy/security and static-only site footprint. When and only when the target repository is known and the user authorized publication, commit and push on the intended branch. Report exact commit SHA and actual Pages status; never fabricate deployment success.
+**T5 — Pages enablement and publication readiness:** check GitHub Pages workflow, README banner, source licensing, privacy/security and static-only site footprint. Bootstrap code is already on `main`. Verify Pages is enabled before treating any URL as live. `actions/configure-pages@v5` initially failed due to missing Pages enablement; no admin API workaround is authorized. The repository owner can enable Pages through Settings → Pages → GitHub Actions. Commit only measured remediation changes on the intended branch. Report exact commit SHA and actual Pages status; never fabricate deployment success.
 
 ### Engineering operating rules
 

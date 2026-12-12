@@ -2,7 +2,7 @@
 
 This is the technical release history, distinct from fictional scientific bulletins in `reports/observations/`.
 
-## [0.1.0] — 2026-12-12 (bootstrap prepared, not deployed)
+## [0.1.0] — 2026-12-12 (bootstrap committed; Pages not yet deployed)
 
 ### Added
 - Independent LIMEN project charter, standards and incremental roadmap.
@@ -14,7 +14,13 @@ This is the technical release history, distinct from fictional scientific bullet
 
 ### Qualified caveats
 - No participant data or independently measured perceptual results.
-- No GitHub publication or browser runtime certification.
+- GitHub repository committed; site deployment not confirmed (Pages setup not enabled). No browser runtime certification.
 - 115 candidate atlas items still require primary-source linkage.
 
 **Paired report:** [OBS-0001](reports/observations/OBS-0001.md).
+
+### Commissioning observation — 2026-12-12
+- Published 52 starter files to `Geeboh/LIMEN` (`a5d6755cd734c8fa7b2d392741d43427bcc27ba2`).
+- GitHub Actions integrity workflow passed; Pages workflow failed because the repository has not yet enabled Pages as a GitHub Actions deployment source.
+- Browser navigation and audio playback are NOT QUALIFIED in the current test environment.
+- Recorded this failure without altering the declared experimental outcomes. See [OBS-0002](reports/observations/OBS-0002.md).

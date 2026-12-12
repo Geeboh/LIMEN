@@ -39,8 +39,15 @@ class TestFoundations(unittest.TestCase):
             self.assertNotRegex(html,r'<script\s[^>]*src=["\']https?://',p.name)
     def test_links_in_index(self):
         html=(ROOT/'app/index.html').read_text()
-        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html'):
+        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html'):
             self.assertIn('href="'+path+'"',html)
+    def test_commissioning_notice_is_candid(self):
+        report=(ROOT/'reports/observations/OBS-0002.md').read_text()
+        self.assertIn('NOT DEPLOYED', report)
+        self.assertIn('Public Reassurance', report)
+        self.assertIn('NO HUMAN DATA', report)
+        self.assertIn('actions/configure-pages@v5', report)
+
     def test_release_record(self):
         self.assertIn('Scientific observations',(ROOT/'reports/observations/OBS-0001.md').read_text())
         self.assertIn('0.1.0',(ROOT/'CHANGELOG.md').read_text())

@@ -27,8 +27,8 @@ python3 -m http.server 8765 --directory app --bind 0.0.0.0
 This package includes `.github/workflows/pages.yml`. To deploy:
 
 1. Use the commissioned [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) repository; ensure these files are at the repository root.
-2. In GitHub repository Settings → Pages, set **Source: GitHub Actions**.
-3. Push a commit to `main`. The workflow validates the project and publishes only `app/`.
+2. In GitHub repository Settings → Pages, under **Build and deployment**, set **Source: GitHub Actions**. This initial step is currently outstanding: the first Pages run failed at `actions/configure-pages@v5` because the site was not enabled.
+3. Push a commit to `main` or rerun the existing **Publish reception to GitHub Pages** workflow after enabling Pages. It validates the project and publishes only `app/`.
 4. Inspect the run result for the actual Pages URL; do not assume a URL exists until publication succeeds.
 
 The workflow uses no custom secrets and no paid service. For private repositories, publication policies depend on GitHub plan/settings.
