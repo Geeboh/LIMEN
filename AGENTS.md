@@ -19,10 +19,10 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 2. Break changes into small, testable tasks and keep `PROJECT_STATE.md` current.
 3. Run `python3 tools/validate.py` and `python3 -m unittest discover -s tests -v`.
 4. Check JavaScript parse (`node --check`) where Node is installed; perform real browser tests and note if unavailable.
-5. A release needs `reports/observations/OBS-xxxx.md` + `CHANGELOG.md`. Both speak in the same departmental voice with a clearly attributed interjection from the Department of Public Reassurance. Keep evidence, results and limitations exact; avoid theatrical genre labels in headings.
+5. LIMEN Research publishes independently authored, ecstatic and ethically rigorous `OBS-####` dispatches. The Department of Public Reassurance publishes its own later `PR-####` notices. These are distinct publication streams, NOT one author changing voice. The Changelog records exact changes and an attributed PR interjection only when PR actually publishes (otherwise `Awaiting Public Reassurance`). Preserve evidence and remove genre labels from headings.
 6. GitHub Pages must publish `app/` only, after repository-specific Pages configuration. Validate the built site at the deployed base path.
 7. Preserve the canonical artwork and signage. Do not modify images or the user's approved text without asking unless directly requested.
 
 ## Departmental voice
 
-Use inventive administrative language in navigation and prose; keep engineering content explicit, auditable and precise. See `docs/INSTITUTIONAL-STYLE.md`.
+LIMEN Research uses exuberant childlike scientific wonder and genuine ethical diligence. The separate Department of Public Reassurance responds in anxious professional prose. Read `docs/INSTITUTIONAL-STYLE.md`, `docs/RELEASE-OBSERVATORY.md`, and `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`; all exact engineering results must remain auditable.

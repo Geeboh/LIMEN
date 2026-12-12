@@ -34,7 +34,7 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
 | Browser reception and initial demonstrations | [`app/`](app/) | Built; runtime browser listening not independently qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
-| Scientific Observation Reports + departmental Changelog | [`reports/`](reports/) | OBS-0001 prepared |
+| Independent Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Two publication desks, one evidence record |
 | OMP handover | [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) | Ready |
 | Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation; deployment requires your repo |
 
@@ -58,7 +58,7 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 
 ### Initial release and commissioning
 
-[`reports/observations/OBS-0001.md`](reports/observations/OBS-0001.md) is written as a departmental Observation Report. [`CHANGELOG.md`](CHANGELOG.md) tracks the actual modifications. Both documents use the same institutional voice, with clear interruptions from the Department of Public Reassurance. Creative narration never replaces technical evidence.
+[`reports/observations/OBS-0001.md`](reports/observations/OBS-0001.md) is written as a departmental Observation Report. [`CHANGELOG.md`](CHANGELOG.md) tracks the actual modifications. LIMEN Research publishes exuberant and earnestly ethical [Research Dispatches](reports/observations/). The **separate** [Department of Public Reassurance](reports/reassurance/) issues corrective correspondence after discovering what Research has already announced. The shared [Changelog](CHANGELOG.md) retains technical truth and cross-references both departments. These are different authors, not a single narrator changing tone.
 
 ## Build and validate
 

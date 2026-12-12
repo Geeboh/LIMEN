@@ -4,6 +4,13 @@
 
 ## [Unreleased] — The Explanatory Labels Have Been Reassigned (2026-12-13)
 
+### LIMEN Research dispatch · OBS-0004 — WE'VE INVENTED ANOTHER DEPARTMENT!
+- Research established independent OBS dispatches and separate numbered Public Reassurance correspondence, each with its own authorship and public reading room.
+- The exact experimental evidence, release versions, tests, and negative findings remain inspectable.
+- Read the [Research dispatch OBS-0004](reports/observations/OBS-0004.md).
+
+**Department of Public Reassurance:** Awaiting response. This does not indicate any scheduled or background work.
+
 ### Apparatus alterations
 - Adopted one institutional voice for Observation Reports, report templates, release instructions, and the Changelog.
 - Removed theatrical genre labels from report headings; the Evidence Docket retains real test results, limitations, and exact source references.

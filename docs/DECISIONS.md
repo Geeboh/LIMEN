@@ -20,3 +20,6 @@ Date: 2026-12-12. Reception hero uses user-directed cool gray-green office-like 
 
 ## D-007 — One department, one voice; explanatory labels retired
 Date: 2026-12-13. Observation Reports, public digests and the Changelog use the same fictional institutional tone without section labels announcing genres. The Department of Public Reassurance interrupts clearly by name. Evidence Dockets and versioned test results remain literal, specific and auditable.
+
+## D-008 — Two publishers, distinct authors, one evidence record
+Date: 2026-12-13. This supersedes D-007's implied single narrative voice but retains removal of genre headings. LIMEN Research independently issues boundlessly enthusiastic, ethically rigorous OBS dispatches. The Department of Public Reassurance independently issues PR notices after observing Research's published work. CHANGELOG.md cross-links both and maintains exact engineering/test truth. No invented delays, background work or findings.
