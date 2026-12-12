@@ -28,7 +28,7 @@ check(all(x.get('source_ids') is not None for x in entries),'Registry source met
 check(all(all(s in source_ids for s in x['source_ids']) for x in entries),'Experiment registry source IDs valid')
 check(all((ROOT/x['entry']).is_file() for x in entries if x['entry']),'Registry entrypoint files exist')
 app=ROOT/'app'
-for rel in ('index.html','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0004.html'):
+for rel in ('index.html','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0004.html','reassurance/PR-0001.html'):
     check((app/rel).is_file(),f'Site asset {rel}')
 portal=(app/'index.html').read_text(encoding='utf-8')
 for phrase in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES'):

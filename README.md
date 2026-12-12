@@ -58,7 +58,7 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 
 ### Initial release and commissioning
 
-[`reports/observations/OBS-0001.md`](reports/observations/OBS-0001.md) is written as a departmental Observation Report. [`CHANGELOG.md`](CHANGELOG.md) tracks the actual modifications. LIMEN Research publishes exuberant and earnestly ethical [Research Dispatches](reports/observations/). The **separate** [Department of Public Reassurance](reports/reassurance/) issues corrective correspondence after discovering what Research has already announced. The shared [Changelog](CHANGELOG.md) retains technical truth and cross-references both departments. These are different authors, not a single narrator changing tone.
+[`reports/observations/OBS-0001.md`](reports/observations/OBS-0001.md) is written as a departmental Observation Report. [`CHANGELOG.md`](CHANGELOG.md) tracks the actual modifications. LIMEN Research publishes exuberant and earnestly ethical [Research Dispatches](reports/observations/). The **separate** [Department of Public Reassurance](reports/reassurance/) issues corrective correspondence after discovering what Research has already announced; see [PR-0001](reports/reassurance/PR-0001.md) in response to [OBS-0004](reports/observations/OBS-0004.md). The shared [Changelog](CHANGELOG.md) retains technical truth and cross-references both departments. These are different authors, not a single narrator changing tone.
 
 ## Build and validate
 

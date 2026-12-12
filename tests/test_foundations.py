@@ -39,7 +39,7 @@ class TestFoundations(unittest.TestCase):
             self.assertNotRegex(html,r'<script\s[^>]*src=["\']https?://',p.name)
     def test_links_in_index(self):
         html=(ROOT/'app/index.html').read_text()
-        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0004.html'):
+        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0004.html','reassurance/PR-0001.html'):
             self.assertIn('href="'+path+'"',html)
     def test_independent_dept_publication_contract(self):
         research=(ROOT/'reports/observations/OBS-0004.md').read_text(encoding='utf-8')
@@ -49,6 +49,11 @@ class TestFoundations(unittest.TestCase):
         self.assertIn('PR-####',policy)
         self.assertIn('Awaiting Public Reassurance',policy)
         self.assertTrue((ROOT/'reports/reassurance/TEMPLATE.md').is_file())
+        note=(ROOT/'reports/reassurance/PR-0001.md').read_text(encoding='utf-8')
+        self.assertIn('OBS-0004',note)
+        self.assertIn('NO HUMAN DATA',note)
+        changelog=(ROOT/'CHANGELOG.md').read_text(encoding='utf-8')
+        self.assertIn('PR-0001',changelog)
 
     def test_commissioning_notice_is_candid(self):
         report=(ROOT/'reports/observations/OBS-0002.md').read_text()

@@ -9,7 +9,7 @@
 - The exact experimental evidence, release versions, tests, and negative findings remain inspectable.
 - Read the [Research dispatch OBS-0004](reports/observations/OBS-0004.md).
 
-**Department of Public Reassurance:** Awaiting response. This does not indicate any scheduled or background work.
+**Department of Public Reassurance interjects — [PR-0001](reports/reassurance/PR-0001.md):** We have become aware of Research's proclamation that another department has been invented. We can confirm that separate publication records and linked browser pages have been commissioned. To be clear: software documentation has gained two distinct narrators. No additional humans, corridors or human perceptual effects have been created by this operation. Research is continuing to describe this as a major breakthrough. We do not currently have the authority to prevent them from using exclamation marks.
 
 ### Apparatus alterations
 - Adopted one institutional voice for Observation Reports, report templates, release instructions, and the Changelog.
