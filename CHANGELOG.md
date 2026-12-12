@@ -4,18 +4,25 @@ This is the technical release history, distinct from fictional scientific bullet
 
 ## [Unreleased] — 2026-12-13
 
-### Updated
-- Requalified the deployed Pages site and local file entrypoints; recorded actual browser smoke results, source-review limits and current repository state in OBS-0003.
-- Added an accessible Reception digest for OBS-0003. Updated the README, deployment guide, roadmap and project state with verified Pages status.
-- No experiment implementation, trial schema, bibliography entry or atlas evidence status changed.
+### LIMEN Research dispatch · OBS-0005 — The reception sign is legible
+- Restored the approved WELCOME signage and made atlas full-text status visible and filterable.
+- Added full-text source reviews for P-0035 and P-0082; six other P0 records remain at abstract-check status.
+- Regenerated the atlas browser data and added source-link/status validation.
+- Added a standalone digest and research report. PHONOMA and Boundary Lab implementation files were not changed.
 
-### Verification
-- `python3 tools/validate.py`, `python3 -m unittest discover -s tests -v`, Node syntax checks and targeted headless WebKit smoke checks passed after the record was prepared.
-- No participant data, perceptual outcome or physical audio measurement was collected. Chromium/Firefox and human/device listening remain unqualified.
-- Pages run 48974958003 succeeded for assessed revision `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`; no push or deployment of this local documentation change is claimed.
+**Department of Public Reassurance:** Awaiting response.
 
-**Paired report:** [OBS-0003](reports/observations/OBS-0003.md) and [Reception digest](app/observations/OBS-0003.html).
+### Qualification register
+- Local reception, keyboard focus, atlas filter, PHONOMA and Boundary Lab page loads were checked in OMP-managed headless WebKit.
+- The live Pages site loaded, but it remains on the earlier build and does not include these local changes.
+- `python3 tools/validate.py`: PASS, 0 problems. `python3 -m unittest discover -s tests -v`: PASS, 9 tests. `node --check app/assets/atlas-seed.js`: PASS.
+- No participant data or perceptual outcomes were collected. Chromium, Firefox and physical audio remain unqualified.
+- The latest Pages workflow observed was run `49032852173`, successful for remote main SHA `b9eb56610dba6047ecfbf7ff159ba0a7e1b3b7f6`. Local `main` is behind that remote; rebase was blocked by shared-workspace policy. No push or deployment is claimed.
 
+**Research dispatch:** [OBS-0005](reports/observations/OBS-0005.md) and [Reception digest](app/observations/OBS-0005.html).
+
+## Earlier local qualification — OBS-0003
+- The previous local qualification and its recorded tests remain in [OBS-0003](reports/observations/OBS-0003.md). It does not include the current atlas source reviews or Reception signage fix.
 ## [0.1.0] — 2026-12-12 (bootstrap committed; Pages not yet deployed)
 
 ### Added

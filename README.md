@@ -29,14 +29,14 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | --- | --- | --- |
 | Founding charter, philosophical boundary | [`docs/CHARTER.md`](docs/CHARTER.md) | Draft v0.1 |
 | Comprehensive initial discovery inventory | [`atlas/phenomena.json`](atlas/phenomena.json) | **149** seeded entries; not exhaustive |
-| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 18 sources reviewed at metadata/abstract level |
+| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 20 sources; 18 abstract/metadata-level and 2 full-text checked |
 | Source-level evidence rules | [`docs/RESEARCH-ATLAS.md`](docs/RESEARCH-ATLAS.md) | Defined; ongoing review required |
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
 | Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
-| Scientific observation notes + conventional changelog | [`reports/`](reports/) | OBS-0001 through OBS-0003 prepared |
+| Scientific observation notes + conventional changelog | [`reports/`](reports/) | OBS-0001 through OBS-0003 and OBS-0005 prepared; OBS-0004 exists on current upstream `main` |
 | OMP handover | [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) | Ready |
-| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation passed; Pages deployment verified for `app/` |
+| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation and browser checks recorded in OBS-0005; Pages publishes `app/` |
 
 ## Core research distinction
 
@@ -75,7 +75,7 @@ The website contains no CDN dependencies, account sign-in, remote font loading o
 
 The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
 
-**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). GitHub Pages is enabled for GitHub Actions. Deployment run [48974958003](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) passed for `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`; [`https://geeboh.github.io/LIMEN/`](https://geeboh.github.io/LIMEN/) returned HTTP 200. The earlier setup failure remains documented in [OBS-0002](reports/observations/OBS-0002.md). Browser smoke and limits are recorded in [OBS-0003](reports/observations/OBS-0003.md).
+**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). GitHub Pages run [49032852173](https://github.com/Geeboh/LIMEN/actions/runs/49032852173) succeeded for upstream `main` at `b9eb56610dba6047ecfbf7ff159ba0a7e1b3b7f6`. The public URL loaded the older deployed reception; this local revision is not deployed. Browser qualification and its limits are recorded in [OBS-0005](reports/observations/OBS-0005.md).
 
 ---
 
