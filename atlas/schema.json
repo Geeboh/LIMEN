@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "phenomena"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "phenomena": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "domain",
+          "mechanism_hypothesis",
+          "evidence_status",
+          "source_ids",
+          "demo_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^P-[0-9]{4}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "evidence_status": {
+            "enum": [
+              "review_queue",
+              "abstract_checked",
+              "full_text_checked",
+              "independently_replicated",
+              "controversial",
+              "not_supported"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

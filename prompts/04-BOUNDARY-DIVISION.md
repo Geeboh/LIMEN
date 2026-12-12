@@ -1,0 +1,3 @@
+# Operation: Map the Point of Disagreement
+
+Extend `BDY-001` conservatively. Study perceptual binding vs separation with a sourced task rather than claiming that a stereo panner precisely emulates location. Implement forward/backwards parameter trajectories, randomized presentation, controls, reproducible timing, user reports of fusion/ambiguity/split, uncertainty and exportable trial data. Define the exact boundary statistic and hysteresis criterion in advance. Do not infer subjective location from UI parameters. Support non-flashing low-salience visuals and comfortable audio; ensure one-click stop. Report null results. Preserve earlier test conditions as versioned protocols.

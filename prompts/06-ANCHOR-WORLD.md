@@ -1,0 +1,3 @@
+# Operation: Maintain the Anchor World
+
+Maintain the user's approved liminal reception atmosphere: banal, oppressive, cool muted office/DMV, curved counter, restrained rope queue, empty office, framed empty-corridor photograph. Preserve exact identity, slogans and signage in `docs/INSTITUTIONAL-STYLE.md`. The browser experience must be easy to navigate, responsive, offline-first, keyboard accessible and fast. Do not turn it into a luxury spa, overt horror set, high-gloss sci-fi lobby or corporate dashboard. Keep fictional signage and administration voice amusing without placing extra hurdles between the participant and STOP/Reset or technical facts. Validate screenshots at 1440px/390px when browser tools permit.

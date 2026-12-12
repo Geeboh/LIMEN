@@ -1,0 +1,3 @@
+# Operation: Compose Differences, Not Unsupported Conclusions
+
+Design a registry of Perceptual Primitives and Interaction Primitives. For each primitive document physical inputs, proposed mechanism, stimulus invariants, incompatible signal processing, calibration, trial setup, controls, evidence, confidence, side effects and failure modes. Operators to consider: binding, conflict, competition, decoupling, carryover, adaptation, predicted-vs-presented, hysteresis, re-entrance and aftereffects. Propose a small type/contract system; show how to compute ablation conditions A, B, A+B before claiming emergence. Keep this as a design until validated. Do not fabricate a perceptual compiler outcome or data. Include a milestone-gated prototype plan and tests.

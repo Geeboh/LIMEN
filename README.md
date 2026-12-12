@@ -1,1 +1,82 @@
 # LIMEN
+
+**DEPARTMENT OF PERCEPTUAL DISCREPANCIES**  
+**WE BUILD THE PLACES BETWEEN PLACES.**  
+*Reality is not the medium. The discrepancy is.*
+
+![LIMEN reception — an empty institutional waiting room](app/assets/limen-reception.webp)
+
+> Welcome to LIMEN. You are here. We are still determining where that is.
+
+## Departmental orientation
+
+LIMEN is an **open, browser-first research and creative laboratory** for studying and composing with the gaps among physical stimuli, expectations, inferred objects, conscious perception, and actions. It does **not** claim to create arbitrary experiences on demand: that is the ambition to investigate, with measurements and controls.
+
+The fiction is an extravagantly certain, chronically underfunded research department. Its experimental evidence must be accurately reported regardless of management's opinion. The Board is delighted. The Board does not exist.
+
+### Enter the facility now
+
+**Zero install:** open [`app/index.html`](app/index.html) in a modern browser. The Reception portal works with no network. Select either:
+
+- **PHONOMA / Auditory Fabrication** — experimental Huggins pitch, paired-edge vowel patterns, complex Huggins pitch; headphones and comfortable volume advised. This is an educational adaptation, not a replicated study.
+- **Boundary Division / Cue Disagreement** — a genuine interactive audio/visual cue interface with response logging and local JSON export. Not a validated ventriloquism protocol.
+
+For a local web server, at repo root: `python3 -m http.server 8765 --directory app --bind 127.0.0.1`, then visit `http://127.0.0.1:8765`. LAN use is optional; read [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) before binding to a LAN interface.
+
+### What is in this bootstrap?
+
+| Facility component | Where | Status |
+| --- | --- | --- |
+| Founding charter, philosophical boundary | [`docs/CHARTER.md`](docs/CHARTER.md) | Draft v0.1 |
+| Comprehensive initial discovery inventory | [`atlas/phenomena.json`](atlas/phenomena.json) | **149** seeded entries; not exhaustive |
+| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 18 sources reviewed at metadata/abstract level |
+| Source-level evidence rules | [`docs/RESEARCH-ATLAS.md`](docs/RESEARCH-ATLAS.md) | Defined; ongoing review required |
+| Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
+| Browser reception and initial demonstrations | [`app/`](app/) | Built; runtime browser listening not independently qualified |
+| Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
+| Scientific observation notes + conventional changelog | [`reports/`](reports/) | OBS-0001 prepared |
+| OMP handover | [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) | Ready |
+| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation; deployment requires your repo |
+
+## Core research distinction
+
+1. **Stimulus:** samples, pixels, timings, physical apparatus, code. Recordable.
+2. **Interpretation:** what the participant says they experienced. Measured by reports and behavior; not directly read from the app.
+3. **Discrepancy:** the relationship between 1 and 2, not a hidden third waveform.
+4. **Evidence:** what controlled comparisons support, with failure and uncertainty retained.
+
+**We do not represent an interesting illusion as proof of brainwave entrainment, communication, hallucination, self-location change, or any other outcome beyond the specific observations actually collected.**
+
+## How this project is arranged
+
+- **The Anchor World:** an unsettling, quietly bureaucratic *somewhere* that frames experiments without masquerading as evidence.
+- **PHONOMA:** first working auditory instrument; later a specialty division of LIMEN.
+- **Boundary Division:** investigate fusion, ambiguity, collapse, hysteresis, rebound and aftereffects.
+- **Perceptual Atlas:** structured catalogue of candidate phenomena and their primary research.
+- **Perceptual Compiler (future):** searches for stimuli that make a target percept more likely for a particular calibrated listener.
+- **Experience Composer (future):** combines tested primitives and interaction operators while preserving honest evidence labels.
+
+### Initial release
+
+[`reports/observations/OBS-0001.md`](reports/observations/OBS-0001.md) is written as a departmental Observation Report. [`CHANGELOG.md`](CHANGELOG.md) tracks the actual modifications. The difference between these documents is deliberate: creative narration is never allowed to replace technical evidence.
+
+## Build and validate
+
+Requires only Python 3.10+ for development checks (no Python needed to open the HTML):
+
+```sh
+python3 tools/validate.py
+python3 -m unittest discover -s tests -v
+```
+
+The website contains no CDN dependencies, account sign-in, remote font loading or telemetry. The chosen banner is an AI-generated project illustration, not a photograph of a real facility. A scientific project requires explicit consent before participant audio or behavior is recorded; the current demos do not require microphone access.
+
+## Start with OMP
+
+The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
+
+**Repository status:** [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) was commissioned on 2026-12-12. This kit was prepared separately; verify the exact publication commit before treating any hosted deployment as live.
+
+---
+
+> **Internal memo:** Reality remains the primary unverified external dependency. Management considers this an infrastructure issue.

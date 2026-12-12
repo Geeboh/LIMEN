@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LIMEN Experiment Registry",
+  "type": "object",
+  "required": ["schema_version", "experiments"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "department", "type", "status", "entry", "source_ids", "equipment", "safety", "validations"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z]{3}-[0-9]{3}$"},
+          "title": {"type": "string"},
+          "status": {"type": "string", "enum": ["research_proposal", "not_implemented", "prototype_not_perceptually_validated", "physical_stimulus_verified", "participant_behavior_observed", "controlled_replicated"]},
+          "entry": {"type": ["string", "null"]},
+          "source_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

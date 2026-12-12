@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Offline standard-library validation of a LIMEN bootstrap checkout."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+errors=[]
+def check(ok, msg):
+    print(('OK   ' if ok else 'FAIL ')+msg)
+    if not ok: errors.append(msg)
+
+atlas=json.loads((ROOT/'atlas/phenomena.json').read_text(encoding='utf-8'))
+bib=json.loads((ROOT/'atlas/bibliography.json').read_text(encoding='utf-8'))
+registry=json.loads((ROOT/'atlas/experiment-registry.json').read_text(encoding='utf-8'))
+items=atlas['phenomena']; sources=bib['sources']; entries=registry['experiments']
+source_ids={x['id'] for x in sources}; ids=[x['id'] for x in items]
+check(len(items)>=100, f'Catalogue contains {len(items)} phenomena')
+check(len(ids)==len(set(ids)), 'Phenomenon IDs unique')
+check(all(re.fullmatch(r'P-\d{4}',i) for i in ids),'Phenomenon IDs have stable P-#### form')
+check(len(source_ids)==len(sources),'Bibliography source IDs unique')
+check(all(all(s in source_ids for s in x['source_ids']) for x in items),'Phenomena link only known bibliography sources')
+check(all(x['evidence_status']!='abstract_checked' or x['source_ids'] for x in items),'Checked phenomena have cited sources')
+check(all(x['evidence_status']=='abstract_checked' or x['evidence_status']=='review_queue' for x in items),'No unjustified evidence-status promotion in bootstrap')
+check(all(x.get('source_ids') is not None for x in entries),'Registry source metadata present')
+check(all(all(s in source_ids for s in x['source_ids']) for x in entries),'Experiment registry source IDs valid')
+check(all((ROOT/x['entry']).is_file() for x in entries if x['entry']),'Registry entrypoint files exist')
+app=ROOT/'app'
+for rel in ('index.html','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html'):
+    check((app/rel).is_file(),f'Site asset {rel}')
+portal=(app/'index.html').read_text(encoding='utf-8')
+for phrase in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES'):
+    check(phrase in portal,'Required branding '+phrase[:26])
+check(all('https://cdn.' not in p.read_text(encoding='utf-8') for p in app.rglob('*.html')),'No direct CDN dependencies in HTML')
+proc=subprocess.run([sys.executable,str(ROOT/'tools/sync_atlas.py'),'--check'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+check(proc.returncode==0,proc.stdout.strip())
+try:
+    import PIL
+    print('INFO Pillow available, not required at runtime')
+except ImportError:
+    pass
+node=subprocess.run(['sh','-c','command -v node'],capture_output=True,text=True)
+if node.returncode==0:
+    for js in app.rglob('*.js'):
+        proc=subprocess.run(['node','--check',str(js)],capture_output=True,text=True)
+        check(proc.returncode==0,f'JS syntax {js.relative_to(ROOT)} '+(proc.stderr[:250] if proc.returncode else ''))
+else:
+    print('SKIP Node unavailable, JS syntax check pending')
+print(f'\nResult: {"PASS" if not errors else "FAIL"}; {len(errors)} problems; no claim about perceptual outcomes.')
+sys.exit(1 if errors else 0)

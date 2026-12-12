@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "experiments": [
+    {
+      "id": "AUD-001",
+      "title": "PHONOMA — Binaural Voice Lab",
+      "department": "Auditory Fabrication",
+      "type": "educational_adaptation",
+      "status": "prototype_not_perceptually_validated",
+      "entry": "app/experiments/phonoma-lab.html",
+      "source_ids": ["SRC-001", "SRC-002", "SRC-003"],
+      "equipment": ["stereo_headphones"],
+      "safety": ["low_output_volume", "explicit_start", "stop_control", "no_hidden_capture"],
+      "validations": ["legacy_numerical_checks_reported", "new_browser_qualification_pending"]
+    },
+    {
+      "id": "BDY-001",
+      "title": "Cue Disagreement",
+      "department": "Boundary Division",
+      "type": "exploratory_instrument",
+      "status": "prototype_not_perceptually_validated",
+      "entry": "app/experiments/boundary-lab.html",
+      "source_ids": ["SRC-006"],
+      "equipment": ["stereo_output_preferred"],
+      "safety": ["comfortable_volume", "explicit_start", "no_hidden_capture"],
+      "validations": ["static_lint_pending", "actual_browser_qualification_pending"]
+    },
+    {
+      "id": "COM-001",
+      "title": "The Absent Experience",
+      "department": "Experience Composition",
+      "type": "research_proposal",
+      "status": "not_implemented",
+      "entry": null,
+      "source_ids": [],
+      "equipment": [],
+      "safety": ["require_review_before_implementation"],
+      "validations": []
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "authors": "Culling, Summerfield & Marshall (1998)",
+      "title": "Dichotic pitches as illusions of binaural unmasking I",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9637035/",
+      "doi": "10.1121/1.423059",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-002",
+      "authors": "Gockel, Carlyon & Plack (2009)",
+      "title": "Pitch discrimination interference between binaural and monaural or diotic pitches",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19603884/",
+      "doi": "10.1121/1.3132527",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-003",
+      "authors": "Culling, Edmonds & Hodder (2006)",
+      "title": "Speech perception from monaural and binaural information",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16454309/",
+      "doi": "10.1121/1.2140806",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-004",
+      "authors": "Deutsch, Henthorn & Lapidis (2011)",
+      "title": "Illusory transformation from speech to song",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21476679/",
+      "doi": "10.1121/1.3562174",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-005",
+      "authors": "Frane (2024)",
+      "title": "Revitalizing Classic Illusions: Shepard-Tone Sequences and Shepard–Risset Glissandi",
+      "url": "https://aes.org/publications/elibrary-page/?id=22391",
+      "doi": "10.17743/jaes.2022.0132",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-006",
+      "authors": "Alais & Burr (2004)",
+      "title": "The ventriloquist effect results from near-optimal bimodal integration",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14761661/",
+      "doi": "10.1016/j.cub.2004.01.029",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-007",
+      "authors": "McGurk & MacDonald (1976)",
+      "title": "Hearing lips and seeing voices",
+      "url": "https://www.nature.com/articles/264746a0",
+      "doi": "10.1038/264746a0",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-008",
+      "authors": "Botvinick & Cohen (1998)",
+      "title": "Rubber hands feel touch that eyes see",
+      "url": "https://www.nature.com/articles/35784",
+      "doi": "10.1038/35784",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-009",
+      "authors": "Lenggenhager et al. (2007)",
+      "title": "Video ergo sum: manipulating bodily self-consciousness",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17717189/",
+      "doi": "10.1126/science.1143439",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-010",
+      "authors": "Geldard & Sherrick (1972)",
+      "title": "The cutaneous rabbit: a perceptual illusion",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5076909/",
+      "doi": "10.1126/science.178.4057.178",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-011",
+      "authors": "Simons & Chabris (1999)",
+      "title": "Gorillas in our midst: sustained inattentional blindness",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10694957/",
+      "doi": "10.1068/p281059",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-012",
+      "authors": "Eagleman & Sejnowski (2000)",
+      "title": "Motion integration and postdiction in visual awareness",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10720334/",
+      "doi": "10.1126/science.287.5460.2036",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-013",
+      "authors": "Wegner & Wheatley (1999)",
+      "title": "Apparent mental causation: sources of the experience of will",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10424155/",
+      "doi": "10.1037//0003-066x.54.7.480",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-014",
+      "authors": "Stuart & Kalinowski (2015)",
+      "title": "Effect of delayed auditory feedback, speech rate, and sex on speech production",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26029968/",
+      "doi": "10.2466/23.25.PMS.120v17x2",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-015",
+      "authors": "Warren & Warren (1970)",
+      "title": "Auditory illusions and confusions (phonemic restoration discussion)",
+      "url": "https://www.wkbpic.com/wkbx/SA/1970/1970-12-01.pdf",
+      "doi": "",
+      "kind": "historical_review",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-016",
+      "authors": "MDN Web Docs",
+      "title": "AudioWorklet API and secure context requirements",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet",
+      "doi": "",
+      "kind": "engineering",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-017",
+      "authors": "W3C",
+      "title": "WCAG 2.2 — flash thresholds and accessibility",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "doi": "",
+      "kind": "engineering",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    },
+    {
+      "id": "SRC-018",
+      "authors": "Vanden Bosch der Nederlanden et al. (2015)",
+      "title": "Everyday musical experience is sufficient to perceive the speech-to-song illusion",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25688906/",
+      "doi": "10.1037/xge0000056",
+      "kind": "primary",
+      "reviewed": "2026-12-12",
+      "verification": "metadata_or_abstract_checked",
+      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+    }
+  ]
+}

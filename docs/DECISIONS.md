@@ -1,0 +1,19 @@
+# Architecture Decision Ledger
+
+## D-001 — LIMEN as umbrella, PHONOMA as auditory division
+Date: 2026-12-12. Rationale: the programme now includes perception/action discrepancy, visual/3D, cognitive, cross-modal and liminal environment studies. PHONOMA preserves specialized auditory development.
+
+## D-002 — Static browser-first laboratory
+Date: 2026-12-12. Rationale: inspect experiments immediately without compiling, a server or account. Advanced HTTPS-only capabilities must be explicitly isolated.
+
+## D-003 — Fiction and evidence separated
+Date: 2026-12-12. Rationale: the imaginary science-department narrative enhances engagement, but must not confuse outcome claims or apparatus QA.
+
+## D-004 — Seed atlas is a living inventory, not exhaustive truth
+Date: 2026-12-12. Rationale: overlapping classifications and evolving research prevent truthful declaration of a complete canonical list. Source status explicit.
+
+## D-005 — Scientific observations are release notes
+Date: 2026-12-12. Rationale: every release reports test methods, evidence and anomalies in a permanent scientific-style record; conventional changelog still maintained.
+
+## D-006 — Artistic identity approved
+Date: 2026-12-12. Reception hero uses user-directed cool gray-green office-like late-century institutional visuals, with exact taglines and signage preserved in HTML.

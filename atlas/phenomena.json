@@ -1,0 +1,2757 @@
+{
+  "schema_version": "1.0",
+  "status": "seed_catalogue_not_exhaustive",
+  "scope_note": "An initial discovery index, not an asserted complete list of perceptual shortfalls. Most entries require source mapping and evidence evaluation. Avoid claims of demonstrated synthesis or reproducibility until tests pass.",
+  "phenomena": [
+    {
+      "id": "P-0001",
+      "slug": "huggins-pitch",
+      "name": "Huggins pitch",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "interaural phase structure",
+      "readiness": "P0",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0002",
+      "slug": "binaural-edge-pitch",
+      "name": "Binaural edge pitch",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "interaural phase boundaries",
+      "readiness": "P0",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0003",
+      "slug": "binaural-vowel-colours",
+      "name": "Binaural vowel colours",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "two phase edges at formant positions",
+      "readiness": "P0",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0004",
+      "slug": "complex-huggins-pitch",
+      "name": "Complex Huggins pitch",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "multiple binaural pitch components",
+      "readiness": "P0",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-002"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0005",
+      "slug": "missing-fundamental-pitch",
+      "name": "Missing fundamental pitch",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "harmonic pitch inference",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-002"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0006",
+      "slug": "binaural-beats",
+      "name": "Binaural beats",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "interaural frequency difference",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0007",
+      "slug": "acoustic-beats",
+      "name": "Acoustic beats",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "physical interference envelope",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0008",
+      "slug": "shepard-tone-sequence",
+      "name": "Shepard tone sequence",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "recycling octave components",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-005"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0009",
+      "slug": "shepard-risset-glide",
+      "name": "Shepard–Risset glide",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "continuous spectral recycling",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-005"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0010",
+      "slug": "risset-rhythm",
+      "name": "Risset rhythm",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "cyclic acceleration or deceleration",
+      "readiness": "P2",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-005"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0011",
+      "slug": "tritone-paradox",
+      "name": "Tritone paradox",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "pitch-class ambiguity",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0012",
+      "slug": "octave-illusion",
+      "name": "Octave illusion",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "dichotic grouping and lateralization",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0013",
+      "slug": "scale-illusion",
+      "name": "Scale illusion",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "dichotic melodic organization",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0014",
+      "slug": "harmonic-mistuning",
+      "name": "Harmonic mistuning",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "harmonic grouping conflict",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0015",
+      "slug": "auditory-streaming",
+      "name": "Auditory streaming",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "frequency and timing grouping",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0016",
+      "slug": "precedence-effect",
+      "name": "Precedence effect",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "leading sound localization",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0017",
+      "slug": "auditory-continuity-illusion",
+      "name": "Auditory continuity illusion",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "masked source completion",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-015"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0018",
+      "slug": "comodulation-masking-release",
+      "name": "Comodulation masking release",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "cross-band envelope coherence",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0019",
+      "slug": "binaural-unmasking",
+      "name": "Binaural unmasking",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "interaural masker target relationship",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0020",
+      "slug": "informational-masking",
+      "name": "Informational masking",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "perceptual source confusion",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0021",
+      "slug": "front-back-localization-confusion",
+      "name": "Front–back localization confusion",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "HRTF ambiguity",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0022",
+      "slug": "perceived-spatial-width",
+      "name": "Perceived spatial width",
+      "domain": "Auditory / pitch and spectrum",
+      "mechanism_hypothesis": "interaural correlation",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0023",
+      "slug": "phonemic-restoration",
+      "name": "Phonemic restoration",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "linguistic completion under masking",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-015"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0024",
+      "slug": "speech-to-song-illusion",
+      "name": "Speech-to-song illusion",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "repetition driven reinterpretation",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-004"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0025",
+      "slug": "verbal-transformation-effect",
+      "name": "Verbal transformation effect",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "repeated word reinterpretation",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0026",
+      "slug": "phantom-words-illusion",
+      "name": "Phantom words illusion",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "dichotic repetition interpretation",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0027",
+      "slug": "speech-shaped-noise",
+      "name": "Speech-shaped noise",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "speech cues carried by noise envelopes",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-003"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0028",
+      "slug": "binaural-cue-speech-resynthesis",
+      "name": "Binaural-cue speech resynthesis",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "interaural correlation coding",
+      "readiness": "P0",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-003"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0029",
+      "slug": "auditory-pareidolia",
+      "name": "Auditory pareidolia",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "speech inference from ambiguous noise",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0030",
+      "slug": "voice-identity-ambiguity",
+      "name": "Voice identity ambiguity",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "speaker identity categorization",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0031",
+      "slug": "sine-wave-speech",
+      "name": "Sine-wave speech",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "formant trajectories as impoverished cues",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0032",
+      "slug": "speech-segmentation-ambiguity",
+      "name": "Speech segmentation ambiguity",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "word boundary inference",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0033",
+      "slug": "phantom-vowel-transitions",
+      "name": "Phantom vowel transitions",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "moving interaural formant cues",
+      "readiness": "P0",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0034",
+      "slug": "repetition-enhanced-melodic-grouping",
+      "name": "Repetition-enhanced melodic grouping",
+      "domain": "Auditory / speech and meaning",
+      "mechanism_hypothesis": "speech recognition as song",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-018"
+      ],
+      "modality": "Auditory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0035",
+      "slug": "kanizsa-illusory-contours",
+      "name": "Kanizsa illusory contours",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "occlusion and boundary completion",
+      "readiness": "P0",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0036",
+      "slug": "ehrenstein-brightness-illusion",
+      "name": "Ehrenstein brightness illusion",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "illusory boundary and brightness",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0037",
+      "slug": "neon-color-spreading",
+      "name": "Neon color spreading",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "illusory colour filling",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0038",
+      "slug": "blind-spot-filling-in",
+      "name": "Blind-spot filling-in",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "completion of missing retinal input",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0039",
+      "slug": "troxler-fading",
+      "name": "Troxler fading",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "adaptation during stable fixation",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0040",
+      "slug": "mach-bands",
+      "name": "Mach bands",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "edge contrast processing",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0041",
+      "slug": "hermann-grid-illusion",
+      "name": "Hermann grid illusion",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "contrast interactions",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0042",
+      "slug": "simultaneous-contrast",
+      "name": "Simultaneous contrast",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "context dependent appearance",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0043",
+      "slug": "checker-shadow-illusion",
+      "name": "Checker shadow illusion",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "lightness constancy",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0044",
+      "slug": "color-constancy-ambiguity",
+      "name": "Color constancy ambiguity",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "illumination inference",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0045",
+      "slug": "amodal-completion",
+      "name": "Amodal completion",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "hidden object representation",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0046",
+      "slug": "subjective-contour-grouping",
+      "name": "Subjective contour grouping",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "implicit edges",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0047",
+      "slug": "impossible-triangle",
+      "name": "Impossible triangle",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "globally contradictory local geometry",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0048",
+      "slug": "escher-like-impossible-stairs",
+      "name": "Escher-like impossible stairs",
+      "domain": "Visual / grouping and completion",
+      "mechanism_hypothesis": "global structure mismatch",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0049",
+      "slug": "ponzo-illusion",
+      "name": "Ponzo illusion",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "perspective cues to size",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0050",
+      "slug": "m-ller-lyer-illusion",
+      "name": "Müller–Lyer illusion",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "context-dependent line length",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0051",
+      "slug": "ebbinghaus-illusion",
+      "name": "Ebbinghaus illusion",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "context-dependent apparent size",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0052",
+      "slug": "ames-room",
+      "name": "Ames room",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "forced perspective alters scale",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0053",
+      "slug": "hollow-face-illusion",
+      "name": "Hollow face illusion",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "face shape priors",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0054",
+      "slug": "forced-perspective-room",
+      "name": "Forced-perspective room",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "conflicting scale and distance cues",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0055",
+      "slug": "size-weight-illusion",
+      "name": "Size–weight illusion",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "multisensory expectation about mass",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0056",
+      "slug": "binocular-disparity-ambiguity",
+      "name": "Binocular disparity ambiguity",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "stereo depth correspondence",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0057",
+      "slug": "tilted-room-illusion",
+      "name": "Tilted-room illusion",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "visual orientation reference",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0058",
+      "slug": "texture-gradient-depth",
+      "name": "Texture-gradient depth",
+      "domain": "Visual / depth and scale",
+      "mechanism_hypothesis": "surface distance inference",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0059",
+      "slug": "motion-aftereffect",
+      "name": "Motion aftereffect",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "motion adaptation",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0060",
+      "slug": "phi-phenomenon",
+      "name": "Phi phenomenon",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "apparent motion from discrete stimuli",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0061",
+      "slug": "beta-movement",
+      "name": "Beta movement",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "apparent object motion",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0062",
+      "slug": "flash-lag-effect",
+      "name": "Flash-lag effect",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "temporal localization of moving targets",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-012"
+      ],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0063",
+      "slug": "necker-cube",
+      "name": "Necker cube",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "multistable 3D interpretation",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0064",
+      "slug": "rubin-vase",
+      "name": "Rubin vase",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "figure-ground switching",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0065",
+      "slug": "binocular-rivalry",
+      "name": "Binocular rivalry",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "competition between eye inputs",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0066",
+      "slug": "rotating-snakes-illusion",
+      "name": "Rotating snakes illusion",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "static patterns inducing apparent motion",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0067",
+      "slug": "structure-from-motion",
+      "name": "Structure from motion",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "motion inferred 3D shape",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0068",
+      "slug": "motion-induced-blindness",
+      "name": "Motion-induced blindness",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "visibility loss under movement",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0069",
+      "slug": "peripheral-drift-illusion",
+      "name": "Peripheral drift illusion",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "illusory movement in static patterns",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0070",
+      "slug": "bistable-apparent-rotation",
+      "name": "Bistable apparent rotation",
+      "domain": "Visual / motion and ambiguity",
+      "mechanism_hypothesis": "reversible rotation direction",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Visual",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0071",
+      "slug": "mcgurk-effect",
+      "name": "McGurk effect",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "audiovisual speech fusion",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-007"
+      ],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0072",
+      "slug": "ventriloquism-effect",
+      "name": "Ventriloquism effect",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "vision audition spatial binding",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-006"
+      ],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0073",
+      "slug": "sound-induced-flash-illusion",
+      "name": "Sound-induced flash illusion",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "audition changes flash count",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0074",
+      "slug": "stream-bounce-illusion",
+      "name": "Stream–bounce illusion",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "sound influences motion grouping",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0075",
+      "slug": "temporal-ventriloquism",
+      "name": "Temporal ventriloquism",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "cross-modal timing attraction",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0076",
+      "slug": "sensory-reliability-weighting",
+      "name": "Sensory reliability weighting",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "cue integration by precision",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-006"
+      ],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0077",
+      "slug": "cross-modal-correspondences",
+      "name": "Cross-modal correspondences",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "association across modalities",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0078",
+      "slug": "audio-visual-recalibration",
+      "name": "Audio–visual recalibration",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "adaptation to spatial mismatch",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0079",
+      "slug": "visuotactile-capture",
+      "name": "Visuotactile capture",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "visual capture of touch",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0080",
+      "slug": "flavour-colour-interaction",
+      "name": "Flavour colour interaction",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "taste expectation through vision",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0081",
+      "slug": "sensory-substitution",
+      "name": "Sensory substitution",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "representing one modality through another",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0082",
+      "slug": "perceptual-causal-inference",
+      "name": "Perceptual causal inference",
+      "domain": "Cross-modal / binding",
+      "mechanism_hypothesis": "one cause versus two",
+      "readiness": "P0",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-006"
+      ],
+      "modality": "Cross-modal",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0083",
+      "slug": "chronostasis",
+      "name": "Chronostasis",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "time expansion around action",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0084",
+      "slug": "intentional-binding",
+      "name": "Intentional binding",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "temporal proximity of action and outcome",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-013"
+      ],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0085",
+      "slug": "temporal-order-judgment-reversal",
+      "name": "Temporal order judgment reversal",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "ambiguous event order",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0086",
+      "slug": "flash-lag-temporal-integration",
+      "name": "Flash-lag temporal integration",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "later motion affects perceived localization",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-012"
+      ],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0087",
+      "slug": "oddball-time-dilation",
+      "name": "Oddball time dilation",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "novel events altering time judgment",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0088",
+      "slug": "saccadic-time-compression",
+      "name": "Saccadic time compression",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "time perception around eye movement",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0089",
+      "slug": "backward-masking",
+      "name": "Backward masking",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "later stimulus reduces earlier awareness",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0090",
+      "slug": "forward-masking",
+      "name": "Forward masking",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "earlier stimulus alters later detection",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0091",
+      "slug": "postdictive-apparent-motion",
+      "name": "Postdictive apparent motion",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "retroactive temporal assignment",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-012"
+      ],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0092",
+      "slug": "rhythm-entrainment-of-attention",
+      "name": "Rhythm entrainment of attention",
+      "domain": "Time / temporal inference",
+      "mechanism_hypothesis": "timing expectations orient attention",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Time",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0093",
+      "slug": "cutaneous-rabbit",
+      "name": "Cutaneous rabbit",
+      "domain": "Touch / haptics",
+      "mechanism_hypothesis": "phantom taps between physical taps",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-010"
+      ],
+      "modality": "Touch",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0094",
+      "slug": "tactile-apparent-motion",
+      "name": "Tactile apparent motion",
+      "domain": "Touch / haptics",
+      "mechanism_hypothesis": "perceptual movement across skin",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Touch",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0095",
+      "slug": "thermal-grill-illusion",
+      "name": "Thermal grill illusion",
+      "domain": "Touch / haptics",
+      "mechanism_hypothesis": "conflicting warm and cool signals",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Touch",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0096",
+      "slug": "funneling-illusion",
+      "name": "Funneling illusion",
+      "domain": "Touch / haptics",
+      "mechanism_hypothesis": "localized phantom touch between actuators",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Touch",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0097",
+      "slug": "tactile-saltation",
+      "name": "Tactile saltation",
+      "domain": "Touch / haptics",
+      "mechanism_hypothesis": "location shifted by temporal grouping",
+      "readiness": "P2",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-010"
+      ],
+      "modality": "Touch",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0098",
+      "slug": "vibrotactile-masking",
+      "name": "Vibrotactile masking",
+      "domain": "Touch / haptics",
+      "mechanism_hypothesis": "neighboring stimuli reduce detection",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Touch",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0099",
+      "slug": "tactile-size-location-interaction",
+      "name": "Tactile size–location interaction",
+      "domain": "Touch / haptics",
+      "mechanism_hypothesis": "context dependent touch localization",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Touch",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0100",
+      "slug": "rubber-hand-illusion",
+      "name": "Rubber hand illusion",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "visuotactile ownership inference",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-008"
+      ],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0101",
+      "slug": "full-body-illusion",
+      "name": "Full-body illusion",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "visual somatosensory self-location conflict",
+      "readiness": "P2",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-009"
+      ],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0102",
+      "slug": "self-location-displacement",
+      "name": "Self-location displacement",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "body location under multisensory conflict",
+      "readiness": "P2",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-009"
+      ],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0103",
+      "slug": "body-size-illusion",
+      "name": "Body size illusion",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "body-model scale recalibration",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0104",
+      "slug": "pinocchio-illusion",
+      "name": "Pinocchio illusion",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "proprioceptive body length distortion",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0105",
+      "slug": "mirror-therapy-illusion",
+      "name": "Mirror therapy illusion",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "visual feedback changes phantom limb experience",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0106",
+      "slug": "proprioceptive-drift",
+      "name": "Proprioceptive drift",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "estimated limb position relocation",
+      "readiness": "P2",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-008"
+      ],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0107",
+      "slug": "agency-misattribution",
+      "name": "Agency misattribution",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "interpretation of action cause",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-013"
+      ],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0108",
+      "slug": "body-ownership-boundary",
+      "name": "Body ownership boundary",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "stability loss in embodiment illusion",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0109",
+      "slug": "phantom-limb-percept",
+      "name": "Phantom limb percept",
+      "domain": "Embodiment / self and agency",
+      "mechanism_hypothesis": "body representation without limb input",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Embodiment",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0110",
+      "slug": "vection",
+      "name": "Vection",
+      "domain": "Vestibular / navigation",
+      "mechanism_hypothesis": "visually induced apparent self-motion",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Vestibular",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0111",
+      "slug": "redirected-walking",
+      "name": "Redirected walking",
+      "domain": "Vestibular / navigation",
+      "mechanism_hypothesis": "virtual physical locomotion discrepancy",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Vestibular",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0112",
+      "slug": "visual-vestibular-conflict",
+      "name": "Visual vestibular conflict",
+      "domain": "Vestibular / navigation",
+      "mechanism_hypothesis": "disagreement between balance and vision",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Vestibular",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0113",
+      "slug": "tilted-room-reference-frame",
+      "name": "Tilted-room reference frame",
+      "domain": "Vestibular / navigation",
+      "mechanism_hypothesis": "orientation judgments from visual scene",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Vestibular",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0114",
+      "slug": "motion-sickness-susceptibility",
+      "name": "Motion sickness susceptibility",
+      "domain": "Vestibular / navigation",
+      "mechanism_hypothesis": "sensory conflict and discomfort",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Vestibular",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0115",
+      "slug": "path-integration-drift",
+      "name": "Path integration drift",
+      "domain": "Vestibular / navigation",
+      "mechanism_hypothesis": "accumulation error in self-location estimate",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Vestibular",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0116",
+      "slug": "spatial-updating-aftereffect",
+      "name": "Spatial updating aftereffect",
+      "domain": "Vestibular / navigation",
+      "mechanism_hypothesis": "recalibration of virtual and physical space",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Vestibular",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0117",
+      "slug": "delayed-auditory-feedback",
+      "name": "Delayed auditory feedback",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "delayed self-generated speech playback",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-014"
+      ],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0118",
+      "slug": "altered-pitch-feedback",
+      "name": "Altered pitch feedback",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "speech motor pitch compensation",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0119",
+      "slug": "formant-shifted-feedback",
+      "name": "Formant-shifted feedback",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "vowel motor adaptation",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0120",
+      "slug": "delayed-visual-feedback",
+      "name": "Delayed visual feedback",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "movement timing discrepancy",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0121",
+      "slug": "visuomotor-rotation-adaptation",
+      "name": "Visuomotor rotation adaptation",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "movement error correction",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0122",
+      "slug": "sensorimotor-aftereffect",
+      "name": "Sensorimotor aftereffect",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "persistent recalibration after restoration",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0123",
+      "slug": "motor-agency-discrepancy",
+      "name": "Motor agency discrepancy",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "action outcome incongruence",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-013"
+      ],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0124",
+      "slug": "prediction-error-as-feedback",
+      "name": "Prediction error as feedback",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "model update from sensory mismatch",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0125",
+      "slug": "hysteresis-of-perceptual-state",
+      "name": "Hysteresis of perceptual state",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "history dependent state boundaries",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0126",
+      "slug": "active-inference-style-feedback-loops",
+      "name": "Active inference style feedback loops",
+      "domain": "Action / feedback and learning",
+      "mechanism_hypothesis": "action sampling disambiguates sensory input",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Action",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0127",
+      "slug": "inattentional-blindness",
+      "name": "Inattentional blindness",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "unattended event not reported",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-011"
+      ],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0128",
+      "slug": "change-blindness",
+      "name": "Change blindness",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "scene changes missed under interruptions",
+      "readiness": "P1",
+      "evidence_status": "abstract_checked",
+      "source_ids": [
+        "SRC-011"
+      ],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
+      "last_reviewed": "2026-12-12"
+    },
+    {
+      "id": "P-0129",
+      "slug": "attentional-blink",
+      "name": "Attentional blink",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "second target missed in rapid stream",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0130",
+      "slug": "repetition-blindness",
+      "name": "Repetition blindness",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "repeat token missed in rapid stream",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0131",
+      "slug": "object-substitution-masking",
+      "name": "Object substitution masking",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "subsequent mask disrupts awareness",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0132",
+      "slug": "inattentional-deafness",
+      "name": "Inattentional deafness",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "auditory events missed under load",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0133",
+      "slug": "attentional-capture",
+      "name": "Attentional capture",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "salient feature redirects selection",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0134",
+      "slug": "perceptual-crowding",
+      "name": "Perceptual crowding",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "nearby objects impair peripheral recognition",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0135",
+      "slug": "perceptual-load-interaction",
+      "name": "Perceptual load interaction",
+      "domain": "Attention / awareness",
+      "mechanism_hypothesis": "task demands shift detection",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Attention",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0136",
+      "slug": "false-memory-drm-paradigm",
+      "name": "False memory DRM paradigm",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "semantic gist induces false recall",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0137",
+      "slug": "misinformation-effect",
+      "name": "Misinformation effect",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "post-event information changes recall",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0138",
+      "slug": "source-monitoring-error",
+      "name": "Source monitoring error",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "memory attribution confusion",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0139",
+      "slug": "d-j-vu-familiarity-anomaly",
+      "name": "Déjà vu familiarity anomaly",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "familiarity without recognition",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0140",
+      "slug": "pareidolia-in-visual-noise",
+      "name": "Pareidolia in visual noise",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "meaning inferred from ambiguous patterns",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0141",
+      "slug": "face-pareidolia",
+      "name": "Face pareidolia",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "facial interpretation of objects",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0142",
+      "slug": "apophenia",
+      "name": "Apophenia",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "pattern inference from unrelated events",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0143",
+      "slug": "predictive-context-priming",
+      "name": "Predictive context priming",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "expectations shape ambiguous percepts",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0144",
+      "slug": "semantic-satiation",
+      "name": "Semantic satiation",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "repetition changes word meaning experience",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0145",
+      "slug": "contextual-re-interpretation",
+      "name": "Contextual re-interpretation",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "same stimulus new meaning",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0146",
+      "slug": "perceptual-learning",
+      "name": "Perceptual learning",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "practice alters feature discrimination",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0147",
+      "slug": "confidence-accuracy-dissociation",
+      "name": "Confidence-accuracy dissociation",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "certainty differs from performance",
+      "readiness": "P1",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0148",
+      "slug": "choice-blindness",
+      "name": "Choice blindness",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "unnoticed change in choice outcome",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    },
+    {
+      "id": "P-0149",
+      "slug": "causal-illusion",
+      "name": "Causal illusion",
+      "domain": "Memory / cognition / meaning",
+      "mechanism_hypothesis": "coincidence interpreted as causation",
+      "readiness": "P2",
+      "evidence_status": "review_queue",
+      "source_ids": [],
+      "modality": "Memory",
+      "interaction_operators": [
+        "to_be_mapped"
+      ],
+      "safety_review": "required",
+      "demo_status": "not_implemented",
+      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
+      "last_reviewed": null
+    }
+  ]
+}
