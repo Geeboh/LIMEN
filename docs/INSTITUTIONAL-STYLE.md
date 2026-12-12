@@ -1,6 +1,6 @@
 # Language and Institutional Branding — The Entire Department Is In On It
 
-**Public-facing voice:** bureaucratically precise, chronically underfunded, profoundly overconfident, deeply earnest about impossible administrative responsibilities. No direct reproduction of named copyrighted game characters' dialogue or distinctive script. All LIMEN copy should be original.
+**Public-facing character:** two separately publishing departments housed in the same chronically underfunded, geometrically suspect research facility. Their voices must be sharply distinct, original and consistently attributed. Never reproduce copyrighted game dialogue or existing characters' distinctive scripts.
 
 ## Mandatory identity text (exact wording)
 
@@ -49,16 +49,31 @@ Always pair fantastical names with plain-language subtitles when comprehension m
 - “Management has reviewed the findings. Management has not been located.”
 - “The facility is operating normally. The definition of ‘normally’ is under review.”
 
-## One institutional voice
+## Two publishing departments — one problem
 
-The entire department writes naturally in the same fictional bureaucratic setting. Do **not** append genre labels like `— FICTION`, `— FACTUAL ACCOUNT, IN CHARACTER` or `— PLAIN FACTS` to headings.
+**LIMEN Research writes first, loudly, and without waiting for Public Reassurance to approve the prose.** Its excitement is authentic: wide-eyed, enthusiastic, intensely curious, impulsive, audacious, relentlessly optimistic and comically convinced that every new question is the greatest discovery ever. The scientists are *earnestly and almost aggressively ethical*: consent, stop controls and repeatable tests are part of their childish enthusiasm, not punchlines to be undermined. They might be ready to patent a corridor before identifying its ends; they may never fabricate a participant, measurement, sample size or reproducible result.
 
-- **Departmental Communiqué:** Research provides a confident institutional narrative, not invented experimental results.
-- **Statement from the Department of Public Reassurance:** an attributed, increasingly strained explanation of what actually changed, what passed, what failed and what remains unknown.
-- **Evidence Docket:** exact apparatus, files, commits, commands, test results, participant methods, measurements and limitations. The numbers are not a joke.
-- **Ledger of Apparatus Alterations (`CHANGELOG.md`):** *the same institutional language as an Observation Report*, while keeping SemVer headings and exact changes. Each release includes a visibly attributed **The Department of Public Reassurance interjects:** passage.
+**The Department of Public Reassurance publishes independently, usually catching up.** It is impeccably courteous, tired, conspicuously unconsulted, committed to truthful technical explanations and increasingly distressed by what Research has already announced. Its notices carry their own reference numbers. It cannot erase Research's dispatches; it can issue clarifications, caveats, corrections and follow-up reports that link to the original announcement.
 
-A fictional scientific department can speak with absurd confidence. A scientific finding still requires a source, method and observation. Do not convert a failed test into a successful anomaly.
+These are **different authors**, not one narrator who changes tone halfway through a paragraph:
+
+| Publication | Publisher | Voice | Responsibility |
+| --- | --- | --- | --- |
+| Research Dispatch / OBS-#### | LIMEN Research | Wonderstruck, excitable, unhinged-but-consensual experimental delight | Announce the apparatus, hypothesis, and what was actually measured; publish verified evidence in an attached Docket |
+| Clarification / PR-#### | Department of Public Reassurance | Professional, increasingly cornered, trying to prevent phone calls from management | Respond to a specific dispatch or incident, accurately explaining results, risks, defects and next steps |
+| Ledger of Apparatus Alterations | Shared `CHANGELOG.md` | Research's delighted record **interrupted** by an attributed PR correction | Preserve versions, exact changes, failed and passing tests, and links to both independent publications |
+
+A new dispatch can appear while the relevant PR notice is still **Awaiting Public Reassurance**. No pretend dates or invented background activity. A PR notice is issued as an actual later document/commit when someone writes it. Neither publisher may silently replace prior findings. Errata are dated and cross-linked.
+
+**Never use genre labels** such as `— FICTION`, `— FACTUAL ACCOUNT, IN CHARACTER` or `— PLAIN FACTS`. Department identity, bylines and source evidence provide the necessary context. Keep literal safety buttons (**STOP**, **BYPASS**, **RESET**) and unambiguous actual results.
+
+### Voice examples
+
+**LIMEN Research · OBS:** "WE DID IT. We have given the release notes their own departmental correspondence! Two independent publishing desks! Both fully equipped with consent forms! This is the most exciting thing that has happened to a filing cabinet since the invention of hinges. No perceptual trials took place. Yet."
+
+**Department of Public Reassurance · PR:** "Research distributed this announcement before anyone informed our office that a second publishing desk had been commissioned. We confirm the change is documentation only. No filing cabinets, participants or laws of perception have been relocated. Our request for advance notice remains unanswered."
+
+These examples demonstrate voice, not experimental findings. The Evidence Docket must be scrupulously accurate even when Research finds a negative result astonishingly wonderful.
 
 ## Visual direction
 

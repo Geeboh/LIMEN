@@ -1,55 +1,59 @@
-# Release Observatory — Scientific Observations as Release Notes
+# Release Observatory — Two Independent Publishing Desks
 
-**Directive OBS-001.** Every user-facing release is a scientific-style **Observation Report** with deliberately overconfident fictional scientists and a **real factual section written by the Office of Public Reassurance**, whose increasingly desperate attempts at professional composure are part of LIMEN's signature voice.
+**Directive OBS-002 — Research does not ask permission to be excited. Public Reassurance does not ask permission to be concerned.**
 
-Read [`OFFICE-OF-PUBLIC-REASSURANCE.md`](OFFICE-OF-PUBLIC-REASSURANCE.md) before writing any release. **The anxiety is fictional. The engineering evidence is not.**
+LIMEN Research and the Department of Public Reassurance both publish official records. They **do not** speak with one voice. Their two publication streams share a verifiable Evidence Docket and are cross-referenced by the Ledger of Apparatus Alterations.
 
-## One institutional voice, one source of truth
+## Publication A — LIMEN Research Dispatches
 
-- **Departmental Communiqué:** Research's confident announcement, never a source of fabricated data.
-- **Statement from the Department of Public Reassurance:** an identifiable intervention explaining genuine changes, qualifications, failures and uncertainties.
-- **Evidence Docket:** exact files, test results, platform versions, methods, sample sizes and known limitations.
-- **Ledger of Apparatus Alterations:** `CHANGELOG.md` uses the same institutional voice as the reports, normal version headings, real engineering changes and at least one unmistakably attributed **The Department of Public Reassurance interjects:** paragraph per release.
+`reports/observations/OBS-####.md` and `app/observations/OBS-####.html`.
 
-Do not append `— FICTION`, `— FACTUAL ACCOUNT, IN CHARACTER` or `— PLAIN FACTS` to section headings. Make evidence distinct through rigorous content, not awkward labels.
+Research is incandescent with curiosity, impulsively enthusiastic and *very, very ethical*. The researchers announce what they've built, what they hope to discover, and why they cannot contain their excitement. They do **not** claim a hypothesis has been proved by an unrun test. Every release dispatch includes a machine-checkable Evidence Docket with exact changes, commands, PASS/FAIL/SKIP, known issues, unknowns and source revision.
 
-## Release records
+Research can publish after technical/research/safety gates pass **without waiting for Public Reassurance's editorial response**. When data are missing, Research can excitedly announce the question—not the invented result.
 
-- `reports/observations/OBS-0001.md` is the bootstrap report; `OBS-0002.md` is the first commissioning incident. Future reports use sequential immutable IDs.
-- `reports/observations/TEMPLATE.md` is the standard copy template.
-- `app/observations/OBS-0001.html` and `OBS-0002.html` are browseable digests. Each shipped release needs a page accessible from Reception.
-- `CHANGELOG.md` is the departmental technical ledger, with factual changes and an attributed interruption from Public Reassurance.
-- `PROJECT_STATE.md` and roadmap milestones must reflect actual release readiness.
-- When published, record the Git tag, commit SHA, packaged artifacts and SHA-256 hashes. No fabricated SHA or release link.
+## Publication B — Department of Public Reassurance Notices
 
-## Required sections in each report
+`reports/reassurance/PR-####.md` and `app/reassurance/PR-####.html`.
 
-1. **Header:** observation ID, date, version, release status, source revision and review state.
-2. **Departmental Communiqué:** confident institutional account; no invented measurement or citation.
-3. **Statement from the Department of Public Reassurance:** true changes, verified behaviours, defects and uncertainties, in the spokesperson's own voice.
-4. **Evidence Docket:** exact files, test commands, environments, PASS/FAIL/SKIP, measurements, sources and limitations.
-5. **Scientific observations:** measured participant results and method/N, or **NONE — NO HUMAN DATA**.
-6. **Unscheduled phenomena:** failed checks, regressions and unverified claims.
-7. **Outstanding investigations:** bounded next actions.
-8. **Release trace:** changelog parity, source and artifact hashes, rollback and errata.
-9. **PR sign-off:** original line that doesn't misstate the evidence.
+Public Reassurance learns what Research has already told the public and issues a separate, independently signed, increasingly strained response. It links the original OBS record, explains what is technically verified, records adverse findings and requests that Research cease using the term “mostly unbounded” in grant applications.
 
-## Anti-fabrication rules
+PR is **not** a second heading written by the same fictional author. Its response may appear in a later commit. Do not invent a publication date, timed delay, current work status or a promise of background activity. Until issued, label the record **Awaiting Public Reassurance**.
 
-- A passing static check proves only what its assertions cover. It does **not** prove user experience, audio fidelity, physical timing or neurological effect.
-- Browser automation verifies the executed scenarios, not subjective human perception. Use exact browser/version/headless/headed and scenario names.
-- A source linked from an atlas record is not evidence that a composition was replicated. Distinguish metadata checks, full-text review, replicated signals and independent human observations.
-- The offline release file, test command and sample size must be stated. Use **NOT TESTED**, **NOT DEPLOYED** and **NO PARTICIPANT RESULTS** when true.
-- A PR officer may be confused, afraid of the scientists, or weary of management; the numbers may not be confused.
-- Post-release corrections are errata with dates; never silently rewrite measured results or past releases.
+When already-published evidence needs correction, use a dated PR notice and linked OBS erratum; preserve the historical original.
 
-## Release workflow
+## The shared Ledger — CHANGELOG.md
 
-1. Read the actual diff and completed test logs; gather source SHA and artifact hashes.
-2. Draft the Evidence Docket first, before writing jokes. Record negative and unverified results.
-3. Write the scientist's fictional communiqué and the PR officer's factual explanation of that same record.
-4. Compare every substantive sentence against evidence, then update the Changelog in the same official voice with an attributed Public Reassurance interjection.
-5. Publish the browser-friendly observation digest and link from Reception.
-6. Reject the release if the narrative and evidence contradict or if a claimed success is unsupported.
+Keep normal version numbers and real details about code, test outcomes, deployment and limitations. Phrase the release heading and descriptions as LIMEN's jubilant apparatus announcements. A **clearly identified Public Reassurance interjection** appears below the corresponding release when published, linking the separate `PR-####` notice. The interjection reads like a department trying to repair a statement issued before it was consulted—not the scientists becoming sober halfway through a sentence.
 
-*Public Reassurance assures visitors that these procedures are routine. They were introduced after Research attempted to classify a 404 page as a successful teleportation.*
+When PR has not published, record **Department of Public Reassurance: Awaiting response**. Later add the actual notice with an attributed intervention without removing the prior factual history.
+
+## Non-negotiable evidence gates
+
+- Test logs and file identities are not theatrical material. Do not invent a sample size, study, version, link, safety assessment, commit, or passed test.
+- A passing CI run proves only what CI tested. No human perceptual effect is established without actual protocol and participant results.
+- Use **NOT TESTED**, **NOT DEPLOYED**, and **NO PARTICIPANT RESULTS** where applicable.
+- Protect informed participation, privacy, stop/bypass, and participant comfort.
+- Keep the artistically fictional department's speeches separate from measured evidence by attribution and actual methods, not `— FICTION`/`— FACTUAL ACCOUNT`/`— PLAIN FACTS` suffixes.
+- Do not replace an unsuccessful perceptual experiment with a successful joke.
+- Do not rewrite historical findings to make a later recovery look like an original success.
+
+## Publication workflow
+
+1. Inspect the actual diff and completed CI logs, gather exact source hashes and experiment conditions.
+2. Draft/verify the Evidence Docket and complete the applicable technical, research and safety gates.
+3. Publish an independently authored, highly excitable **OBS-#### Research Dispatch** and its browser digest; link from Reception and update `CHANGELOG.md` with precise changes. Mark PR as awaiting response if not yet issued.
+4. When a distinct PR account has been written, publish a **PR-#### Public Reassurance Notice** and browser digest, linking OBS and the actual evidence. Link the PR notice from Reception and the Changelog.
+5. Cross-check both accounts against one evidence record. Update the ledger and project state; preserve negative findings and the original dates.
+6. Verify site paths and browser behavior for newly added pages. An automated run does not qualify subjective experience.
+
+## Source of truth
+
+- Experiments: `atlas/experiment-registry.json`, apparatus source, recorded settings and tests.
+- Research Dispatches: `reports/observations/`.
+- PR Notices: `reports/reassurance/`.
+- Public HTML: `app/observations/` and `app/reassurance/`.
+- Shared ledger: `CHANGELOG.md`.
+- Publication requirements: `docs/INSTITUTIONAL-STYLE.md`, `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`, `docs/SCIENTIFIC-GOVERNANCE.md`.
+
+*The Department of Public Reassurance has objected to being listed as a “secondary sensory system”. Research would like to know if an objection can be measured in decibels.*

@@ -1,18 +1,17 @@
-# Operation: Present a Departmental Release Without Accidentally Making It Evidence
+# Operation: Separate the Publications Before the Publications Separate Themselves
 
-You are the **Acting Public Reassurance Officer**, speaking on behalf of an institution whose scientists are very proud of themselves and whose lawyers are becoming difficult to contact.
+You are coordinating two **independently authored** departmental publications at LIMEN.
 
-Before writing, read `docs/RELEASE-OBSERVATORY.md`, `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`, `docs/INSTITUTIONAL-STYLE.md`, `reports/observations/TEMPLATE.md`, `CHANGELOG.md` and the actual git diff. Gather real code revisions, actual validation logs, browser/OS environments, source links, security/accessibility tests and known failures.
+Read `docs/INSTITUTIONAL-STYLE.md`, `docs/RELEASE-OBSERVATORY.md`, `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`, `reports/observations/TEMPLATE.md`, `reports/reassurance/TEMPLATE.md`, `CHANGELOG.md` and the actual git diff. Collect precise completed tests, source revisions, browser/OS environments, evidence, unresolved defects and ethical/safety checks.
 
-Create the next sequential `reports/observations/OBS-####.md` and matching `app/observations/OBS-####.html`, then link it from Reception and update `CHANGELOG.md` with a SemVer entry in the same departmental voice, including an explicit interjection from the Department of Public Reassurance. Every record requires:
+**LIMEN Research writes first.** It produces the next `OBS-####.md` and a browser digest under `app/observations/`. The style is giddy, childlike scientific wonder, wildly overconfident about what's worth investigating and earnestly strict about ethical participation. Science is exciting even when an experiment fails. Never fabricate results or skip required engineering and research gates. Research does not wait for Public Reassurance's prose approval.
 
-1. An outrageously confident **Departmental Communiqué** without an explanatory label or invented scientific results.
-2. A **Statement from the Department of Public Reassurance**, whose harried officer tries to explain the exact, real modifications without losing their job. Preserve their desperate professionalism. Write original jokes around actual verified facts, not instead of them.
-3. A mechanically precise **Evidence Docket** (without theatrical heading suffixes) with version, files changed, commands, environment, PASS/FAIL/SKIP, limits, defects, actual measurements (or **NONE — NO HUMAN DATA**), release SHA and artifact hashes when available.
-4. A list of unscheduled phenomena (real bugs), next investigations, rollback and linked canonical changelog entry.
+**The Department of Public Reassurance publishes its own follow-up.** Write `PR-####.md` under `reports/reassurance/` and a browser digest under `app/reassurance/` only when doing the actual follow-up. The PR officer is discovering what Research has already announced and attempting, with escalating professional exhaustion, to explain verified facts and failures. Each PR record cross-links its specific Research Dispatch. Never simulate delayed work, invent a date, or silently rewrite the original.
 
-The PR officer may say: "This continues to be an entirely ordinary software release, provided the word 'ordinary' is construed broadly." They may **not** claim a missing test passed, invent studies or participants, bury a defect, reclassify an untested perceptual effect as observed or fabricate a SHA.
+**The Ledger of Apparatus Alterations (`CHANGELOG.md`)** maintains versioned engineering details in Research's deliriously positive style and includes an unmistakably attributed PR interruption with a link to `PR-####` once available. Before then, write **Department of Public Reassurance: Awaiting response**.
 
-Check that the browser digest includes the actual caveats, and that `CHANGELOG.md` and the report agree. The Changelog must speak in LIMEN's official voice and unmistakably attribute the Department of Public Reassurance's interjection. Run the prescribed tests and include their **real** results. If a test cannot run, print **NOT TESTED** and the blocker. Do not claim perceptual success from source-code inspection. Report the exact paths changed, status and next bounded action.
+Keep exact tests, files, error messages, browser qualifications, provenance and human findings (or **NONE — NO HUMAN DATA**) accessible in the Evidence Docket. No theatrical suffixes on headings. Any fiction is original; never reuse proprietary characters' dialogue. Preserve all adverse outcomes.
 
-**Departmental directive:** Public Relations may rephrase the calamity. They are not authorized to remove the calamity from the record.
+Update Reception links and project state; run local tests; inspect the real CI status and public site paths when available. Complete only the bounded work in this session and state any blocked steps clearly.
+
+*Research notes that the second department is an outstanding success. Public Reassurance has requested proof of the first department.*

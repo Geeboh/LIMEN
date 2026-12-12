@@ -1,50 +1,44 @@
-# OBS-XXXX — [Observation title]
+# OBS-XXXX — [Research Dispatch title]
 
-**Record:** Release observation / [pre-release | released | withdrawn | corrected]  
-**Apparatus version:** `x.y.z`  
+**Published by:** LIMEN Research  
 **Date:** YYYY-MM-DD  
-**Source revision:** [SHA / NOT COMMITTED]  
-**Public Reassurance Officer:** [departmental role or author]
+**Apparatus version:** `x.y.z`  
+**Status:** [pre-release | released | withdrawn | corrected]  
+**Source revision:** [actual SHA / NOT COMMITTED]  
+**Reassurance correspondence:** [PR-#### link / Awaiting Public Reassurance]
 
-## Departmental Communiqué
+## Research Dispatch
 
-[The scientists confidently declare something spectacular and potentially irrelevant. This section is not evidence.]
-
-## Statement from the Department of Public Reassurance
-
-[The weary PR person gives **true**, concrete changes and verified results, while struggling heroically to make the department's decisions sound normal. Include actual limitations and outright failures. Anxiety and jokes must not obscure facts.]
+[Scientists are giddy, fearless and fiercely committed to conducting ethical experiments. Describe a genuinely interesting question, what was built and why it matters. Let the excitement be spectacular. Do not invent effects, participants, measurements or reproducible discoveries.]
 
 ## Evidence Docket
 
-### Apparatus changes
-
-- [files/behaviour, exact technical terms, source revision]
+### Apparatus alterations
+- [exact files and engineering changes]
 
 ### Qualification register
 
-| Test / method | Environment | Actual result | Qualification limits |
+| Test / method | Device and environment | Actual result | What it does not prove |
 | --- | --- | --- | --- |
-| [command] | [OS/versions] | [PASS/FAIL/SKIP with counts] | [what it does not prove] |
+| [command] | [OS/browser/version] | [PASS/FAIL/SKIP with counts] | [limits] |
 
-### Scientific observations
+### Human observations
+[NONE — NO HUMAN DATA, unless supported by participant consent, protocol, sample size, actual observations and source artifacts.]
 
-**NONE — NO HUMAN DATA**, unless backed by actual protocol, sample size, conditions, results and source artifacts.
+### Unscheduled phenomena
+- [real defects, failure conditions, severity and links]
 
-### Unscheduled phenomena and known limitations
+### Next experiments
+- [bounded question, controls and acceptance evidence]
 
-- [ID, steps, severity, actual evidence; include NOT TESTED where appropriate]
+## Research release trace
 
-### Next investigations
-
-- [focused actions and acceptance gates]
-
-## Release trace and public accountability
-
-- `CHANGELOG.md` entry: [link]
+- Changelog: [link]
 - Commit: [verified SHA / NOT COMMITTED]
-- Tag: [actual tag / NOT TAGGED]
-- Artifact SHA-256: [computed hash / NOT GENERATED]
-- Rollback: [actual instructions / NOT APPLICABLE]
-- Reviewer: [actual, or NOT REVIEWED]
+- Tag: [actual / NOT TAGGED]
+- Artifact SHA-256: [verified / NOT GENERATED]
+- Rollback: [actual steps / NOT APPLICABLE]
 
-**Public Reassurance sign-off:** [One truthful, gloriously strained sentence.]
+*Research sign-off: [original, irrepressibly delighted statement that does not claim an unverified outcome]*
+
+**Note:** The Department of Public Reassurance speaks in its **own** PR-#### publication, not by taking over Research's narrative here.

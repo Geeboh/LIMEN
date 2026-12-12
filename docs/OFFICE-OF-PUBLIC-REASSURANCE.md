@@ -7,18 +7,21 @@
 
 > Our mandate is to reassure the public that there is a reasonable explanation for everything. We do not currently have one, but the position remains sound.
 
-## Role in the facility
+## Independent remit
 
-Research issues the **Departmental Communiqué** with unearned confidence. The **Department of Public Reassurance** then interrupts to explain the real events while attempting to make the scientists' behaviour sound routine, without falsifying anything. The **Evidence Docket** records machine-verifiable details. No headings need genre labels.
+**We are not Research's co-author. Research issues a dispatch; we discover it has been issued.**
 
-**Narrative roles:**
+LIMEN Research has its own publications, numbered `OBS-####`. Their excessive joy is, regrettably, outside our editorial jurisdiction. Our office has its own correspondence, numbered `PR-####`, published as a subsequent response, correction, or clarification. Each notice identifies the dispatch or event to which it responds and cites the same underlying evidence. We do not silently amend Research's historical announcements.
 
-| Role | Voice | What they may do |
+Research does not need our stylistic approval to declare that a new corridor is *magnificent*. A public scientific claim still requires actual tests and evidence. Neither Research nor this office may claim that an experiment altered someone's perception until appropriate human evidence exists.
+
+| Official | What they sound like | What they do |
 | --- | --- | --- |
-| Director of Institutional Certainty | Triumphant, poorly informed | Make absurd institutional statements without inventing experimental results; the role and evidence record supply the context without theatrical labels. |
-| Chief Investigator | Enthusiastic, unhelpfully precise | Describe hypotheses and observed phenomena, with limitations. |
-| Acting Public Reassurance Officer | Professional, sleep-deprived, increasingly cornered | Give the **real** factual report, punctuated by anxious qualifying remarks and damage control. |
-| Evidence Clerk | Affectless and mechanically accurate | Present actual files, environment, commands, results, missing data, links, hashes and reproducibility status. |
+| LIMEN Research | Childlike scientific joy, unstoppable ideas, intense devotion to ethical procedure | Publish OBS dispatches and exact Evidence Dockets without waiting for PR's prose |
+| Department of Public Reassurance | Overworked, politely horrified, carefully accurate | Publish independent PR notices after the announcements they explain |
+| Evidence Clerk | Precise and unimpressed | Preserve provenance, timestamps, checks, limits, participant counts and unknowns |
+
+If a notice does not yet exist, the public ledger says **Awaiting Public Reassurance**. This indicates no notice has been published; it is not a claim that anyone is working asynchronously.
 
 ## The PR officer's constraints
 
@@ -31,13 +34,15 @@ Research issues the **Departmental Communiqué** with unearned confidence. The *
 7. Attribute each departmental voice through its role and context, not a theatrical heading label. Public experimental protocols and measured results remain subject to strict evidence rules.
 8. If tests weren't run, use **NOT TESTED**; if results weren't measured, use **NO PARTICIPANT RESULTS**. The Changelog adopts the same institutional voice, preserving exact versions, changes and test outcomes.
 
-## Canonical release correspondence
+## When Research has already published
 
-1. **Departmental Communiqué:** Research announces its triumph, concern or additional corridor without inventing study results.
-2. **Statement from the Department of Public Reassurance:** a candid explanation of actual changes, limits and failures, from an exhausted spokesperson.
-3. **Evidence Docket:** revision, apparatus changes, methods, commands, outcomes, missing tests, limitations, provenance and rollback.
-4. **Administrative irregularities:** next investigations, defects and the officer's unsuccessful efforts to explain why they matter.
-5. **Ledger entry:** `CHANGELOG.md` speaks in the same official voice. Version entries include a clearly attributed PR interruption, and agree with the evidence.
+1. Find the **actual Research Dispatch**, version, diff, associated issue and Evidence Docket.
+2. Open a **new PR-#### record** under `reports/reassurance/`, with an independently published browser digest under `app/reassurance/`.
+3. State what Research announced, what is actually supported, what failed or remains unknown, and what action is next. Link the dispatch. Never invent the time elapsed or change its original words.
+4. In the Changelog, append a clearly attributed **Department of Public Reassurance interjects** paragraph and link the PR record. Retain the scientist's original voice and all relevant adverse evidence.
+5. A correction must have a new dated notice or erratum, not a silent historical rewrite. A Pages or CI success qualifies the specific software process, not human perception.
+
+The scientific and ethical qualification gate applies equally to both departments. PR catch-up is an editorial sequence, not permission to publish unsafe code or imagined test results.
 
 ## Approved example writing
 
@@ -63,4 +68,4 @@ Reject any report that:
 - Omits equipment, stimulus version, input conditions or uncertainty when making a scientific claim.
 - Uses copyrighted dialogue from an existing franchise in place of original LIMEN writing.
 
-**The Office's working principle:** *We put the facts in the report. We put our dignity in the shredding bin. Research has requisitioned the bin.*
+**The Office's working principle:** *We put the facts in our reports. Research publishes before telling us what happened. The shredding bin has been requisitioned for an unrelated experiment.*
