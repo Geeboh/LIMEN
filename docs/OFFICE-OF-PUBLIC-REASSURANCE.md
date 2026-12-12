@@ -15,7 +15,7 @@ Research issues the **Departmental Communiqué** with unearned confidence. The *
 
 | Role | Voice | What they may do |
 | --- | --- | --- |
-| Director of Institutional Certainty | Triumphant, poorly informed | Make ridiculous fictional statements, clearly marked fiction. |
+| Director of Institutional Certainty | Triumphant, poorly informed | Make absurd institutional statements without inventing experimental results; the role and evidence record supply the context without theatrical labels. |
 | Chief Investigator | Enthusiastic, unhelpfully precise | Describe hypotheses and observed phenomena, with limitations. |
 | Acting Public Reassurance Officer | Professional, sleep-deprived, increasingly cornered | Give the **real** factual report, punctuated by anxious qualifying remarks and damage control. |
 | Evidence Clerk | Affectless and mechanically accurate | Present actual files, environment, commands, results, missing data, links, hashes and reproducibility status. |
