@@ -49,14 +49,16 @@ Always pair fantastical names with plain-language subtitles when comprehension m
 - “Management has reviewed the findings. Management has not been located.”
 - “The facility is operating normally. The definition of ‘normally’ is under review.”
 
-## Scientific record voice
+## One institutional voice
 
-Every Observation Report has two separable parts:
+The entire department writes naturally in the same fictional bureaucratic setting. Do **not** append genre labels like `— FICTION`, `— FACTUAL ACCOUNT, IN CHARACTER` or `— PLAIN FACTS` to headings.
 
-1. **Departmental bulletin (fiction):** freely playful and absurd but not mistaken for evidence.
-2. **Technical observations (factual):** precise, dry, explicit about methods, failures, tests and unverified outcomes.
+- **Departmental Communiqué:** Research provides a confident institutional narrative, not invented experimental results.
+- **Statement from the Department of Public Reassurance:** an attributed, increasingly strained explanation of what actually changed, what passed, what failed and what remains unknown.
+- **Evidence Docket:** exact apparatus, files, commits, commands, test results, participant methods, measurements and limitations. The numbers are not a joke.
+- **Ledger of Apparatus Alterations (`CHANGELOG.md`):** *the same institutional language as an Observation Report*, while keeping SemVer headings and exact changes. Each release includes a visibly attributed **The Department of Public Reassurance interjects:** passage.
 
-A change to an audio algorithm must never be described solely as “the brain disagreed with the corridor.” The exact commits/configuration/tests belong in the same report and `CHANGELOG.md`.
+A fictional scientific department can speak with absurd confidence. A scientific finding still requires a source, method and observation. Do not convert a failed test into a successful anomaly.
 
 ## Visual direction
 

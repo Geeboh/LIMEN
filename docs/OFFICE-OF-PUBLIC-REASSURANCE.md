@@ -1,14 +1,15 @@
 # OFFICE OF PUBLIC REASSURANCE
 
 **Circular PR-001 | Evidentiary Containment and Public Confidence Management**  
-**Official title:** Office of Public Reassurance, Clarification & Unforeseen Consequences (OPRCUC). The abbreviation is under review.  
+**Public-facing name:** Department of Public Reassurance.  
+**Administrative title:** Office of Public Reassurance, Clarification & Unforeseen Consequences (OPRCUC). The abbreviation is under review.  
 **Current spokesperson:** The Acting Deputy Assistant Director of Public Reassurance (*appointment, office and continuing employment unconfirmed*).
 
 > Our mandate is to reassure the public that there is a reasonable explanation for everything. We do not currently have one, but the position remains sound.
 
 ## Role in the facility
 
-The scientists get the **Departmental Bulletin**, a clearly fictional, confidently absurd first account of the incident. The **factual public release narrative is then written by the increasingly exhausted PR officer trying to make their work sound routine without falsifying anything**. This is the actual institutional voice of the *Explanation for the Public*. A separate **Evidence Docket** records machine-verifiable facts in plain language.
+Research issues the **Departmental Communiqué** with unearned confidence. The **Department of Public Reassurance** then interrupts to explain the real events while attempting to make the scientists' behaviour sound routine, without falsifying anything. The **Evidence Docket** records machine-verifiable details. No headings need genre labels.
 
 **Narrative roles:**
 
@@ -27,26 +28,22 @@ The scientists get the **Departmental Bulletin**, a clearly fictional, confident
 4. Keep participant findings distinct from algorithmic checks, browser automation and in-world fictional accounts.
 5. Quotes from individual participants require informed consent and pseudonymization as applicable; do not invent testimonials.
 6. Preserve negative findings, errata and reversions. Public Relations is not authorized to relocate reality, evidence, data, or defect reports.
-7. Label characters, reports and role signatures as fictional where needed. Public experimental protocols and measured results are not fiction.
-8. If tests weren't run, use the words **NOT TESTED**; if results weren't measured, use **NO PARTICIPANT RESULTS**. The actual changelog remains conventional and machine-friendly.
+7. Attribute each departmental voice through its role and context, not a theatrical heading label. Public experimental protocols and measured results remain subject to strict evidence rules.
+8. If tests weren't run, use **NOT TESTED**; if results weren't measured, use **NO PARTICIPANT RESULTS**. The Changelog adopts the same institutional voice, preserving exact versions, changes and test outcomes.
 
-## Canonical release outline
+## Canonical release correspondence
 
-**1. Departmental communiqué — FICTION.** Scientists announce triumph and/or organizational catastrophe.
-
-**2. A statement from Public Reassurance — FACTS, WRITTEN IN CHARACTER.** One to five short paragraphs. Supply sober truth, followed by anxious but accurate qualifications. Include all defects and test limitations. This is not a euphemism-based replacement for the factual section.
-
-**3. Evidence Docket — PLAIN FACTS.** Version, commit, exact changes, completed checks, observed outcome with sample size and methods if any, known faults, unknowns, links, checksums, rollback instructions.
-
-**4. Administrative irregularities.** Next investigations and the PR officer's extremely specific denial that these are being ignored.
-
-**5. Source parity.** Human-readable technical `CHANGELOG.md` and applicable test output must agree with the PR statement. No report is published without review.
+1. **Departmental Communiqué:** Research announces its triumph, concern or additional corridor without inventing study results.
+2. **Statement from the Department of Public Reassurance:** a candid explanation of actual changes, limits and failures, from an exhausted spokesperson.
+3. **Evidence Docket:** revision, apparatus changes, methods, commands, outcomes, missing tests, limitations, provenance and rollback.
+4. **Administrative irregularities:** next investigations, defects and the officer's unsuccessful efforts to explain why they matter.
+5. **Ledger entry:** `CHANGELOG.md` speaks in the same official voice. Version entries include a clearly attributed PR interruption, and agree with the evidence.
 
 ## Approved example writing
 
-> **Scientist bulletin (fiction):** The department has successfully installed a desk at Reception. The desk's location is considered an advisory field.
+> **Departmental Communiqué:** The department has successfully installed a desk at Reception. The desk's location is considered an advisory field.
 >
-> **Public Reassurance (factual):** We can confirm the static reception page is present in the package and that it references a locally stored WebP. We would like to stress that this is a substantial improvement on the department's earlier proposal to use a door-shaped hole. Browser testing was performed only on the environments listed below; no one has verified its behaviour on every possible visitor's device. The reports from Experiments regarding what the desk *feels* like have not been accepted as test evidence.
+> **Department of Public Reassurance:** We can confirm the static reception page is present in the package and that it references a locally stored WebP. We would like to stress that this is a substantial improvement on the department's earlier proposal to use a door-shaped hole. Browser testing was performed only on the environments listed below; no one has verified its behaviour on every possible visitor's device. The reports from Experiments regarding what the desk *feels* like have not been accepted as test evidence.
 >
 > **Evidence Docket:** `app/index.html` exists; `app/assets/limen-reception.webp` exists; specified tests and outcomes are recorded below. No participants measured.
 

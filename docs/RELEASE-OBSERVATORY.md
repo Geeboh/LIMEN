@@ -4,33 +4,35 @@
 
 Read [`OFFICE-OF-PUBLIC-REASSURANCE.md`](OFFICE-OF-PUBLIC-REASSURANCE.md) before writing any release. **The anxiety is fictional. The engineering evidence is not.**
 
-## Two audiences, two layers, one source of truth
+## One institutional voice, one source of truth
 
-- **Institutional story:** The scientists' *Departmental Communiqué* (labelled **FICTION**). Funny, theatrical, not evidence.
-- **Factual press release:** The PR officer's *Public Reassurance Statement* (labelled **FACTUAL ACCOUNT / IN CHARACTER**). Precise, strained, and candid about what's broken, missing or unverified. The humour is a commentary on actual facts, never a substitute for them.
-- **Evidence Docket:** An unsentimental checklist and exact test records. Developers, scientists, auditors and automated tools should be able to find the result without parsing jokes.
-- **Canonical change record:** `CHANGELOG.md` uses ordinary SemVer sections for reliable diffing. Its personality may appear in a sign-off, never instead of an exact code change.
+- **Departmental Communiqué:** Research's confident announcement, never a source of fabricated data.
+- **Statement from the Department of Public Reassurance:** an identifiable intervention explaining genuine changes, qualifications, failures and uncertainties.
+- **Evidence Docket:** exact files, test results, platform versions, methods, sample sizes and known limitations.
+- **Ledger of Apparatus Alterations:** `CHANGELOG.md` uses the same institutional voice as the reports, normal version headings, real engineering changes and at least one unmistakably attributed **The Department of Public Reassurance interjects:** paragraph per release.
+
+Do not append `— FICTION`, `— FACTUAL ACCOUNT, IN CHARACTER` or `— PLAIN FACTS` to section headings. Make evidence distinct through rigorous content, not awkward labels.
 
 ## Release records
 
 - `reports/observations/OBS-0001.md` is the bootstrap report; `OBS-0002.md` is the first commissioning incident. Future reports use sequential immutable IDs.
 - `reports/observations/TEMPLATE.md` is the standard copy template.
 - `app/observations/OBS-0001.html` and `OBS-0002.html` are browseable digests. Each shipped release needs a page accessible from Reception.
-- `CHANGELOG.md` is the conventional technical ledger.
+- `CHANGELOG.md` is the departmental technical ledger, with factual changes and an attributed interruption from Public Reassurance.
 - `PROJECT_STATE.md` and roadmap milestones must reflect actual release readiness.
 - When published, record the Git tag, commit SHA, packaged artifacts and SHA-256 hashes. No fabricated SHA or release link.
 
 ## Required sections in each report
 
 1. **Header:** observation ID, date, version, release status, source revision and review state.
-2. **Departmental Communiqué — FICTION:** outrageous scientific or institutional claim. No false citation, participant statement or invented metric.
-3. **Statement from Public Reassurance — FACTUAL / IN CHARACTER:** truthful account of changes, verified behaviours, defects, and uncertainties, narrated by someone desperately trying to make the project appear normal.
-4. **Evidence Docket — VERIFIED FACTS:** actual files changed, test commands, host/browser environment, PASS/FAIL/SKIP, measurements, source links, provenance and known limitations.
-5. **Scientific observations:** only real trial results with protocol and N; otherwise **NONE — NO HUMAN DATA**.
-6. **Unscheduled phenomena:** defects, failed controls, regressions and unverified claims, including impact and owner.
-7. **Outstanding investigations:** specific next checks and decision gates.
-8. **Release trace:** changelog parity, source and file hashes if known, rollback/restore path, reviewer, errata.
-9. **PR sign-off:** an original in-character line that does not alter the factual status.
+2. **Departmental Communiqué:** confident institutional account; no invented measurement or citation.
+3. **Statement from the Department of Public Reassurance:** true changes, verified behaviours, defects and uncertainties, in the spokesperson's own voice.
+4. **Evidence Docket:** exact files, test commands, environments, PASS/FAIL/SKIP, measurements, sources and limitations.
+5. **Scientific observations:** measured participant results and method/N, or **NONE — NO HUMAN DATA**.
+6. **Unscheduled phenomena:** failed checks, regressions and unverified claims.
+7. **Outstanding investigations:** bounded next actions.
+8. **Release trace:** changelog parity, source and artifact hashes, rollback and errata.
+9. **PR sign-off:** original line that doesn't misstate the evidence.
 
 ## Anti-fabrication rules
 
@@ -46,7 +48,7 @@ Read [`OFFICE-OF-PUBLIC-REASSURANCE.md`](OFFICE-OF-PUBLIC-REASSURANCE.md) before
 1. Read the actual diff and completed test logs; gather source SHA and artifact hashes.
 2. Draft the Evidence Docket first, before writing jokes. Record negative and unverified results.
 3. Write the scientist's fictional communiqué and the PR officer's factual explanation of that same record.
-4. Compare every substantive sentence against evidence, then update the technical changelog.
+4. Compare every substantive sentence against evidence, then update the Changelog in the same official voice with an attributed Public Reassurance interjection.
 5. Publish the browser-friendly observation digest and link from Reception.
 6. Reject the release if the narrative and evidence contradict or if a claimed success is unsupported.
 

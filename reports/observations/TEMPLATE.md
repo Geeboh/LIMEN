@@ -4,17 +4,17 @@
 **Apparatus version:** `x.y.z`  
 **Date:** YYYY-MM-DD  
 **Source revision:** [SHA / NOT COMMITTED]  
-**Public Reassurance Officer:** [fictional role, explicitly marked]
+**Public Reassurance Officer:** [departmental role or author]
 
-## Departmental communiqué — FICTION
+## Departmental Communiqué
 
 [The scientists confidently declare something spectacular and potentially irrelevant. This section is not evidence.]
 
-## Statement from Public Reassurance — FACTUAL ACCOUNT, IN CHARACTER
+## Statement from the Department of Public Reassurance
 
 [The weary PR person gives **true**, concrete changes and verified results, while struggling heroically to make the department's decisions sound normal. Include actual limitations and outright failures. Anxiety and jokes must not obscure facts.]
 
-## Evidence Docket — UNEMBELLISHED FACTS
+## Evidence Docket
 
 ### Apparatus changes
 
