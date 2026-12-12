@@ -19,7 +19,7 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 2. Break changes into small, testable tasks and keep `PROJECT_STATE.md` current.
 3. Run `python3 tools/validate.py` and `python3 -m unittest discover -s tests -v`.
 4. Check JavaScript parse (`node --check`) where Node is installed; perform real browser tests and note if unavailable.
-5. A release needs `reports/observations/OBS-xxxx.md` + `CHANGELOG.md`, with evidence status separated from fictional comments.
+5. A release needs `reports/observations/OBS-xxxx.md` + `CHANGELOG.md`. Both speak in the same departmental voice with a clearly attributed interjection from the Department of Public Reassurance. Keep evidence, results and limitations exact; avoid theatrical genre labels in headings.
 6. GitHub Pages must publish `app/` only, after repository-specific Pages configuration. Validate the built site at the deployed base path.
 7. Preserve the canonical artwork and signage. Do not modify images or the user's approved text without asking unless directly requested.
 

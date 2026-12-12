@@ -34,7 +34,7 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
 | Browser reception and initial demonstrations | [`app/`](app/) | Built; runtime browser listening not independently qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
-| Scientific observation notes + conventional changelog | [`reports/`](reports/) | OBS-0001 prepared |
+| Scientific Observation Reports + departmental Changelog | [`reports/`](reports/) | OBS-0001 prepared |
 | OMP handover | [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) | Ready |
 | Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation; deployment requires your repo |
 
@@ -58,7 +58,7 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 
 ### Initial release and commissioning
 
-[`reports/observations/OBS-0001.md`](reports/observations/OBS-0001.md) is written as a departmental Observation Report. [`CHANGELOG.md`](CHANGELOG.md) tracks the actual modifications. The difference between these documents is deliberate: creative narration is never allowed to replace technical evidence.
+[`reports/observations/OBS-0001.md`](reports/observations/OBS-0001.md) is written as a departmental Observation Report. [`CHANGELOG.md`](CHANGELOG.md) tracks the actual modifications. Both documents use the same institutional voice, with clear interruptions from the Department of Public Reassurance. Creative narration never replaces technical evidence.
 
 ## Build and validate
 
@@ -75,7 +75,7 @@ The website contains no CDN dependencies, account sign-in, remote font loading o
 
 The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
 
-**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). The integrity workflow passed; the Pages workflow needs GitHub Pages enabled under Settings → Pages → Source: **GitHub Actions**. **No public site has yet been verified.** See [OBS-0002](reports/observations/OBS-0002.md).
+**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). The integrity workflow passed. Following the initial Pages failure, [publication run 48974958003](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) succeeded on attempt 2, and the owner reported the public entrance working. Independent browser and headphone qualification remains outstanding. See [OBS-0002](reports/observations/OBS-0002.md).
 
 ---
 

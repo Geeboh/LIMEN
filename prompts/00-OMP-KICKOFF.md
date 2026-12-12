@@ -34,9 +34,9 @@ LIMEN studies and composes differences among physical stimulus, expectation, rep
 
 **T3 — Experiment kernel scope:** propose a small schema and capture conventions for auditable trials. Do **not** over-engineer or refactor the PHONOMA legacy demonstration before its regression behavior is measured. Prefer minimal changes that preserve working experiments.
 
-**T4 — Release Observatory:** write or amend one accurate Observation Report and `CHANGELOG.md` describing actual changes, tests, limitations and outstanding anomalies. Any comedic language must be labelled narrative; scientific observations must be literal.
+**T4 — Release Observatory:** write or amend one accurate Observation Report and `CHANGELOG.md` describing actual changes, tests, limitations and outstanding anomalies. Use the same institutional voice in release notes and Changelog without genre labels on headings. A clearly attributed Department of Public Reassurance interjection is required. Scientific claims, tests and failures must remain literal.
 
-**T5 — Pages enablement and publication readiness:** check GitHub Pages workflow, README banner, source licensing, privacy/security and static-only site footprint. Bootstrap code is already on `main`. Verify Pages is enabled before treating any URL as live. `actions/configure-pages@v5` initially failed due to missing Pages enablement; no admin API workaround is authorized. The repository owner can enable Pages through Settings → Pages → GitHub Actions. Commit only measured remediation changes on the intended branch. Report exact commit SHA and actual Pages status; never fabricate deployment success.
+**T5 — Public entrance qualification:** Pages configuration was completed and [run 48974958003](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) succeeded on attempt 2; the owner reports the site opens. Verify actual links, assets, keyboard access, README banner, privacy/security, licensing and static-only footprint in supported browsers. Do not confuse deployment success with browser/headphone qualification. Report exact revision and checked evidence.
 
 ### Engineering operating rules
 

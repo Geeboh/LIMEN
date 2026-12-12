@@ -17,3 +17,6 @@ Date: 2026-12-12. Rationale: every release reports test methods, evidence and an
 
 ## D-006 — Artistic identity approved
 Date: 2026-12-12. Reception hero uses user-directed cool gray-green office-like late-century institutional visuals, with exact taglines and signage preserved in HTML.
+
+## D-007 — One department, one voice; explanatory labels retired
+Date: 2026-12-13. Observation Reports, public digests and the Changelog use the same fictional institutional tone without section labels announcing genres. The Department of Public Reassurance interrupts clearly by name. Evidence Dockets and versioned test results remain literal, specific and auditable.
