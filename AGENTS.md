@@ -32,6 +32,13 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 - Keep the approved LIMEN wordmark's widely spaced typography and the impossible-threshold identity consistent. No invented genre labels such as “fiction” or “in character” in public dispatch headings.
 - The repository's development documentation may discuss its fictional setting plainly. The theatrical boundary applies to the visitor-facing experience, not engineering transparency.
 
+## Custodial Easter egg / independent unofficial voice
+
+- Reception's understated `B-00 / SERVICE ACCESS` footer entry points to `app/custodial/closet.html`; the ajar door leads to `app/custodial/shift-notes.html`. Keep it discoverable but out of primary navigation, keyboard accessible, mobile friendly, offline first, and free of telemetry.
+- The journal is a **third, unofficial, original voice**, not a LIMEN Research dispatch, a Public Reassurance notice, a scientific evidence source, or part of the Changelog's departmental record. The janitor is a seasoned, unimpressed, sharp-eyed facilities worker: no briefing, every key, all the cleanup. Dry practical complaints, wry petty grudges, mundane maintenance priorities; never omniscient, theatrical, derivative of an existing TV character, or knowingly explaining impossible phenomena.
+- Notes may loosely echo actually published `OBS-####`/`PR-####` material but must not fabricate events as real measured outcomes. If linking to official publications, verify they exist. Prefer short independently enjoyable personal anecdotes, appended as individually numbered shift notes. Do not auto-generate fictional dated entries on a timer; write them deliberately.
+- Never put explicit out-of-character fiction disclaimers on these in-world pages. Preserve safety/provenance disclosures on actual apparatus pages.
+
 ## Departmental voice
 
 LIMEN Research uses exuberant childlike scientific wonder and genuine ethical diligence. The separate Department of Public Reassurance responds in anxious professional prose. Read `docs/INSTITUTIONAL-STYLE.md`, `docs/RELEASE-OBSERVATORY.md`, and `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`; all exact engineering results must remain auditable.
