@@ -94,3 +94,17 @@ The janitor writes privately from the facilities perspective. This voice is dist
 Tone: tersely observant, dry, irreverent, sometimes mildly spiteful, not cruel. The humour is rooted in understated contrasts between routine cleaning and physically contradictory facilities. Make an original LIMEN character, not the Scrubs janitor or any other existing character: no borrowed lines, names, signature set pieces, or impersonation. Notes are short personal accounts, not validated scientific findings or official evidence dockets. Real dispatches may inspire cross-links without inventing technical results.
 
 **Easter egg:** Reception's tiny `B-00 / SERVICE ACCESS` footer link opens `app/custodial/closet.html`. The visual ajar door opens `app/custodial/shift-notes.html`. Keep the closet as an understated space, not a spooky portal, and retain keyboard / mobile / reduced-motion accessibility. Do not add the journal to the main navigation. The archive of shift notes may grow manually with new observations; no false background updates or dates.
+
+## Corrected impossible-threshold mark (visual acceptance pending)
+
+The user-supplied annotated reference distinguishes two essential geometry features:
+
+1. **Green-arrow detail:** the right-hand jade wall/frame ends in an *upward triangular peak* at its top. That pointed silhouette must remain visible and must not become a peak on the diagonal beam.
+2. **Magenta-arrow detail:** the slanting receding inner frame gradually acquires light and softly blends tonally into the broad, pale foreground frame along its length. Avoid sharp high-contrast stripes, a flat uniformly grey beam, or changing the beam into an extra wall.
+3. **Unchanged internal corridor:** retain the original green-grey nested frame shadows, distant light opening, and stepped perspective floor tones; the new blending concerns the beam-to-foreground relationship, not flattening the entire portal.
+
+The candidate editable SVG is `app/assets/limen-impossible-threshold.svg`; compare at full size against the annotated uploaded reference before considering it approved. Any brand standard board must feature the same geometry, not invent a different peak in the miniatures. Keep widely tracked LIMEN lettering. Treat brand standards and artwork changes as requiring visual review.
+
+## Custodial environment corrective directive
+
+The initial closet's illustrated, pseudo-3D CSS shelves and hinge animation were rejected as cheesy 1990s Flash-style presentation. Use the same understated, photorealistic institutional material language as the reception: worn painted walls, fluorescent light, utility signage, concrete/linoleum floor, real depth and an ajar service door. No cartoon props, playful animations, exaggerated portal effects or interface-like decorative furniture. `app/custodial/closet.html` now contains a more architectural SVG scene as a temporary, self-contained improvement, not a replacement for a final photorealistic asset. Door remains a real accessible link to `shift-notes.html`; the janitor's established prose voice and blog content are retained verbatim.
