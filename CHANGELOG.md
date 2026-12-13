@@ -42,9 +42,8 @@
 - PHONOMA, Boundary Lab, OBS-0004, PR-0001, brand standards and custodial notes rendered at 320×844. No audio, touchscreen or orientation interaction was exercised.
 - OMP browser startup failed because the Linux session has no X server / `$DISPLAY`. Playwright Fast planning stopped because this static repository has no `package.json`. Interactive browser checks remain unavailable.
 - No real mobile browser, 200% zoom, formal contrast measurement, screen reader, or human perceptual outcomes were tested.
-- Pages last succeeded at remote SHA `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`. This integration candidate is not yet pushed or deployed.
+- GitHub Pages workflow [49084227170](https://github.com/Geeboh/LIMEN/actions/runs/49084227170) succeeded for commit `4bbce14311c1deb86a5b67a30f82e712e66ef082`. Chrome 157 headless loaded Reception, PHONOMA, Boundary Lab, OBS-0008, PR-0001 and custodial notes at the deployed base path `https://geeboh.github.io/LIMEN/`.
 
-**Department of Public Reassurance:** We can confirm that the mark and its variants now share one source. The 320 px image crop still hides part of the physical reception sign. This is a framing limitation, not a discovery concerning opacity.
 ## Earlier local qualification — OBS-0003
 - The previous local qualification and its recorded tests remain in [OBS-0003](reports/observations/OBS-0003.md). It does not include the current atlas source reviews or Reception signage fix.
 
