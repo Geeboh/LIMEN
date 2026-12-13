@@ -1,0 +1,5 @@
+:root {
+  --brand-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-weight: 750;
+  --brand-tracking: .26em;
+}

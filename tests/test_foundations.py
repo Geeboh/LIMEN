@@ -44,8 +44,20 @@ class TestFoundations(unittest.TestCase):
         for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
             self.assertIn('href="'+path+'"',html)
             self.assertTrue((ROOT/'app'/path).is_file(),path)
+    def test_custodial_access_stays_discreet_and_preserves_notes(self):
+        portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
+        navigation=portal.split('</nav>',1)[0]
+        self.assertIn('aria-label="Service access B-00"',portal)
+        self.assertNotIn('custodial/closet.html',navigation)
+        closet=(ROOT/'app/custodial/closet.html').read_text(encoding='utf-8')
+        self.assertIn('href="shift-notes.html"',closet)
+        self.assertIn('aria-label="Open the ajar custodial door',closet)
+        notes=(ROOT/'app/custodial/shift-notes.html').read_text(encoding='utf-8')
+        self.assertEqual(notes.count('<article>'),8)
+        for number in range(1,9):
+            self.assertIn(f'Shift note {number:03d}',notes)
     def test_brand_publication_links_are_local_and_styles_are_separate(self):
-        for path in ('observations/OBS-0008.html','brand-standards.html','external-reference.html'):
+        for path in ('observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0008.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html'):
             page=ROOT/'app'/path
             html=page.read_text(encoding='utf-8')
             self.assertNotRegex(html,r'<style\b|\sstyle=',path)

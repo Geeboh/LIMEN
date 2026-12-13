@@ -2,25 +2,49 @@
 
 *Maintained by the Department of Perceptual Discrepancies, with unsolicited assistance from the Department of Public Reassurance.*
 
-## [Unreleased] — The Explanatory Labels Have Been Reassigned (2026-12-13)
+## [Unreleased] — 2026-12-13
 
 ### LIMEN Research dispatch · OBS-0005 — The reception sign is legible
 - Restored the approved WELCOME signage and made atlas full-text status visible and filterable.
 - Added full-text source reviews for P-0035 and P-0082; six other P0 records remain at abstract-check status.
 - Regenerated the atlas browser data and added source-link/status validation.
-- Added a standalone digest and research report. PHONOMA and Boundary Lab implementation files were not changed.
+- Added a standalone digest and research report. PHONOMA and Boundary Lab implementation files were not changed in OBS-0005.
 
-**Department of Public Reassurance:** Awaiting response.
+**Department of Public Reassurance:** Awaiting Public Reassurance.
+
+### LIMEN Research dispatch · OBS-0006 — THE HEADING IS DISSOLVING. THE SIGN IS STILL HERE.
+- Moved Reception presentation and filter behavior into local `app/assets/reception.css` and `app/assets/reception.js`; `atlas-seed.js` remains the separate data asset.
+- Matched the opening wordmark font to the top-menu LIMEN brand. Added a static right-side fade with a solid fallback and no mask on narrow screens.
+- Preserved in-flight Boundary Lab and report responsive CSS. Corrected the narrow-screen and landscape Reception composition after screenshot review.
+
+**Department of Public Reassurance:** Awaiting Public Reassurance.
+
+### LIMEN Research dispatch · OBS-0007 — Complex pitches, precise questions!
+- Reviewed the full text of primary source SRC-002. Promoted SRC-002 and P-0004 to `full_text_checked` with the source's small-sample and stimulus-specific limits.
+- Audited all eight P0 entries against six linked primary records. Five remain abstract-checked and in the full-text review queue; no other evidence status changed.
+- Regenerated `app/assets/atlas-seed.js` from `atlas/phenomena.json`. No experiment code, stimulus or human data changed.
+
+**Department of Public Reassurance:** Awaiting Public Reassurance.
+
+### LIMEN Research dispatch · OBS-0008 — One canonical mark, four derived variants!
+- Compared the existing mark with the owner-approved board and supporting logo detail. Refined the right-wall peak, receding diagonal blend and shaded depth while preserving doorway and floor opacity.
+- Added one canonical role-tagged SVG and a deterministic builder for light monochrome, dark monochrome, utility and two-tone variants.
+- Standardized the LIMEN wordmark through shared identity tokens. Integrated the upstream custodial pages without changing the janitor's notes or their paper-drift styling.
+- The approved photoreal department and custodial scene assets were unavailable. No replacement artwork was generated; the corridor illustration remains provisional.
+
+**Department of Public Reassurance:** Awaiting Public Reassurance.
+
+**Research dispatch:** [OBS-0008](reports/observations/OBS-0008.md) and [brand digest](app/observations/OBS-0008.html).
 
 ### Qualification register
-- Local reception, keyboard focus, atlas filter, PHONOMA and Boundary Lab page loads were checked in OMP-managed headless WebKit.
-- The live Pages site loaded, but it remains on the earlier build and does not include these local changes.
-- `python3 tools/validate.py`: PASS, 0 problems. `python3 -m unittest discover -s tests -v`: PASS, 9 tests. `node --check app/assets/atlas-seed.js`: PASS.
-- No participant data or perceptual outcomes were collected. Chromium, Firefox and physical audio remain unqualified.
-- The latest Pages workflow observed was run `49032852173`, successful for remote main SHA `b9eb56610dba6047ecfbf7ff159ba0a7e1b3b7f6`. Local `main` is behind that remote; rebase was blocked by shared-workspace policy. No push or deployment is claimed.
+- `python3 tools/build_brand_variants.py`: built four SVG variants. `python3 tools/validate.py`: passed with 0 problems. `python3 -m unittest discover -s tests -v`: passed 14 tests. Both local JavaScript assets passed `node --check`.
+- Chrome 157 headless rendered Reception at 320×844, 360×800, 390×844, 430×932, 568×320, 768×1024, 932×430, 1024×768, 1280×900 and 1440×900. Selected screenshots are in `reports/observations/`.
+- PHONOMA, Boundary Lab, OBS-0004, PR-0001, brand standards and custodial notes rendered at 320×844. No audio, touchscreen or orientation interaction was exercised.
+- OMP browser startup failed because the Linux session has no X server / `$DISPLAY`. Playwright Fast planning stopped because this static repository has no `package.json`. Interactive browser checks remain unavailable.
+- No real mobile browser, 200% zoom, formal contrast measurement, screen reader, or human perceptual outcomes were tested.
+- Pages last succeeded at remote SHA `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`. This integration candidate is not yet pushed or deployed.
 
-**Research dispatch:** [OBS-0005](reports/observations/OBS-0005.md) and [Reception digest](app/observations/OBS-0005.html).
-
+**Department of Public Reassurance:** We can confirm that the mark and its variants now share one source. The 320 px image crop still hides part of the physical reception sign. This is a framing limitation, not a discovery concerning opacity.
 ## Earlier local qualification — OBS-0003
 - The previous local qualification and its recorded tests remain in [OBS-0003](reports/observations/OBS-0003.md). It does not include the current atlas source reviews or Reception signage fix.
 
