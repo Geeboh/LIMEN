@@ -3,7 +3,7 @@
 - As of: **2026-12-13**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
 - Current artifact: **OBS-0008 published to GitHub Pages; no release tag issued**
-- Repository: **https://github.com/Geeboh/LIMEN — published `main` at `152827c9c142f10cb0756c2c02bf60191bb16978`; release content commit `4bbce14311c1deb86a5b67a30f82e712e66ef082`; local `integration/limen-rollout` matches `origin/main`; merge commit `47e500cea908cd92222a060cffba2bc272d0d429` preserves local `main` `ce9066ad7e3674c9b2538877cb650b561ac8d601` and fetched `origin/main` `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`**
+- Repository: **https://github.com/Geeboh/LIMEN — OBS-0008 release source `4bbce14311c1deb86a5b67a30f82e712e66ef082` is on `main`; merge commit `47e500cea908cd92222a060cffba2bc272d0d429` preserves local `main` `ce9066ad7e3674c9b2538877cb650b561ac8d601` and fetched `origin/main` `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`; `integration/limen-rollout` matches `origin/main`**
 - Programme phase: **T5 repository reconciliation and OBS-0008 release qualification**
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; the departmental publication streams remain separate**
 
