@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16211f"><title>LIMEN / Brand Construction Reference</title>
+<style>
+:root{--ink:#192624;--paper:#f3f0e9;--mint:#a3baa9;--sage:#758e80;--line:#b4bbb2}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+main{width:min(1280px,100%);margin:auto;padding:clamp(18px,4vw,58px)}
+header{display:flex;justify-content:space-between;align-items:start;gap:22px;border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:35px}
+.word{font-size:clamp(30px,4vw,49px);font-weight:750;letter-spacing:.26em;line-height:1}
+.label{font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+header p{margin:11px 0 0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+.panel{padding:clamp(19px,2.7vw,35px);border:1px solid var(--line);background:#faf8f2}
+.panel h2{font-size:12px;letter-spacing:.19em;font-weight:750;text-transform:uppercase;margin:0 0 21px}
+.lockup{display:flex;align-items:center;justify-content:center;gap:clamp(15px,3vw,36px);min-height:270px}
+.lockup img{width:clamp(104px,18vw,225px);height:auto}
+.lockup .word{font-size:clamp(27px,4vw,63px);white-space:nowrap}
+.sub{font-size:clamp(9px,1vw,13px);letter-spacing:.13em;line-height:1.6;margin-top:12px}
+.dark{background:#192624;color:#eeeae0;border-color:#192624}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.example{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px}
+.example img{width:135px}
+.mono img{filter:grayscale(1)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.detail img{width:min(100%,230px);margin:auto}
+ol{padding-left:20px;margin:0}li{margin:0 0 14px}
+strong{font-weight:750}
+.colors{display:flex;gap:15px;flex-wrap:wrap}.swatch{flex:1;min-width:105px;font-size:11px}
+.sample{height:54px;border:1px solid #a8aea5;margin-bottom:9px}
+.foot{margin-top:28px;border-top:1px solid var(--ink);padding-top:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
+.note{color:#52655a;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.lockup{min-height:230px}.lockup .word{font-size:clamp(26px,6vw,44px)}header{flex-direction:column}.detail{grid-template-columns:1fr}.examples{gap:9px}.example{padding:10px}}
+</style></head>
+<body><main>
+<header><div><div class="word">LIMEN</div><p class="label">Department of Perceptual Discrepancies</p></div><div><div class="label">Brand Construction Reference / 02</div><p class="note">Identical source artwork at every scale. Visual acceptance pending.</p></div></header>
+<div class="grid">
+<section class="panel"><h2>01 / Primary institutional lockup</h2>
+<div class="lockup"><img src="assets/limen-impossible-threshold.svg" alt="Peaked impossible doorway with softly graded receding beam and shaded internal portal"><div><div class="word">LIMEN</div><div class="sub">DEPARTMENT OF<br>PERCEPTUAL DISCREPANCIES</div></div></div>
+<p class="note">Architectural symbol plus widely tracked wordmark. The primary artwork stays legible without supporting copy.</p></section>
+<section class="panel dark"><h2>02 / Facility dark-surface treatment</h2>
+<div class="lockup"><img src="assets/limen-impossible-threshold.svg" alt="Same master artwork on dark surface"><div><div class="word">LIMEN</div><div class="sub">DEPARTMENT OF<br>PERCEPTUAL DISCREPANCIES</div></div></div>
+<p class="note" style="color:#b7c9bd">The internal depth treatment is identical to the light application; do not redraw or invent a different doorway.</p></section>
+<section class="panel"><h2>03 / Small applications</h2><div class="examples">
+<div class="example" style="background:#e9e7df"><img src="assets/limen-impossible-threshold.svg" alt="Small size full-color master mark"><span class="label">Icon / full depth</span></div>
+<div class="example dark"><img src="assets/limen-impossible-threshold.svg" alt="Identical master mark for dark background"><span class="label">Institutional signage</span></div>
+</div><p class="note">At very small sizes, use the same silhouette; prepare an intentionally simplified optical version only after separate approval.</p></section>
+<section class="panel"><h2>04 / Geometry to retain</h2>
+<div class="detail"><img src="assets/limen-impossible-threshold.svg" alt="Detailed construction of peaked wall and gradient beam"/>
+<ol>
+<li><strong>Right wall:</strong> an upward-pointed triangular crest at the top edge of the sage wall.</li>
+<li><strong>Receding beam:</strong> a gradual light transition into the pale foreground frame, rather than a uniform grey strip.</li>
+<li><strong>Inner portal:</strong> retain the layered dark walls, distant light opening and graded steps.</li>
+</ol></div></section>
+<section class="panel"><h2>05 / Institutional palette</h2><div class="colors">
+<div class="swatch"><div class="sample" style="background:#172321"></div>Void charcoal<br><strong>#172321</strong></div>
+<div class="swatch"><div class="sample" style="background:#f1f0e8"></div>Frame ivory<br><strong>#F1F0E8</strong></div>
+<div class="swatch"><div class="sample" style="background:#a3baa9"></div>Muted mint<br><strong>#A3BAA9</strong></div>
+<div class="swatch"><div class="sample" style="background:#738e81"></div>Recess sage<br><strong>#738E81</strong></div>
+<div class="swatch"><div class="sample" style="background:#c5cfc7"></div>Receding light<br><strong>#C5CFC7</strong></div></div>
+<p class="note">Neutral architecture first. The graded beam and layered interior are deliberate departures from flat iconography.</p></section>
+<section class="panel"><h2>06 / Usage guidance</h2>
+<p><strong>Principle:</strong> institutional credibility, one impossible detail. The mark should register as an ordinary wayfinding symbol before its perspective begins to disagree with itself.</p>
+<p>Use the same master source for the reception wall, department headers, identification marks and document furniture. Do not add artificial glitches, lens effects, corner peaks on the wrong surface, or explanatory text inside the symbol.</p>
+<p class="note">Working reference. Compare against the user's annotated raster before promoting to approved master artwork.</p></section>
+</div>
+<div class="foot"><span>LIMEN / IDENTITY SYSTEM</span><span>EXACT REUSED SVG · NO INDEPENDENT MINIATURE REDRAWS</span></div>
+</main></body></html>
