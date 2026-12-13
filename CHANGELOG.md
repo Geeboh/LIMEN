@@ -50,13 +50,13 @@
 
 ### LIMEN Research rollout update (2026-12-14) — The approved custodial door is here!
 - Replaced the provisional corridor illustration in `app/custodial/closet.html` with the owner-approved local photograph `app/assets/limen-custodial.png` (1672×941, SHA-256 `1ca0a5f15a599139e8b0fef0c60a42e91d45f51208ff75d599664a0b8cd7f23e`).
-- The Reception footer still opens B-00. The corridor wordmark uses the shared identity font. One keyboard-accessible polygon over the visible door opens the eight-entry shift-notes page.
-- Headless Chromium covered 320×844, 360×800, 390×844, 430×932, 568×320, 932×430, 768×1024, 1024×768 and 1280×900. The image loaded, the door target stayed within the viewport, and each document had zero horizontal overflow.
+- The Reception footer still opens B-00. The corridor wordmark uses the shared identity font. One labeled, keyboard-accessible SVG link follows the visible door to the eight-entry shift-notes page.
+- Headless Chromium covered 320×844, 360×800, 375×812, 390×844, 430×932, 568×320, 667×375, 736×414, 812×375, 932×430, 768×1024, 1024×768 and 1280×900. Responsive landscape positioning keeps the whole door target visible; each document had zero horizontal overflow.
 - The OBS-0008 digest also fits a 320px viewport. Shared report CSS wraps long code and link text; the qualification table stays in its own scroll region.
-- Offline and reduced-motion checks passed. Keyboard navigation opened the notes; a point outside the door polygon had no link. No external resources loaded.
+- Offline and reduced-motion checks passed. Keyboard navigation reached shift notes from Reception, and a hit test found the link inside the door polygon but not outside it. No external resources loaded.
 - `python3 tools/validate.py` passed with 0 problems. `python3 -m unittest discover -s tests -v` passed all 15 tests.
 - The shift-notes file remains byte-identical to its prior SHA-256. The eight entries and paper treatment were not edited.
-- Renders: [320×844](app/observations/evidence/OBS-0008-custodial-320x844.jpg), [568×320](app/observations/evidence/OBS-0008-custodial-568x320.jpg), [768×1024](app/observations/evidence/OBS-0008-custodial-768x1024.jpg), [1280×900](app/observations/evidence/OBS-0008-custodial-1280x900.jpg).
+- Renders: [320×844](app/observations/evidence/OBS-0008-custodial-320x844.jpg), [568×320](app/observations/evidence/OBS-0008-custodial-568x320.jpg), [768×1024](app/observations/evidence/OBS-0008-custodial-768x1024.jpg), [932×430](app/observations/evidence/OBS-0008-custodial-932x430.webp), [1280×900](app/observations/evidence/OBS-0008-custodial-1280x900.jpg).
 
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 

@@ -2,7 +2,7 @@
 
 - As of: **2026-12-14**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current artifact: **OBS-0009 is published. The integration branch now includes the owner-approved custodial photograph, door-only keyboard link, and responsive evidence; final validation, commit, and publication remain.**
+- Current artifact: **OBS-0009 is published. The owner-approved custodial photo and keyboard-accessible door target are locally validated on `integration/limen-rollout`; no deployment is claimed.**
 - Repository: **https://github.com/Geeboh/LIMEN — integration branch `integration/limen-rollout` starts at `origin/main` commit `88b66bacfe891eea383904a34aa348231c237b32`; the current local rollout has not been published**
 - Programme phase: **Four offline-first department scenes and OBS-0009 publication**
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; the departmental publication streams remain separate**

@@ -19,6 +19,8 @@ html.custodial-closet,html.custodial-closet body{margin:0;min-height:100%;backgr
 @media(max-width:800px){.custodial-closet .scene-art{left:87.5%;transform:translate(-87.5%,-50%)}}
 @media(max-width:700px){.custodial-closet .location{font-size:9px}.custodial-closet .hint{font-size:9px;max-width:115px;text-align:right}}
 @media(max-width:400px){.custodial-closet .hint{bottom:56px}}
+@media(orientation:landscape) and (max-height:500px){.custodial-closet .scene-art{top:55%;left:87.5%;transform:translate(-87.5%,-55%)}}
+@media(min-width:801px) and (max-width:1100px) and (orientation:landscape){.custodial-closet .scene-art{left:54.5%;transform:translate(-54.5%,-50%)}}
 html.custodial-notes,html.custodial-notes body{margin:0}
 .custodial-notes body{background:#404a3e;color:#222c26;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background-image:repeating-linear-gradient(90deg,transparent 0 48px,#ffffff08 49px 50px)}
 .custodial-notes .wrap{max-width:830px;margin:clamp(15px,4vw,70px) auto;padding:clamp(22px,5vw,60px);background:#e5e1ce;box-shadow:10px 16px 0 #222b24,0 18px 70px #101b13b3;transform:rotate(-.22deg);border-top:9px solid #b1afa1;position:relative}
