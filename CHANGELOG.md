@@ -52,12 +52,14 @@
 - `python3 tools/build_brand_variants.py`: built four SVG variants. `python3 tools/validate.py`: passed with 0 problems. `python3 -m unittest discover -s tests -v`: passed 14 tests. Both local JavaScript assets passed `node --check`.
 - Chrome 157 headless rendered Reception at 320×844, 360×800, 390×844, 430×932, 568×320, 768×1024, 932×430, 1024×768, 1280×900 and 1440×900. Selected screenshots are in `reports/observations/`.
 - PHONOMA, Boundary Lab, OBS-0004, PR-0001, brand standards and custodial notes rendered at 320×844. No audio, touchscreen or orientation interaction was exercised.
+- Follow-up: moved B-00 and shift-notes presentation into shared local `app/assets/custodial.css`, preserving the corridor art, eight journal entries, and paper-drift effect. A 320px screenshot exposed overlapping footer labels; the narrow layout now stacks the authorization notice above the location label.
+- Headless Chromium rendered both custodial pages with 320×844 and 1280×900 screenshot requests. These are host-browser captures, not real-device or interactive mobile qualification; the separate layout probe reported a 500px CSS viewport for the 320px request.
 - OMP browser startup failed because the Linux session has no X server / `$DISPLAY`. Playwright Fast planning stopped because this static repository has no `package.json`. Interactive browser checks remain unavailable.
 - No real mobile browser, 200% zoom, formal contrast measurement, screen reader, or human perceptual outcomes were tested.
 - Pages first published the release content at `4bbce14311c1deb86a5b67a30f82e712e66ef082` in [workflow 49084227170](https://github.com/Geeboh/LIMEN/actions/runs/49084227170). The publication-status update at `152827c9c142f10cb0756c2c02bf60191bb16978` deployed successfully in [workflow 49085188096](https://github.com/Geeboh/LIMEN/actions/runs/49085188096). Chrome 157 headless loaded Reception, PHONOMA, Boundary Lab, OBS-0008, PR-0001 and custodial notes at `https://geeboh.github.io/LIMEN/`.
 
 ## Earlier local qualification — OBS-0003
-- The previous local qualification and its recorded tests remain in [OBS-0003](reports/observations/OBS-0003.md). It does not include the current atlas source reviews or Reception signage fix.
+- The commissioning qualification report is dated 2026-12-13 and assesses revision `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`. Its original deployment and browser evidence, source review, limitations, and no-human-data finding are preserved. The editorial placeholder that displaced it was removed; the app digest now summarizes the historical report.
 
 ## [0.1.0] — 2026-12-12 (bootstrap committed; Pages not yet deployed)
 

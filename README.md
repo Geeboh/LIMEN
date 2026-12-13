@@ -34,9 +34,9 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
 | Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
-| Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Separate numbered streams; OBS-0001 through OBS-0008 and PR-0001; no merged narrative voice |
+| Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Separate numbered streams; OBS-0001 through OBS-0009 and PR-0001; no merged narrative voice |
 | OMP handover | [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) | Ready |
-| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation and browser checks recorded in OBS-0005; Pages publishes `app/` |
+| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation and browser checks are recorded in the relevant Research Dispatches; Pages publishes `app/` |
 
 ## Core research distinction
 
@@ -75,7 +75,7 @@ The website contains no CDN dependencies, account sign-in, remote font loading o
 
 The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
 
-**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). Pages run [49052619580](https://github.com/Geeboh/LIMEN/actions/runs/49052619580) succeeded for `origin/main` at `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`; the current local integration is not deployed. Browser and device limits are recorded in the applicable Observation Reports.
+**Repository status:** The starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). OBS-0009 is published on `main` at [`6ba6373`](https://github.com/Geeboh/LIMEN/commit/6ba6373ad6081169b139b989999f7df0246ccd91); [Pages workflow 49089821750](https://github.com/Geeboh/LIMEN/actions/runs/49089821750) succeeded, and the report plus its ten screenshots are publicly accessible. Browser and device limits remain in the applicable Observation Reports.
 
 ---
 

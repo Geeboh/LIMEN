@@ -89,7 +89,7 @@ class TestFoundations(unittest.TestCase):
         for number in range(1,9):
             self.assertIn(f'Shift note {number:03d}',notes)
     def test_brand_publication_links_are_local_and_styles_are_separate(self):
-        for path in ('observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0008.html','observations/OBS-0009.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html'):
+        for path in ('observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0008.html','observations/OBS-0009.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html','custodial/shift-notes.html'):
             page=ROOT/'app'/path
             html=page.read_text(encoding='utf-8')
             self.assertNotRegex(html,r'<style\b|\sstyle=',path)
@@ -115,8 +115,19 @@ class TestFoundations(unittest.TestCase):
         self.assertIn('Published by:** LIMEN Research',research)
         self.assertIn('Published by:** Department of Public Reassurance',reassurance)
         self.assertIn('OBS-0004',reassurance)
-        self.assertIn('Explanatory Labels Reassigned',historical)
-        self.assertNotIn('facility readiness requalified', historical.lower())
+        self.assertIn('Facility Readiness Requalified; Human Listening Remains Unmeasured',historical)
+        self.assertIn('2026-12-13',historical)
+        self.assertIn('470cdec50df5cbc38bf0ac6ef00347c7adc8c951',historical)
+        self.assertIn('48974958003',historical)
+        self.assertIn('NONE — NO HUMAN DATA',historical)
+        self.assertNotIn('Explanatory Labels Reassigned',historical)
+        self.assertNotIn('— FICTION',historical)
+        self.assertNotIn('— FACTUAL ACCOUNT',historical)
+        self.assertNotIn('— UNEMBELLISHED FACTS',historical)
+        digest=(ROOT/'app/observations/OBS-0003.html').read_text(encoding='utf-8')
+        self.assertIn('DEPARTMENT OF OBSERVATIONS / OBS-0003',digest)
+        self.assertIn('13 December 2026',digest)
+        self.assertIn('https://github.com/Geeboh/LIMEN/blob/main/reports/observations/OBS-0003.md',digest)
         policy=(ROOT/'docs/RELEASE-OBSERVATORY.md').read_text(encoding='utf-8')
         self.assertIn('PR-####',policy)
         self.assertIn('Awaiting Public Reassurance',policy)

@@ -2,8 +2,8 @@
 
 - As of: **2026-12-13**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current artifact: **OBS-0009 published; all ten Evidence Docket screenshots served from Pages workflow 49089529669**
-- Repository: **https://github.com/Geeboh/LIMEN — OBS-0009 scene source `f1878d634a60e263ce9a9e03ae0afc180ece5451`, evidence-link correction `991c1382c96eb65cfc7f437f9130e0c6e5010755`; both are on `main`**
+- Current artifact: **OBS-0009 is published; all ten Evidence Docket images returned HTTP 200 after workflow 49089529669. OBS-0003's original commissioning report and digest are restored locally. The custodial stylesheet extraction and narrow-screen label correction also remain local pending final validation and deployment.**
+- Repository: **https://github.com/Geeboh/LIMEN — integration branch is based on published commit `6ba6373ad6081169b139b989999f7df0246ccd91`; Pages workflow `49089821750` succeeded for that revision**
 - Programme phase: **Four offline-first department scenes and OBS-0009 publication**
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; the departmental publication streams remain separate**
 
@@ -16,7 +16,7 @@
 - Reception, four department scenes, PHONOMA, Boundary Lab, observation pages, brand pages, Public Reassurance, and upstream custodial pages exist. The eight custodial notes and paper-drift presentation remain intact.
 - `python3 tools/build_brand_variants.py` built four variants; `python3 tools/validate.py` passed with 0 problems; `python3 -m unittest discover -s tests -v` passed 15 tests; all local JavaScript syntax checks exited 0.
 - Chrome 157 headless rendered Reception at 10 viewport sizes from 320×844 through 1440×900. The four scenes and OBS-0009 rendered at 320×844 and 1280×900; the ten images are published in `app/observations/evidence/` and linked from the docket. Reception captures remain in `reports/observations/`.
-- Pages is enabled. OBS-0008 remains live from workflow 49085188096. OBS-0009 and all ten Evidence Docket images returned HTTP 200 after workflow 49089529669.
+- Pages is enabled. The published base revision `6ba6373ad6081169b139b989999f7df0246ccd91` passed Pages workflow `49089821750`. OBS-0009 and its ten Evidence Docket images returned HTTP 200 after workflow `49089529669`. The OBS-0003 restoration and custodial layout follow-up are not yet deployed.
 
 ## Not verified / not accomplished
 
@@ -34,4 +34,4 @@
 2. Obtain owner-approved photoreal department and custodial artwork before replacing the provisional corridor illustration.
 3. Continue M1 primary-source review; do not promote evidence without verified sources.
 
-**Management status:** OBS-0008 remains live at `https://geeboh.github.io/LIMEN/observations/OBS-0008.html`. OBS-0009 is live at `https://geeboh.github.io/LIMEN/observations/OBS-0009.html`; its ten Evidence Docket image URLs returned HTTP 200 after workflow 49089529669. Scientific outcomes remain unverified.
+**Management status:** OBS-0008 remains live at `https://geeboh.github.io/LIMEN/observations/OBS-0008.html`. OBS-0009 is live at `https://geeboh.github.io/LIMEN/observations/OBS-0009.html`; all ten Evidence Docket images returned HTTP 200 after workflow 49089529669. OBS-0003's current restored record awaits its own validation and deployment. Scientific outcomes remain unverified.
