@@ -39,6 +39,11 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 - Notes may loosely echo actually published `OBS-####`/`PR-####` material but must not fabricate events as real measured outcomes. If linking to official publications, verify they exist. Prefer short independently enjoyable personal anecdotes, appended as individually numbered shift notes. Do not auto-generate fictional dated entries on a timer; write them deliberately.
 - Never put explicit out-of-character fiction disclaimers on these in-world pages. Preserve safety/provenance disclosures on actual apparatus pages.
 
+## Corrected master symbol and custodial environment
+
+- The editable peaked-threshold candidate is `app/assets/limen-impossible-threshold.svg`. The right-hand green wall has a **visible triangular upper peak**; the **diagonal receding beam** must softly and gradually blend into the foreground frame. These are different details. Retain the independently shaded dark inner portal, distant lit door, and tiered floor. Never move the peak onto the beam or flatten the inner portal. Treat the SVG as a reviewed candidate until the user approves the exact geometry; do not silently overwrite the reception art.
+- The custodial access page is `app/custodial/closet.html`. Its desired presentation is photoreal/institutional and liminal, matching the reception architecture. The old cartoon shelf-and-door concept was rejected. A textured architectural SVG scene has replaced it as a **provisional implementation**; replace with a separately approved full-resolution photorealistic environment asset when available, preserving the accessible clickable ajar door and offline behavior. Do not revert to icon-like or Flash-style art.
+
 ## Departmental voice
 
 LIMEN Research uses exuberant childlike scientific wonder and genuine ethical diligence. The separate Department of Public Reassurance responds in anxious professional prose. Read `docs/INSTITUTIONAL-STYLE.md`, `docs/RELEASE-OBSERVATORY.md`, and `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`; all exact engineering results must remain auditable.
