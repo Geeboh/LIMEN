@@ -2,55 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#242c28"><title>LIMEN / Service Access</title>
+<meta name="theme-color" content="#1a2422">
+<meta name="description" content="LIMEN service corridor B-00. Custodial services.">
+<title>LIMEN — Service Corridor B-00</title>
 <style>
-:root{color-scheme:dark;--ink:#e5e4d6;--mint:#b4e8dd}
+:root{color-scheme:dark;--mint:#b4e8dd}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;background:#171e1b;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.stage{isolation:isolate;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:radial-gradient(ellipse at 50% -8%,#d2d7ba3b,transparent 58%),linear-gradient(90deg,#101813 0 8%,#344038 8% 92%,#101813 92%);position:relative;overflow:hidden}
-.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 58px,#0000000b 59px 60px);pointer-events:none}
-.wall{position:relative;width:min(1040px,100%);min-height:min(760px,90svh);border:12px solid #161f1a;background:linear-gradient(90deg,#3e473e,#646e5e 48%,#404a40);box-shadow:0 0 0 2px #73806a,0 25px 100px #030806bf;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.66fr);overflow:hidden}
-.wall:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#fffee040,transparent 55%);mix-blend-mode:screen}
-.light{position:absolute;top:4%;left:37%;width:30%;height:14px;background:#f1f0cf;box-shadow:0 0 18px 8px #fff4b380,0 0 110px 50px #fff8b52b;z-index:3}
-.left{z-index:1;padding:clamp(14px,4vw,35px);display:flex;flex-direction:column;justify-content:space-between}
-.sign{width:max-content;max-width:100%;background:#deded0;color:#23302a;border:4px double #26362e;padding:12px 20px;box-shadow:3px 5px 0 #1c221c69}
-.sign strong{display:block;font-size:13px;letter-spacing:.23em}.sign span{display:block;font-size:10px;letter-spacing:.12em;margin-top:3px}
-.shelves{width:min(375px,100%);margin:auto 0 0;display:grid;gap:0;transform:perspective(500px) rotateY(2deg)}
-.shelf{height:92px;border-bottom:10px solid #313a32;background:#313c32aa;display:flex;gap:12px;align-items:end;padding:7px 10px 0;box-shadow:0 9px 13px #1118129c}
-.bottle{display:block;width:32px;height:58px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#abbba1,#647a67);border:2px solid #38473b;position:relative;flex-shrink:0}
-.bottle:before{content:"";position:absolute;width:13px;height:12px;left:7px;top:-12px;background:#d5d5c7;border-radius:2px 2px 0 0}
-.bottle:nth-child(2){height:48px;background:#d3c6a3}.bottle:nth-child(3){height:65px;background:#9caeae}
-.carton{display:block;width:74px;height:50px;background:#a49472;border:2px solid #706448;flex-shrink:0;transform:skewY(-3deg)}
-.rag{display:block;height:24px;width:68px;background:#b2c3a5;clip-path:polygon(0 0,100% 10%,90% 90%,20% 70%);flex-shrink:0}
-.tools{display:flex;align-items:end;gap:28px;min-height:170px;margin:20px 0 0}
-.mop{height:160px;width:7px;background:#c3b395;transform:rotate(8deg);position:relative;margin-left:30px}
-.mop:after{content:"";position:absolute;bottom:-6px;left:-20px;width:46px;height:31px;background:repeating-linear-gradient(90deg,#b3bd9e 0 5px,#7f927b 6px 10px);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.bucket{width:100px;height:76px;background:linear-gradient(100deg,#425851,#829385 65%,#425951);clip-path:polygon(0 0,100% 0,88% 100%,13% 100%);border-top:9px solid #b5c2b4;position:relative}
-.bucket:before{content:"";position:absolute;width:65px;height:34px;border:4px solid #c4c9af;border-bottom:0;border-radius:50% 50% 0 0;top:-26px;left:16px}
-.doorway{position:relative;min-height:510px;z-index:1;background:#202820;box-shadow:inset 14px 0 26px #080f09aa;border-left:12px solid #263029;display:flex;align-items:stretch}
-.doorway:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,#212e27 0 48px,#1c2821 49px 50px);opacity:.4}
-.door{display:block;position:relative;align-self:stretch;width:85%;height:auto;margin-left:0;background:linear-gradient(100deg,#8a9988 0%,#5c6d5e 73%,#465648 100%);clip-path:polygon(0 0,85% 8%,85% 91%,0 100%);border-left:8px solid #a1ac98;box-shadow:18px 0 28px #000b;transition:filter .2s,transform .2s;transform-origin:left center;text-decoration:none;color:#1b2a22}
-.door:hover,.door:focus-visible{filter:brightness(1.17);transform:perspective(600px) rotateY(-5deg)}
-.door:focus-visible{outline:4px solid var(--mint);outline-offset:-12px}
-.plate{position:absolute;top:28%;left:8%;right:20%;padding:10px 6px;border:2px solid #4a594c;background:#c6cbb6;color:#1a2a21;text-align:center;transform:rotate(-1deg);box-shadow:2px 3px 0 #15231650;font-size:clamp(10px,1.3vw,14px);letter-spacing:.12em;font-weight:800}
-.knob{position:absolute;top:55%;left:66%;width:16px;height:16px;border-radius:50%;background:#dedbcc;box-shadow:0 0 0 5px #66746a}
-.enter{position:absolute;bottom:12%;left:7%;font-size:11px;letter-spacing:.16em;background:#19241d;color:#e8eee2;padding:9px 12px}
-.corner{position:absolute;bottom:10px;right:12px;z-index:3;font-size:9px;letter-spacing:.18em;color:#bbc8b1}
-@media(max-width:700px){.stage{padding:10px}.wall{grid-template-columns:minmax(0,1fr) minmax(140px,.8fr);min-height:75svh;border-width:7px}.left{padding:12px}.sign{padding:8px 9px}.sign strong{font-size:9px}.sign span{font-size:8px}.shelves{max-width:220px}.shelf{height:65px;gap:4px;padding:4px}.bottle{transform:scale(.7);transform-origin:bottom left;margin-right:-8px}.carton{width:42px;height:35px}.rag{width:30px}.tools{gap:14px}.mop{height:100px;margin-left:14px}.bucket{width:60px;height:48px}.doorway{min-height:460px;border-left-width:5px}.plate{left:4%;right:18%;font-size:8px;padding:7px 2px;letter-spacing:0}.enter{font-size:9px;letter-spacing:0;padding:7px}.knob{width:11px;height:11px}}
-@media(prefers-reduced-motion:reduce){.door{transition:none}}
+html,body{margin:0;min-height:100%;background:#17211f}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#e3e7df}
+.scene{width:100%;height:100svh;min-height:530px;position:relative;overflow:hidden;background:#121c1a}
+.scene svg{position:absolute;width:100%;height:100%;inset:0;display:block}
+.door-link{cursor:pointer;outline:none}
+.door-link .door-surface{transition:filter .28s ease}
+.door-link:hover .door-surface,.door-link:focus-visible .door-surface{filter:brightness(1.12)}
+.door-link:focus-visible .door-focus{stroke:#d6f2e7;stroke-width:5;stroke-dasharray:13 8;opacity:1}
+.door-focus{pointer-events:none;opacity:0}
+.location{position:absolute;bottom:clamp(18px,3vw,45px);left:clamp(18px,4vw,74px);padding:0 0 0 14px;border-left:2px solid #b8cec5;color:#e0e7df;text-shadow:0 2px 12px #000b;letter-spacing:.19em;font-size:10px;pointer-events:none}
+.location strong{display:block;font-size:11px;letter-spacing:.25em;margin-bottom:5px}
+.hint{position:absolute;bottom:clamp(18px,3vw,45px);right:clamp(18px,4vw,74px);font-size:11px;letter-spacing:.14em;color:#dce4d9;text-shadow:0 2px 10px #000b;pointer-events:none}
+@media(max-width:700px){.location{font-size:9px}.hint{font-size:9px;max-width:115px;text-align:right}}
+@media(prefers-reduced-motion:reduce){.door-link .door-surface{transition:none}}
 </style>
 </head>
 <body>
-<main class="stage" aria-label="A dimly lit custodial closet with shelves, cleaning supplies, and an ajar service door">
-<div class="wall">
-<div class="light" aria-hidden="true"></div>
-<section class="left" aria-label="Custodial service supplies">
-<div class="sign"><strong>LIMEN</strong><span>CUSTODIAL SERVICES</span><span>AUTHORIZED PERSONNEL / ALL FLOORS</span></div>
-<div><div class="shelves" aria-hidden="true"><div class="shelf"><i class="bottle"></i><i class="carton"></i><i class="bottle"></i><i class="rag"></i></div><div class="shelf"><i class="carton"></i><i class="bottle"></i><i class="bottle"></i></div><div class="shelf"><i class="rag"></i><i class="bottle"></i><i class="carton"></i></div></div><div class="tools" aria-hidden="true"><i class="mop"></i><i class="bucket"></i></div></div>
-</section>
-<div class="doorway"><a class="door" href="shift-notes.html" aria-label="Open the ajar custodial door to read the janitor's private shift notes"><span class="plate">SERVICE ACCESS<br>NO KNOCKING</span><span class="knob" aria-hidden="true"></span><span class="enter">DOOR'S OPEN. MORE OR LESS.</span></a></div>
-<div class="corner">C-00 / KEY HOLDERS ONLY</div>
-</div>
+<main class="scene" aria-label="A dim LIMEN service corridor. An industrial custodial door is ajar; warm light from a utility cupboard spills onto the linoleum.">
+<svg viewBox="0 0 1600 950" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="scene-title scene-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="scene-title">Service Corridor B-00</title>
+<desc id="scene-desc">An empty, worn institutional corridor with aged painted concrete, fluorescent lights, a housekeeping cart and a slightly open utility door. The door leads to a private custodial journal.</desc>
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6358"/><stop offset=".4" stop-color="#62695d"/><stop offset="1" stop-color="#4e5b51"/></linearGradient>
+ <linearGradient id="rightwall" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#5f665a"/><stop offset="1" stop-color="#2d3a34"/></linearGradient>
+ <linearGradient id="ceiling" x1=".2" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#434c45"/><stop offset="1" stop-color="#7e8577"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#263631"/><stop offset=".2" stop-color="#52635b"/><stop offset="1" stop-color="#1c2925"/></linearGradient>
+ <linearGradient id="backRoom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a835f"/><stop offset=".5" stop-color="#514d3b"/><stop offset="1" stop-color="#161d18"/></linearGradient>
+ <linearGradient id="lampGlow" x1=".3" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#f4e7b4" stop-opacity=".75"/><stop offset=".8" stop-color="#ecbb6c" stop-opacity=".08"/><stop offset="1" stop-color="#ecbb6c" stop-opacity="0"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#232c2a"/><stop offset=".21" stop-color="#667067"/><stop offset=".55" stop-color="#48564e"/><stop offset="1" stop-color="#28342d"/></linearGradient>
+ <linearGradient id="doorPaint" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#788376"/><stop offset=".34" stop-color="#56685c"/><stop offset=".8" stop-color="#35453c"/><stop offset="1" stop-color="#2e3c35"/></linearGradient>
+ <linearGradient id="sideLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3b18a" stop-opacity=".1"/><stop offset=".7" stop-color="#d6c494" stop-opacity=".65"/><stop offset="1" stop-color="#dfc88e" stop-opacity=".18"/></linearGradient>
+ <radialGradient id="vignette"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#08110e" stop-opacity=".85"/></radialGradient>
+ <filter id="concrete"><feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" seed="14" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".1"/></feComponentTransfer></filter>
+ <filter id="blurs"><feGaussianBlur stdDeviation="23"/></filter>
+ <filter id="smallBlur"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="shadow"><feDropShadow dx="5" dy="12" stdDeviation="13" flood-color="#0a130e" flood-opacity=".7"/></filter>
+</defs>
+<!-- The location is plausible; the angles need not be explained. -->
+<rect width="1600" height="950" fill="#212c28"/>
+<!-- corridor ceiling and floor -->
+<path d="M0 0H1600V208L1000 304H355L0 222Z" fill="url(#ceiling)"/>
+<path d="M0 615H1600V950H0Z" fill="url(#floor)"/>
+<path d="M0 198L352 292V642L0 790Z" fill="#444f46"/>
+<path d="M351 293H1023V643H351Z" fill="url(#wall)"/>
+<path d="M1023 292L1600 194V777L1023 644Z" fill="url(#rightwall)"/>
+<path d="M350 288L1023 288" stroke="#a2a99b" stroke-opacity=".13" stroke-width="5"/>
+<path d="M350 642L1023 642" stroke="#172721" stroke-width="15"/>
+<!-- paint line and institutional tile -->
+<path d="M0 540L350 567V645L0 716Z" fill="#3e524a"/>
+<path d="M350 553H1023V647H350Z" fill="#4d5f55"/>
+<path d="M1023 552L1600 505V709L1023 645Z" fill="#364d44"/>
+<path d="M0 546L350 570H1023L1600 509" stroke="#a3b6a5" stroke-opacity=".25" stroke-width="4" fill="none"/>
+<!-- ceiling panel outlines -->
+<g stroke="#111e19" stroke-opacity=".38" stroke-width="3" fill="none">
+<path d="M0 58L1600 120M0 145L1600 230M80 0L390 290M500 0L605 288M930 0L829 285M1330 0L1045 286"/>
+</g>
+<g filter="url(#smallBlur)" opacity=".65"><path d="M270 92L524 104L495 139L251 126Z" fill="#d7dcca"/><path d="M854 104L1058 99L1028 130L845 136Z" fill="#d8d9ca"/></g>
+<path d="M278 91L516 103L493 126L266 116Z" fill="#c8cfc1"/><path d="M852 105L1055 101L1032 119L846 127Z" fill="#d5d7c7"/>
+<!-- back hall doors, receding corridor -->
+<g filter="url(#shadow)">
+<path d="M345 315H475V643H345Z" fill="#303b34" stroke="#899388" stroke-opacity=".5" stroke-width="7"/>
+<path d="M361 337H459V635H361Z" fill="#556056"/>
+<circle cx="444" cy="502" r="5" fill="#aeb2a0"/>
+<path d="M489 315H604V640H489Z" fill="#333e37" stroke="#809184" stroke-opacity=".2" stroke-width="5"/>
+<path d="M500 331H593V639H500Z" fill="#46544b"/>
+</g>
+<!-- service door recess: anchored inside wall, with photographic shadow and warm gap -->
+<path d="M943 259L1394 237L1402 728L944 670Z" fill="#1a241e" stroke="#a0a696" stroke-opacity=".36" stroke-width="18" filter="url(#shadow)"/>
+<path d="M976 272L1361 253L1371 713L971 669Z" fill="url(#backRoom)"/>
+<path d="M1005 287L1299 270L1328 698L1008 657Z" fill="#5b5541" opacity=".6"/>
+<!-- shelves behind the door, grounded perspective -->
+<path d="M1014 361L1298 333L1313 360L1015 389Z" fill="#373d31"/>
+<path d="M1014 479L1304 452L1314 471L1013 501Z" fill="#3d4033"/>
+<path d="M1020 596L1310 560L1318 585L1017 623Z" fill="#323b2f"/>
+<g fill="#919b80" opacity=".8">
+ <rect x="1057" y="292" width="40" height="66" rx="6"/><rect x="1106" y="309" width="33" height="51" rx="6"/>
+ <rect x="1041" y="417" width="33" height="63" rx="5"/><rect x="1084" y="398" width="39" height="79" rx="6"/>
+ <rect x="1047" y="526" width="41" height="64" rx="6"/><rect x="1102" y="531" width="37" height="58" rx="6"/>
+</g>
+<g fill="#b7a781" opacity=".65"><path d="M1150 404H1216V472H1150Z"/><path d="M1163 293H1210V346H1163Z"/></g>
+<path d="M1107 629H1197L1215 704H1095Z" fill="#897744" opacity=".9"/>
+<path d="M1110 629H1192" stroke="#baa66a" stroke-width="12"/>
+<path d="M1078 590L1072 707" stroke="#7c6848" stroke-width="10"/>
+<!-- illumination on backroom and corridor floor -->
+<path d="M1078 275L1311 266L1295 303L1069 315Z" fill="#f5e6bc" opacity=".83" filter="url(#smallBlur)"/>
+<path d="M1010 665L1366 719L1570 944L555 945Z" fill="url(#sideLight)" opacity=".76"/>
+<path d="M1120 689L1344 713L1499 950L945 950Z" fill="#d5b27a" opacity=".12" filter="url(#blurs)"/>
+<!-- door itself: ajar toward viewer and rotated against the recess; crisp, weathered steel -->
+<a href="shift-notes.html" class="door-link" aria-label="Open the ajar custodial door to read the janitor's private shift notes" tabindex="0">
+ <title>Enter the janitor's private shift notes</title>
+ <g class="door-surface" filter="url(#shadow)">
+  <path d="M947 263L1230 302L1214 784L946 673Z" fill="#17261e" stroke="#a2aa9a" stroke-opacity=".4" stroke-width="9"/>
+  <path d="M953 275L1211 315L1197 760L955 669Z" fill="url(#doorPaint)"/>
+  <path d="M956 276L985 280V680L954 670Z" fill="#a1a899" opacity=".2"/>
+  <path d="M1209 316L1196 755L1183 742L1198 319Z" fill="#10221c" opacity=".54"/>
+  <path d="M979 460L1142 483L1138 554L982 531Z" fill="#7c8579" stroke="#25352d" stroke-width="5"/>
+  <path d="M992 474L1127 494" stroke="#acb7a9" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M992 488L1127 509M992 501L1126 522" stroke="#1f2d26" stroke-opacity=".63" stroke-width="4"/>
+  <path d="M1060 348L1154 363L1151 436L1060 423Z" fill="#c2c8b9" stroke="#3c453c" stroke-width="4"/>
+  <path d="M1075 366L1138 375" stroke="#1c2c24" stroke-width="5"/>
+  <path d="M1075 384L1138 393" stroke="#283c32" stroke-width="5"/>
+  <path d="M1075 399L1118 405" stroke="#283c32" stroke-width="5"/>
+  <text x="1104" y="344" fill="#d5dacd" text-anchor="middle" font-size="11" letter-spacing="3" font-family="sans-serif">B-00</text>
+  <ellipse cx="1140" cy="576" rx="15" ry="12" fill="#222e28" opacity=".7"/>
+  <circle cx="1136" cy="571" r="11" fill="#bcc0ae" stroke="#465448" stroke-width="4"/>
+  <path d="M1140 570L1199 574" stroke="#b6b7a4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M982 647L1181 731" stroke="#b1b8a3" stroke-opacity=".13" stroke-width="3"/>
+ </g>
+ <path class="door-focus" d="M944 260L1235 297L1222 792L944 682Z" fill="none"/>
+</a>
+<!-- details to anchor to an occupied but empty facility -->
+<path d="M67 647L304 656L323 703L60 704Z" fill="#25312c" opacity=".65"/>
+<path d="M93 624H224L241 698H77Z" fill="url(#steel)" filter="url(#shadow)"/>
+<path d="M108 621V593H206V622" stroke="#929b8d" stroke-width="9" fill="none"/>
+<path d="M83 699H242" stroke="#172822" stroke-width="12"/>
+<g transform="translate(258 563)"><path d="M0 0L7 154" stroke="#a3a08d" stroke-width="8"/><path d="M-24 152H36L48 174H-35Z" fill="#a1b2a3"/><path d="M-23 160L-26 177M-12 162L-15 182M0 163L0 182M14 161L19 181M31 160L37 177" stroke="#697b6b" stroke-width="4"/></g>
+<!-- restrained wall signage -->
+<g filter="url(#shadow)"><path d="M686 378H866V465H686Z" fill="#b0b7a8" stroke="#49554b" stroke-width="6"/><circle cx="700" cy="390" r="4" fill="#6d796f"/><circle cx="852" cy="453" r="4" fill="#6d796f"/></g>
+<text x="776" y="410" font-size="17" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#25372e" font-family="system-ui,sans-serif">CUSTODIAL</text>
+<text x="776" y="435" font-size="17" text-anchor="middle" font-weight="700" letter-spacing="2" fill="#25372e" font-family="system-ui,sans-serif">SERVICES</text>
+<text x="776" y="453" font-size="10" text-anchor="middle" letter-spacing="1.2" fill="#4e6355" font-family="system-ui,sans-serif">AUTHORIZED ACCESS</text>
+<!-- linoleum perspective divisions -->
+<g stroke="#a8aea2" stroke-opacity=".09" stroke-width="3"><path d="M0 764L1600 761M0 857L1600 853M375 645L290 950M702 645L694 950M1022 645L1110 950M1320 692L1510 950"/></g>
+<!-- grain and a camera-like rolloff -->
+<rect width="1600" height="950" fill="#fff" opacity=".48" filter="url(#concrete)" pointer-events="none"/>
+<rect width="1600" height="950" fill="url(#vignette)" pointer-events="none"/>
+</svg>
+<div class="location"><strong>L I M E N</strong>CORRIDOR B-00 / FACILITIES</div>
+<div class="hint">AUTHORIZED PERSONNEL ONLY</div>
 </main>
 </body>
 </html>
