@@ -29,12 +29,29 @@ check(all(x.get('source_ids') is not None for x in entries),'Registry source met
 check(all(all(s in source_ids for s in x['source_ids']) for x in entries),'Experiment registry source IDs valid')
 check(all((ROOT/x['entry']).is_file() for x in entries if x['entry']),'Registry entrypoint files exist')
 app=ROOT/'app'
-for rel in ('index.html','brand-standards.html','external-reference.html','assets/identity.css','assets/brand-standards.css','assets/external-reference.css','assets/observation.css','assets/limen-impossible-threshold.svg','assets/limen-impossible-threshold--mono-light.svg','assets/limen-impossible-threshold--mono-dark.svg','assets/limen-impossible-threshold--utility.svg','assets/limen-impossible-threshold--two-tone.svg','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','custodial/closet.html','custodial/shift-notes.html'):
+for rel in ('index.html','research.html','experiments.html','calibration.html','archives.html','brand-standards.html','external-reference.html','assets/identity.css','assets/scenes.css','assets/brand-standards.css','assets/external-reference.css','assets/observation.css','assets/limen-impossible-threshold.svg','assets/limen-impossible-threshold--mono-light.svg','assets/limen-impossible-threshold--mono-dark.svg','assets/limen-impossible-threshold--utility.svg','assets/limen-impossible-threshold--two-tone.svg','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','custodial/closet.html','custodial/shift-notes.html'):
     check((app/rel).is_file(),f'Site asset {rel}')
 portal=(app/'index.html').read_text(encoding='utf-8')
 for phrase in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES'):
     check(phrase in portal,'Required branding '+phrase[:26])
 check(all('https://cdn.' not in p.read_text(encoding='utf-8') for p in app.rglob('*.html')),'No direct CDN dependencies in HTML')
+scene_edges={
+    'research.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0008.html'),
+    'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0008.html'),
+    'calibration.html':('index.html','experiments.html','research.html','observations/OBS-0008.html'),
+    'archives.html':('index.html','observations/OBS-0001.html','observations/OBS-0008.html','reassurance/PR-0001.html'),
+}
+for name, targets in scene_edges.items():
+    page=(app/name).read_text(encoding='utf-8')
+    for target in targets:
+        check(f'href="{target}"' in page,f'{name} links to {target}')
+    check('href="assets/scenes.css"' in page and (app/'assets/scenes.css').is_file(),f'{name} uses shared local scene CSS')
+    check(not re.search(r'<script\b',page,re.I),f'{name} remains static HTML')
+    for target in re.findall(r'(?:href|src)="([^"]+)"',page):
+        if not target.startswith(('http:','https:','#','mailto:')):
+            check((app/target.split('#',1)[0]).is_file(),f'{name} local target exists: {target}')
+scene_css=(app/'assets/scenes.css').read_text(encoding='utf-8')
+check(not re.search(r'@import\b|https?://',scene_css,re.I),'Shared scene CSS has no remote imports or URLs')
 proc=subprocess.run([sys.executable,str(ROOT/'tools/sync_atlas.py'),'--check'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 check(proc.returncode==0,proc.stdout.strip())
 proc=subprocess.run([sys.executable,str(ROOT/'tools/build_brand_variants.py'),'--check'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)

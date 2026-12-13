@@ -44,6 +44,36 @@ class TestFoundations(unittest.TestCase):
         for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
             self.assertIn('href="'+path+'"',html)
             self.assertTrue((ROOT/'app'/path).is_file(),path)
+    def test_department_scenes_are_offline_and_linked(self):
+        scenes={
+            'research.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0008.html'),
+            'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0008.html'),
+            'calibration.html':('index.html','experiments.html','research.html','observations/OBS-0008.html'),
+            'archives.html':('index.html','observations/OBS-0001.html','observations/OBS-0008.html','reassurance/PR-0001.html'),
+        }
+        portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
+        for name in scenes:
+            self.assertIn(f'href="{name}"',portal)
+        for name, targets in scenes.items():
+            page=ROOT/'app'/name
+            html=page.read_text(encoding='utf-8')
+            self.assertIn('href="assets/scenes.css"',html)
+            self.assertIn('<a class="skip-link" href="#main-content">',html)
+            self.assertIn('<main id="main-content">',html)
+            self.assertTrue((ROOT/'app/assets/scenes.css').is_file())
+            self.assertNotRegex(html,r'<script\b',name)
+            for target in targets:
+                self.assertIn(f'href="{target}"',html)
+            for target in re.findall(r'(?:href|src)="([^"]+)"',html):
+                if not target.startswith(('http:','https:','#','mailto:')):
+                    self.assertTrue((page.parent/target.split('#',1)[0]).is_file(),f'{name}: {target}')
+        self.assertIn('No calibration protocol or calibrated apparatus is represented', (ROOT/'app/calibration.html').read_text())
+        self.assertIn('href="external-reference.html"',portal)
+        self.assertIn('aria-label="Service access B-00"',portal)
+        css=(ROOT/'app/assets/scenes.css').read_text(encoding='utf-8')
+        self.assertIn('font-family: var(--brand-font)',css)
+        self.assertIn('min-height: 44px',css)
+        self.assertNotRegex(css,r'@import\b|https?://')
     def test_custodial_access_stays_discreet_and_preserves_notes(self):
         portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
         navigation=portal.split('</nav>',1)[0]
