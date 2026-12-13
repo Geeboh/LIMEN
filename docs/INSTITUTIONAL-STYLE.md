@@ -86,3 +86,11 @@ These examples demonstrate voice, not experimental findings. The Evidence Docket
 
 **LIMEN / Department of Perceptual Discrepancies**  
 *This message has been delivered to the correct location, insofar as one can be established.*
+
+## Unofficial publication — Custodial shift notes
+
+The janitor writes privately from the facilities perspective. This voice is distinct from both LIMEN Research and Public Reassurance. A long-tenured custodian has keys to nearly every room, is rarely informed of experiments or management decisions, and has to clean up the consequences. The impossible is not a revelation: it is another thing to get off the carpet before the next shift. His priorities are supplies, doors, complaints, bins, stains and staff who make a mess but never order replacements.
+
+Tone: tersely observant, dry, irreverent, sometimes mildly spiteful, not cruel. The humour is rooted in understated contrasts between routine cleaning and physically contradictory facilities. Make an original LIMEN character, not the Scrubs janitor or any other existing character: no borrowed lines, names, signature set pieces, or impersonation. Notes are short personal accounts, not validated scientific findings or official evidence dockets. Real dispatches may inspire cross-links without inventing technical results.
+
+**Easter egg:** Reception's tiny `B-00 / SERVICE ACCESS` footer link opens `app/custodial/closet.html`. The visual ajar door opens `app/custodial/shift-notes.html`. Keep the closet as an understated space, not a spooky portal, and retain keyboard / mobile / reduced-motion accessibility. Do not add the journal to the main navigation. The archive of shift notes may grow manually with new observations; no false background updates or dates.
