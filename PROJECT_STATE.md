@@ -17,7 +17,7 @@
 - `python3 tools/build_brand_variants.py` built four variants; `python3 tools/validate.py` passed with 0 problems; `python3 -m unittest discover -s tests -v` passed 15 tests; all local JavaScript syntax checks exited 0.
 - Chrome 157 headless rendered Reception at 10 viewport sizes from 320×844 through 1440×900. The four scenes and OBS-0009 rendered at 320×844 and 1280×900; the ten images are published in `app/observations/evidence/` and linked from the docket. Reception captures remain in `reports/observations/`.
 - Static source scans found no remote script, stylesheet, image, iframe or outbound API dependencies. External URLs are navigation links.
-- Pages is enabled with workflow publishing. Latest run `49095518984` succeeded for `origin/main` at `88b66bacfe891eea383904a34aa348231c237b32`; Reception, OBS-0003 and OBS-0009 returned HTTP 200. The current three-commit integration branch is not deployed.
+- Pages is enabled with workflow publishing. Latest run `49095518984` succeeded for `origin/main` at `88b66bacfe891eea383904a34aa348231c237b32`; Reception, OBS-0003 and OBS-0009 returned HTTP 200. The current four-commit integration branch is not deployed.
 
 ## Not verified / not accomplished
 
@@ -33,6 +33,6 @@
 
 1. Review the five remaining abstract-checked P0 records at primary full text where accessible; preserve abstract-only status when full text is unavailable.
 2. Complete the outstanding mobile, accessibility and experiment checks. Qualify PHONOMA audio on real iOS and Android devices before making playback claims.
-3. Publish the three local commits only after final review; confirm the Pages run and deployed revision.
+3. Publish the four local commits only after final review; confirm the Pages run and deployed revision.
 
 **Management status:** OBS-0008 and OBS-0009 remain live. OBS-0003's current digest is live and byte-identical to the local page. The approved custodial follow-up is committed locally and not deployed. Scientific outcomes remain unverified.
