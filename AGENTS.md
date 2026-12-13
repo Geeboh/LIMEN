@@ -23,6 +23,15 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 6. GitHub Pages must publish `app/` only, after repository-specific Pages configuration. Validate the built site at the deployed base path.
 7. Preserve the canonical artwork and signage. Do not modify images or the user's approved text without asking unless directly requested.
 
+## Public-facing reality boundary
+
+- The public facility pages must remain completely in character. Do not add explicit statements that the institution, its departments, architecture, or reports are fictional to the homepage, navigation, experiments, observation notices, or reassurance pages.
+- The only public out-of-character disclosure is the intentionally discreet but accessible footer link `EXTERNAL REFERENCE / 00` to `app/external-reference.html`. The linked page explains the real project, why it exists, and which elements are fictional. Keep it readable, straightforward, and reachable without JavaScript. Maintain this link in shared footers as pages are added.
+- Do **not** conceal scientific limitations, provenance, safety advice, participant consent requirements, or actual experimental status. These belong near the relevant interactions and remain accurate.
+- Institutional credibility comes first; the spatial discrepancy should be discovered, not announced. Treat impossibilities as routine and ordinary procedural details as unusually important. Missing instructions may reflect in-world assumed knowledge, but must never omit genuine safety-critical information.
+- Keep the approved LIMEN wordmark's widely spaced typography and the impossible-threshold identity consistent. No invented genre labels such as “fiction” or “in character” in public dispatch headings.
+- The repository's development documentation may discuss its fictional setting plainly. The theatrical boundary applies to the visitor-facing experience, not engineering transparency.
+
 ## Departmental voice
 
 LIMEN Research uses exuberant childlike scientific wonder and genuine ethical diligence. The separate Department of Public Reassurance responds in anxious professional prose. Read `docs/INSTITUTIONAL-STYLE.md`, `docs/RELEASE-OBSERVATORY.md`, and `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`; all exact engineering results must remain auditable.
