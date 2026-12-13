@@ -3,7 +3,7 @@
 - As of: **2026-12-13**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
 - Current artifact: **OBS-0008 published to GitHub Pages; no release tag issued**
-- Repository: **https://github.com/Geeboh/LIMEN — published `main` at `4bbce14311c1deb86a5b67a30f82e712e66ef082`; local `integration/limen-rollout` matches `origin/main`; merge commit `47e500cea908cd92222a060cffba2bc272d0d429` preserves local `main` `ce9066ad7e3674c9b2538877cb650b561ac8d601` and fetched `origin/main` `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`**
+- Repository: **https://github.com/Geeboh/LIMEN — published `main` at `152827c9c142f10cb0756c2c02bf60191bb16978`; release content commit `4bbce14311c1deb86a5b67a30f82e712e66ef082`; local `integration/limen-rollout` matches `origin/main`; merge commit `47e500cea908cd92222a060cffba2bc272d0d429` preserves local `main` `ce9066ad7e3674c9b2538877cb650b561ac8d601` and fetched `origin/main` `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`**
 - Programme phase: **T5 repository reconciliation and OBS-0008 release qualification**
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; the departmental publication streams remain separate**
 
@@ -16,7 +16,7 @@
 - Reception, PHONOMA, Boundary Lab, observation pages, brand pages, Public Reassurance, and upstream custodial pages exist. The eight custodial notes and paper-drift presentation remain intact.
 - `python3 tools/build_brand_variants.py` built four variants; `python3 tools/validate.py` passed with 0 problems; `python3 -m unittest discover -s tests -v` passed 14 tests; both local JavaScript syntax checks exited 0.
 - Chrome 157 headless rendered Reception at 10 viewport sizes from 320×844 through 1440×900. Selected Reception, PHONOMA, Boundary Lab, OBS-0004, PR-0001, brand standards and custodial screenshots are retained in `reports/observations/`.
-- Pages is enabled. GitHub Pages workflow [49084227170](https://github.com/Geeboh/LIMEN/actions/runs/49084227170) succeeded for commit `4bbce14311c1deb86a5b67a30f82e712e66ef082`; Chrome 157 headless loaded the deployed Reception, experiments, OBS-0008, PR-0001 and custodial notes.
+- Pages is enabled. The release deployed in workflow [49084227170](https://github.com/Geeboh/LIMEN/actions/runs/49084227170); publication-status commit `152827c9c142f10cb0756c2c02bf60191bb16978` deployed in workflow [49085188096](https://github.com/Geeboh/LIMEN/actions/runs/49085188096). Chrome 157 headless loaded the deployed Reception, experiments, OBS-0008, PR-0001 and custodial notes.
 
 ## Not verified / not accomplished
 
