@@ -1,7 +1,7 @@
 # Perceptual Atlas — Catalogue of Registered Discrepancies
 
 **Records Office / Research Division / Index P**  
-**Current version:** 0.1 (seed). **Coverage:** 149 candidate phenomena; **34** have an initially checked linked source; **115** are in the review queue.
+**Current version:** 0.1 (seed). **Coverage:** 149 candidate phenomena; **35** have an initially checked linked source; **114** are in the review queue.
 
 ## Why the atlas exists
 
