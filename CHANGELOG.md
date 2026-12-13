@@ -42,7 +42,7 @@
 - Calibration copy records that the site represents no calibrated apparatus or calibration protocol. No experiment engine or scientific evidence status changed.
 - `python3 tools/validate.py` passed with 0 problems; all 15 unit tests passed; all local JavaScript assets passed `node --check`.
 - Chrome 157 headless rendered the four department scenes and OBS-0009 at 320×844 and 1280×900. Ten screenshots are stored under `app/observations/evidence/` and linked from the Evidence Docket. No interactive, real-device, audio, zoom, screen-reader, formal contrast, or measured-overflow tests were run.
-- The first Pages deployment of OBS-0009 succeeded in [workflow 49088755971](https://github.com/Geeboh/LIMEN/actions/runs/49088755971). A follow-up publication is required to serve its Evidence Docket screenshots from the app-only Pages site.
+- The initial OBS-0009 Pages deployment succeeded in [workflow 49088755971](https://github.com/Geeboh/LIMEN/actions/runs/49088755971). The evidence-path correction deployed in [workflow 49089529669](https://github.com/Geeboh/LIMEN/actions/runs/49089529669); the page and all ten screenshot URLs returned HTTP 200.
 
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 
