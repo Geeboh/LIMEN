@@ -70,7 +70,7 @@
       "domain": "Auditory / pitch and spectrum",
       "mechanism_hypothesis": "multiple binaural pitch components",
       "readiness": "P0",
-      "evidence_status": "abstract_checked",
+      "evidence_status": "full_text_checked",
       "source_ids": [
         "SRC-002"
       ],
@@ -80,8 +80,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "Gockel et al. (2009) full text reviewed. Complex Huggins-pitch residue matches and pitch-discrimination interference were tested in separate small samples. It supports this defined stimulus under the reported conditions; it does not establish broad generalization.",
+      "last_reviewed": "2026-12-13"
     },
     {
       "id": "P-0005",
@@ -610,7 +610,7 @@
       "slug": "phantom-vowel-transitions",
       "name": "Phantom vowel transitions",
       "domain": "Auditory / speech and meaning",
-      "mechanism_hypothesis": "moving interaural formant cues",
+      "mechanism_hypothesis": "paired narrow 180-degree interaural phase transitions at vowel-formant frequencies may cue vowel identity",
       "readiness": "P0",
       "evidence_status": "abstract_checked",
       "source_ids": [
@@ -622,8 +622,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "The cited abstract reports paired simultaneous narrow 180-degree transitions at vowel-formant frequencies, perceived as intended vowels; a moving-cue mechanism is not established.",
+      "last_reviewed": "2026-12-13"
     },
     {
       "id": "P-0034",
@@ -652,16 +652,18 @@
       "domain": "Visual / grouping and completion",
       "mechanism_hypothesis": "occlusion and boundary completion",
       "readiness": "P0",
-      "evidence_status": "review_queue",
-      "source_ids": [],
+      "evidence_status": "full_text_checked",
+      "source_ids": [
+        "SRC-019"
+      ],
       "modality": "Visual",
       "interaction_operators": [
         "to_be_mapped"
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
-      "last_reviewed": null
+      "verification_note": "Banica & Schwarzkopf (2016) full text reviewed: visible contours supported orientation discrimination; their masked condition was near chance under the tested method. A second experiment used five trained observers. Masking and awareness limits, plus conflicting literature, prevent a universal claim.",
+      "last_reviewed": "2026-12-13"
     },
     {
       "id": "P-0036",
@@ -1506,9 +1508,10 @@
       "domain": "Cross-modal / binding",
       "mechanism_hypothesis": "one cause versus two",
       "readiness": "P0",
-      "evidence_status": "abstract_checked",
+      "evidence_status": "full_text_checked",
       "source_ids": [
-        "SRC-006"
+        "SRC-006",
+        "SRC-020"
       ],
       "modality": "Cross-modal",
       "interaction_operators": [
@@ -1516,8 +1519,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "Körding et al. (2007) full text reviewed for spatial audiovisual localization and common-versus-independent-cause model fits; experiment 2 reused prior observations. SRC-006 concerns audiovisual localization integration. This evidence does not establish universal causal inference across tasks.",
+      "last_reviewed": "2026-12-13"
     },
     {
       "id": "P-0083",

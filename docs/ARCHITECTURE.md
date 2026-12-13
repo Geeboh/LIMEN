@@ -7,6 +7,7 @@
 
 - **Browser first, offline first:** static HTML/CSS/JS, baseline works under `file://`, no required framework, bundler, server, telemetry or account.
 - **One source of truth:** structured atlas JSON and bibliography checked by scripts and generated as plain JS for offline browsing.
+- **Reception assets stay separated:** `app/index.html` owns structure, `app/assets/reception.css` presentation, `app/assets/reception.js` filtering behavior and `app/assets/atlas-seed.js` generated data. Each dependency is local for offline `file://` use; experiments remain independently launchable.
 - **Experiments are independently launchable:** embedded JS/CSS and direct links. Future complex protocols may require HTTPS, documented as such.
 - **Evidence is first class:** stimulus provenance, code version, seed, routing, measurement, controls, observer report and unknowns.
 - **Research UX vs in-world facade:** never require navigating fiction to reach STOP, safety notes, data export or protocol facts.

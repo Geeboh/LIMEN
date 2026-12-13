@@ -24,12 +24,12 @@ python3 -m http.server 8765 --directory app --bind 0.0.0.0
 
 ## GitHub Pages
 
-This package includes `.github/workflows/pages.yml`. To deploy:
+This package includes `.github/workflows/pages.yml`. The workflow validates the repository and publishes only `app/`.
 
 1. Use the commissioned [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) repository; ensure these files are at the repository root.
-2. In GitHub repository Settings → Pages, under **Build and deployment**, set **Source: GitHub Actions**. This initial step is currently outstanding: the first Pages run failed at `actions/configure-pages@v5` because the site was not enabled.
-3. Push a commit to `main` or rerun the existing **Publish reception to GitHub Pages** workflow after enabling Pages. It validates the project and publishes only `app/`.
-4. Inspect the run result for the actual Pages URL; do not assume a URL exists until publication succeeds.
+2. In GitHub repository Settings → Pages, under **Build and deployment**, set **Source: GitHub Actions**. Pages is enabled for this repository as verified on 2026-12-13. The earlier setup failure is retained in [OBS-0002](../reports/observations/OBS-0002.md).
+3. Push a commit to `main` or rerun the existing **Publish reception to GitHub Pages** workflow. Verify each run; an enabled setting does not guarantee later deployments.
+4. Current verified URL: [`https://geeboh.github.io/LIMEN/`](https://geeboh.github.io/LIMEN/). Run [48974958003](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) succeeded for assessed revision `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`; the public root returned HTTP 200. The workflow publishes `app/` under the `/LIMEN/` path.
 
 The workflow uses no custom secrets and no paid service. For private repositories, publication policies depend on GitHub plan/settings.
 

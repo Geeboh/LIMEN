@@ -4,6 +4,28 @@
 
 ## [Unreleased] — The Explanatory Labels Have Been Reassigned (2026-12-13)
 
+### LIMEN Research dispatch · OBS-0005 — The reception sign is legible
+- Restored the approved WELCOME signage and made atlas full-text status visible and filterable.
+- Added full-text source reviews for P-0035 and P-0082; six other P0 records remain at abstract-check status.
+- Regenerated the atlas browser data and added source-link/status validation.
+- Added a standalone digest and research report. PHONOMA and Boundary Lab implementation files were not changed.
+
+**Department of Public Reassurance:** Awaiting response.
+
+### Qualification register
+- Local reception, keyboard focus, atlas filter, PHONOMA and Boundary Lab page loads were checked in OMP-managed headless WebKit.
+- The live Pages site loaded, but it remains on the earlier build and does not include these local changes.
+- `python3 tools/validate.py`: PASS, 0 problems. `python3 -m unittest discover -s tests -v`: PASS, 9 tests. `node --check app/assets/atlas-seed.js`: PASS.
+- No participant data or perceptual outcomes were collected. Chromium, Firefox and physical audio remain unqualified.
+- The latest Pages workflow observed was run `49032852173`, successful for remote main SHA `b9eb56610dba6047ecfbf7ff159ba0a7e1b3b7f6`. Local `main` is behind that remote; rebase was blocked by shared-workspace policy. No push or deployment is claimed.
+
+**Research dispatch:** [OBS-0005](reports/observations/OBS-0005.md) and [Reception digest](app/observations/OBS-0005.html).
+
+## Earlier local qualification — OBS-0003
+- The previous local qualification and its recorded tests remain in [OBS-0003](reports/observations/OBS-0003.md). It does not include the current atlas source reviews or Reception signage fix.
+
+## [0.1.0] — 2026-12-12 (bootstrap committed; Pages not yet deployed)
+
 ### LIMEN Research dispatch · OBS-0004 — WE'VE INVENTED ANOTHER DEPARTMENT!
 - Research established independent OBS dispatches and separate numbered Public Reassurance correspondence, each with its own authorship and public reading room.
 - The exact experimental evidence, release versions, tests, and negative findings remain inspectable.

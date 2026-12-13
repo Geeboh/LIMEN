@@ -19,11 +19,13 @@ class TestFoundations(unittest.TestCase):
         self.assertGreaterEqual(len(self.atlas),100)
         self.assertGreaterEqual(len({i['domain'] for i in self.atlas}),10)
     def test_no_unlinked_checked_studies(self):
-        known={i['id'] for i in self.bib}
+        known={i['id']:i for i in self.bib}
         for row in self.atlas:
-            if row['evidence_status']=='abstract_checked':
+            if row['evidence_status'] in ('abstract_checked','full_text_checked'):
                 self.assertTrue(row['source_ids'], row['id'])
             self.assertTrue(set(row['source_ids']).issubset(known),row['id'])
+            if row['evidence_status']=='full_text_checked':
+                self.assertTrue(any(known[s]['verification']=='full_text_checked' for s in row['source_ids']),row['id'])
     def test_experiment_paths_and_status(self):
         for x in self.experiments:
             if x['entry']:
@@ -31,7 +33,7 @@ class TestFoundations(unittest.TestCase):
             self.assertNotEqual(x['status'],'controlled_replicated')
     def test_required_signage(self):
         html=(ROOT/'app/index.html').read_text()
-        for s in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES'):
+        for s in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES','WELCOME TO LIMEN.','You are here.','We are still determining where that is.'):
             self.assertIn(s,html)
     def test_no_external_runtime_js(self):
         for p in (ROOT/'app').rglob('*.html'):
@@ -39,22 +41,41 @@ class TestFoundations(unittest.TestCase):
             self.assertNotRegex(html,r'<script\s[^>]*src=["\']https?://',p.name)
     def test_links_in_index(self):
         html=(ROOT/'app/index.html').read_text()
-        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0004.html','reassurance/PR-0001.html'):
+        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
             self.assertIn('href="'+path+'"',html)
-    def test_independent_dept_publication_contract(self):
+            self.assertTrue((ROOT/'app'/path).is_file(),path)
+    def test_brand_publication_links_are_local_and_styles_are_separate(self):
+        for path in ('observations/OBS-0008.html','brand-standards.html','external-reference.html'):
+            page=ROOT/'app'/path
+            html=page.read_text(encoding='utf-8')
+            self.assertNotRegex(html,r'<style\b|\sstyle=',path)
+            for target in re.findall(r'(?:href|src)="([^"]+)"',html):
+                if target.startswith(('http:','https:','#','mailto:')):
+                    continue
+                self.assertTrue((page.parent/target.split('#',1)[0]).is_file(),f'{path}: {target}')
+        dispatch=(ROOT/'app/observations/OBS-0008.html').read_text(encoding='utf-8')
+        self.assertIn('LIMEN RESEARCH / OBS-0008',dispatch)
+        self.assertIn('Awaiting Public Reassurance',dispatch)
+    def test_publication_identities_and_history(self):
         research=(ROOT/'reports/observations/OBS-0004.md').read_text(encoding='utf-8')
+        reassurance=(ROOT/'reports/reassurance/PR-0001.md').read_text(encoding='utf-8')
+        historical=(ROOT/'reports/observations/OBS-0003.md').read_text(encoding='utf-8')
+        self.assertIn('Published by:** LIMEN Research',research)
+        self.assertIn('Published by:** Department of Public Reassurance',reassurance)
+        self.assertIn('OBS-0004',reassurance)
+        self.assertIn('Explanatory Labels Reassigned',historical)
+        self.assertNotIn('facility readiness requalified', historical.lower())
         policy=(ROOT/'docs/RELEASE-OBSERVATORY.md').read_text(encoding='utf-8')
-        self.assertIn('LIMEN Research',research)
-        self.assertIn('Evidence Docket',research)
         self.assertIn('PR-####',policy)
         self.assertIn('Awaiting Public Reassurance',policy)
         self.assertTrue((ROOT/'reports/reassurance/TEMPLATE.md').is_file())
-        note=(ROOT/'reports/reassurance/PR-0001.md').read_text(encoding='utf-8')
-        self.assertIn('OBS-0004',note)
-        self.assertIn('NO HUMAN DATA',note)
-        changelog=(ROOT/'CHANGELOG.md').read_text(encoding='utf-8')
-        self.assertIn('PR-0001',changelog)
-
+        self.assertIn('PR-0001',(ROOT/'CHANGELOG.md').read_text(encoding='utf-8'))
+    def test_release_digest_links_use_repository_paths(self):
+        changelog='href="https://github.com/Geeboh/LIMEN/blob/main/CHANGELOG.md"'
+        for number in ('0005','0006','0007'):
+            page=(ROOT/f'app/observations/OBS-{number}.html').read_text(encoding='utf-8')
+            self.assertIn(f'href="https://github.com/Geeboh/LIMEN/blob/main/reports/observations/OBS-{number}.md"',page)
+            self.assertIn(changelog,page)
     def test_commissioning_notice_is_candid(self):
         report=(ROOT/'reports/observations/OBS-0002.md').read_text()
         self.assertIn('NOT DEPLOYED', report)

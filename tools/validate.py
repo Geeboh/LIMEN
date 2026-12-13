@@ -16,19 +16,20 @@ atlas=json.loads((ROOT/'atlas/phenomena.json').read_text(encoding='utf-8'))
 bib=json.loads((ROOT/'atlas/bibliography.json').read_text(encoding='utf-8'))
 registry=json.loads((ROOT/'atlas/experiment-registry.json').read_text(encoding='utf-8'))
 items=atlas['phenomena']; sources=bib['sources']; entries=registry['experiments']
-source_ids={x['id'] for x in sources}; ids=[x['id'] for x in items]
+source_by_id={x['id']:x for x in sources}; source_ids=set(source_by_id); ids=[x['id'] for x in items]
 check(len(items)>=100, f'Catalogue contains {len(items)} phenomena')
 check(len(ids)==len(set(ids)), 'Phenomenon IDs unique')
 check(all(re.fullmatch(r'P-\d{4}',i) for i in ids),'Phenomenon IDs have stable P-#### form')
 check(len(source_ids)==len(sources),'Bibliography source IDs unique')
 check(all(all(s in source_ids for s in x['source_ids']) for x in items),'Phenomena link only known bibliography sources')
 check(all(x['evidence_status']!='abstract_checked' or x['source_ids'] for x in items),'Checked phenomena have cited sources')
-check(all(x['evidence_status']=='abstract_checked' or x['evidence_status']=='review_queue' for x in items),'No unjustified evidence-status promotion in bootstrap')
+check(all(x['evidence_status'] in ('abstract_checked','review_queue','full_text_checked') for x in items),'No unsupported evidence-status promotion in bootstrap')
+check(all(x['evidence_status']!='full_text_checked' or any(source_by_id[s]['verification']=='full_text_checked' for s in x['source_ids']) for x in items),'Full-text checked phenomena cite a full-text checked source')
 check(all(x.get('source_ids') is not None for x in entries),'Registry source metadata present')
 check(all(all(s in source_ids for s in x['source_ids']) for x in entries),'Experiment registry source IDs valid')
 check(all((ROOT/x['entry']).is_file() for x in entries if x['entry']),'Registry entrypoint files exist')
 app=ROOT/'app'
-for rel in ('index.html','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0004.html','reassurance/PR-0001.html'):
+for rel in ('index.html','brand-standards.html','external-reference.html','assets/identity.css','assets/brand-standards.css','assets/external-reference.css','assets/observation.css','assets/limen-impossible-threshold.svg','assets/limen-impossible-threshold--mono-light.svg','assets/limen-impossible-threshold--mono-dark.svg','assets/limen-impossible-threshold--utility.svg','assets/limen-impossible-threshold--two-tone.svg','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','custodial/closet.html','custodial/shift-notes.html'):
     check((app/rel).is_file(),f'Site asset {rel}')
 portal=(app/'index.html').read_text(encoding='utf-8')
 for phrase in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES'):
@@ -36,6 +37,8 @@ for phrase in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium.
 check(all('https://cdn.' not in p.read_text(encoding='utf-8') for p in app.rglob('*.html')),'No direct CDN dependencies in HTML')
 proc=subprocess.run([sys.executable,str(ROOT/'tools/sync_atlas.py'),'--check'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 check(proc.returncode==0,proc.stdout.strip())
+proc=subprocess.run([sys.executable,str(ROOT/'tools/build_brand_variants.py'),'--check'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+check(proc.returncode==0,'Brand SVG variants '+proc.stdout.strip())
 try:
     import PIL
     print('INFO Pillow available, not required at runtime')

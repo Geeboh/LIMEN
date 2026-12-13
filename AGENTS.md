@@ -47,3 +47,6 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 ## Departmental voice
 
 LIMEN Research uses exuberant childlike scientific wonder and genuine ethical diligence. The separate Department of Public Reassurance responds in anxious professional prose. Read `docs/INSTITUTIONAL-STYLE.md`, `docs/RELEASE-OBSERVATORY.md`, and `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`; all exact engineering results must remain auditable.
+- Use inventive administrative language in navigation and prose; keep engineering content explicit, auditable and precise. See `docs/INSTITUTIONAL-STYLE.md`.
+- Use the approved LIMEN mark in `app/assets/limen-impossible-threshold.svg`. Generate color variants from that canonical SVG with `python3 tools/build_brand_variants.py`; keep their geometry identical.
+- Use the shared brand font, weight and tracking tokens in `app/assets/identity.css`. The font matches the Reception navigation. Do not add a font dependency or redraw the mark per department.

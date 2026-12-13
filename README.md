@@ -29,14 +29,14 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | --- | --- | --- |
 | Founding charter, philosophical boundary | [`docs/CHARTER.md`](docs/CHARTER.md) | Draft v0.1 |
 | Comprehensive initial discovery inventory | [`atlas/phenomena.json`](atlas/phenomena.json) | **149** seeded entries; not exhaustive |
-| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 18 sources reviewed at metadata/abstract level |
+| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 20 sources; 18 abstract/metadata-level and 2 full-text checked |
 | Source-level evidence rules | [`docs/RESEARCH-ATLAS.md`](docs/RESEARCH-ATLAS.md) | Defined; ongoing review required |
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
-| Browser reception and initial demonstrations | [`app/`](app/) | Built; runtime browser listening not independently qualified |
+| Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
-| Independent Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Two publication desks, one evidence record |
+| Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Separate numbered streams; OBS-0001 through OBS-0008 and PR-0001; no merged narrative voice |
 | OMP handover | [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) | Ready |
-| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation; deployment requires your repo |
+| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation and browser checks recorded in OBS-0005; Pages publishes `app/` |
 
 ## Core research distinction
 
@@ -75,7 +75,7 @@ The website contains no CDN dependencies, account sign-in, remote font loading o
 
 The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
 
-**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). The integrity workflow passed. Following the initial Pages failure, [publication run 48974958003](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) succeeded on attempt 2, and the owner reported the public entrance working. Independent browser and headphone qualification remains outstanding. See [OBS-0002](reports/observations/OBS-0002.md).
+**Repository status:** the starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). Pages run [49052619580](https://github.com/Geeboh/LIMEN/actions/runs/49052619580) succeeded for `origin/main` at `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`; the current local integration is not deployed. Browser and device limits are recorded in the applicable Observation Reports.
 
 ---
 

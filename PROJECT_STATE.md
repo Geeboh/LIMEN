@@ -2,33 +2,36 @@
 
 - As of: **2026-12-13**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current artifact: **bootstrap v0.1.0 (committed; Pages deployed)**
-- Repository: **https://github.com/Geeboh/LIMEN — bootstrap committed to `main`**
-- Programme phase: **M0 / repository commissioned, Pages deployed; independent browser/audio qualification pending**
+- Current artifact: **local readiness, Atlas and branding changes are uncommitted and not deployed; origin/main has the published OBS-0004 / PR-0001 records and custodial pages**
+- Repository: **https://github.com/Geeboh/LIMEN — local `main` at `ce9066ad7e3674c9b2538877cb650b561ac8d601`; fetched `origin/main` at `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`; before integration local main was two commits ahead and 20 behind**
+- Programme phase: **M0 checks recorded; integration is active in `/code/LIMEN-integration`; no new push or deployment yet**
 - Architecture decision: **HTML-first, offline-first, transparent experiment controls**
 
 ## Verified within this package
 
-- 149 structured seed phenomena across 12 categories.
-- 18 bibliography records with source pages checked at metadata/abstract level; 34 phenomena initially linked to at least one of these references.
-- Portal, PHONOMA legacy educational demonstration and Boundary Lab source files included.
-- Static tests and file checks provided; they must be run after extraction.
-- No external JS, CSS, font or image runtime dependency in the portal.
+- 149 structured seed phenomena across 12 categories; 35 have at least one linked source.
+- 20 bibliography records: 18 metadata/abstract-level reviews and 2 bounded full-text reviews. Six of eight P0 records remain abstract-checked; two have full-text review.
+- Portal, PHONOMA legacy educational demonstration and Boundary Lab source files included. Neither experiment implementation changed in this work.
+- `python3 tools/validate.py` passed with 0 problems; `python3 -m unittest discover -s tests -v` passed 9 tests; Node syntax check exited 0. Local Reception, atlas filter, keyboard focus, PHONOMA and Boundary Lab were inspected in OMP-managed headless WebKit.
+- Latest public Pages workflow observed: run `49032852173` succeeded on remote SHA `b9eb56610dba6047ecfbf7ff159ba0a7e1b3b7f6`. The public URL loaded the older deployed build; these local changes are not deployed.
+- The portal has no external runtime JavaScript, CSS, fonts, telemetry or upload service. The workflow deploys `app/` only.
 
 ## Not verified / not accomplished
 
-- No human perception, hearing or illusion success measured for these experiments.
-- No live browser playback regression run in this package.
-- Repository publication: initial `main` commit `a5d6755cd734c8fa7b2d392741d43427bcc27ba2` verified. Facility Integrity passed (run `48974665202`). The initial Pages run `48974665182` failed; after owner configuration, [run `48974958003`, attempt 2](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) succeeded. The owner reported https://geeboh.github.io/LIMEN/ working. Device/headphone qualification remains outstanding.
-- No claim of exhaustive scientific coverage; 115 seed entries still require primary source mapping.
+- No human perception, hearing or illusion success measured; no participant data collected.
+- No live browser playback regression or physical audio-device qualification is claimed.
+- Browser qualification recorded for prior local work used OMP-managed headless WebKit; no real phone, screen reader, 200% zoom, or formal contrast qualification.
+- Art provenance beyond the existing AI-generated project-illustration statement and PHONOMA legacy licensing remain unverified. Repository license is MIT.
+- 114 seed entries remain without a linked source; no claim of exhaustive scientific coverage.
+- The earlier bootstrap Pages failure and subsequent owner-enabled recovery are preserved in the historical OBS-0003 / Changelog record.
+- No approved separate custodial or departmental scene photograph is available in the local checkout or fetched `origin/main`; the remote corridor SVG remains an interim asset.
 - No general-purpose inverse perceptual compiler or cognitive workload measurement implemented.
+- Before isolated integration, local `main` was two commits ahead and 20 behind `origin/main`; no rebase, reset, force-push, or push was used. The isolated merge is now in progress.
 
 ## Immediately next
 
-1. Verify extracted files and tests in the target environment.
-2. Inspect public Pages navigation and assets on supported browsers; issue #1 is closed and Pages is deployed.
-3. Perform M1 source-by-source atlas vetting, prioritizing P0/P1 and recording uncertainty.
-4. Browser-test both apparatuses on supported devices and record exact outcomes; local headless Chromium was blocked by policy (`ERR_BLOCKED_BY_ADMINISTRATOR`), not qualified.
-5. Approve and implement M2 experiment schema + persistent calibration with opt-in privacy.
+1. Complete the isolated merge and reconcile local publication, test, and validator changes with origin/main.
+2. Finish the M1 primary-source reviews while retaining current evidence states until supported.
+3. Review the minimal trial-record proposal; measure PHONOMA regression behavior before any experiment refactor, then qualify supported browsers and physical audio with consent and controls.
 
-**Management status:** The facility has been declared operational. The experimental claims have not.
+**Management status:** The public facility is reachable. The scientific claims remain unverified.

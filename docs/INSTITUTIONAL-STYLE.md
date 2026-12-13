@@ -75,6 +75,14 @@ A new dispatch can appear while the relevant PR notice is still **Awaiting Publi
 
 These examples demonstrate voice, not experimental findings. The Evidence Docket must be scrupulously accurate even when Research finds a negative result astonishingly wonderful.
 
+## Approved mark and wordmark
+
+The approved visual reference is the 2026-12-13 brand board, supported by the approved logo detail in `docs/branding/references/`. Use `app/assets/limen-impossible-threshold.svg` as the canonical vector and generate variants with `tools/build_brand_variants.py`. Do not use earlier concept boards as finished assets or redraw the icon for separate departments.
+
+Preserve the right-wall peak, the softly graded receding diagonal, the shaded inner doorway and the floor's depth. The two-tone signage variant retains opacity and gradient shading.
+
+Use the shared `--brand-font`, `--brand-weight` and `--brand-tracking` tokens from `app/assets/identity.css`. They match the LIMEN wordmark in the Reception menu. Keep the exact identity and slogans as selectable text.
+
 ## Visual direction
 
 - Institutional/liminal rather than slick corporate: late-1980s/1990s DMV waiting area; bland forms, roped queue, fluorescent drop ceiling, old off-white paper, cool desaturated gray-green and blue, a curious empty corridor photograph.
