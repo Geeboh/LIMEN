@@ -2,21 +2,21 @@
 
 - As of: **2026-12-13**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current artifact: **OBS-0008 published to GitHub Pages; no release tag issued**
-- Repository: **https://github.com/Geeboh/LIMEN — OBS-0008 release source `4bbce14311c1deb86a5b67a30f82e712e66ef082` is on `main`; merge commit `47e500cea908cd92222a060cffba2bc272d0d429` preserves local `main` `ce9066ad7e3674c9b2538877cb650b561ac8d601` and fetched `origin/main` `0c751f63e0acfd192aa2f94b3c614c3924e8d5f5`; `integration/limen-rollout` matches `origin/main`**
-- Programme phase: **T5 repository reconciliation and OBS-0008 release qualification**
+- Current artifact: **OBS-0009 prepared on `integration/limen-rollout`; GitHub Pages publication pending**
+- Repository: **https://github.com/Geeboh/LIMEN — OBS-0009 scene source `f1878d634a60e263ce9a9e03ae0afc180ece5451` follows the OBS-0008 reconciliation and release; final deployment commit and workflow pending**
+- Programme phase: **Four offline-first department scenes and OBS-0009 publication**
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; the departmental publication streams remain separate**
 
 ## Verified within this package
 
 - 149 seed phenomena across 12 categories; 35 have at least one linked source.
 - 20 bibliography records: 18 metadata/abstract-level reviews and 2 bounded full-text reviews. Six of eight P0 records remain abstract-checked; two have full-text review.
-- Research Dispatches OBS-0001 through OBS-0008 and Public Reassurance PR-0001 remain separate. OBS-0008 has no PR response; the Changelog says Awaiting Public Reassurance.
+- Research Dispatches OBS-0001 through OBS-0009 and Public Reassurance PR-0001 remain separate. OBS-0008 and OBS-0009 have no PR responses; the Changelog says Awaiting Public Reassurance.
 - Canonical LIMEN mark uses the approved reference. Four generated SVG variants retain geometry; the two-tone output keeps internal shading.
-- Reception, PHONOMA, Boundary Lab, observation pages, brand pages, Public Reassurance, and upstream custodial pages exist. The eight custodial notes and paper-drift presentation remain intact.
-- `python3 tools/build_brand_variants.py` built four variants; `python3 tools/validate.py` passed with 0 problems; `python3 -m unittest discover -s tests -v` passed 14 tests; both local JavaScript syntax checks exited 0.
-- Chrome 157 headless rendered Reception at 10 viewport sizes from 320×844 through 1440×900. Selected Reception, PHONOMA, Boundary Lab, OBS-0004, PR-0001, brand standards and custodial screenshots are retained in `reports/observations/`.
-- Pages is enabled. The release deployed in workflow [49084227170](https://github.com/Geeboh/LIMEN/actions/runs/49084227170); publication-status commit `152827c9c142f10cb0756c2c02bf60191bb16978` deployed in workflow [49085188096](https://github.com/Geeboh/LIMEN/actions/runs/49085188096). Chrome 157 headless loaded the deployed Reception, experiments, OBS-0008, PR-0001 and custodial notes.
+- Reception, four department scenes, PHONOMA, Boundary Lab, observation pages, brand pages, Public Reassurance, and upstream custodial pages exist. The eight custodial notes and paper-drift presentation remain intact.
+- `python3 tools/build_brand_variants.py` built four variants; `python3 tools/validate.py` passed with 0 problems; `python3 -m unittest discover -s tests -v` passed 15 tests; all local JavaScript syntax checks exited 0.
+- Chrome 157 headless rendered Reception at 10 viewport sizes from 320×844 through 1440×900. The four scenes rendered at 320×844 and 1280×900; selected screenshots are retained in `reports/observations/`.
+- Pages is enabled and OBS-0008 remains live from workflow 49085188096. OBS-0009 deployment is pending final validation and a new Pages workflow.
 
 ## Not verified / not accomplished
 
@@ -34,4 +34,4 @@
 2. Obtain owner-approved photoreal department and custodial artwork before replacing the provisional corridor illustration.
 3. Continue M1 primary-source review; do not promote evidence without verified sources.
 
-**Management status:** OBS-0008 is published at `https://geeboh.github.io/LIMEN/observations/OBS-0008.html`. Pages run 49084227170 succeeded. Scientific outcomes remain unverified.
+**Management status:** OBS-0008 remains live at `https://geeboh.github.io/LIMEN/observations/OBS-0008.html`. OBS-0009 is prepared on `integration/limen-rollout`; Pages publication is pending. Scientific outcomes remain unverified.

@@ -44,12 +44,14 @@ class TestFoundations(unittest.TestCase):
         for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
             self.assertIn('href="'+path+'"',html)
             self.assertTrue((ROOT/'app'/path).is_file(),path)
+        self.assertIn('href="observations/OBS-0009.html"',html)
+        self.assertTrue((ROOT/'app/observations/OBS-0009.html').is_file())
     def test_department_scenes_are_offline_and_linked(self):
         scenes={
-            'research.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0008.html'),
-            'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0008.html'),
-            'calibration.html':('index.html','experiments.html','research.html','observations/OBS-0008.html'),
-            'archives.html':('index.html','observations/OBS-0001.html','observations/OBS-0008.html','reassurance/PR-0001.html'),
+            'research.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0009.html'),
+            'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0009.html'),
+            'calibration.html':('index.html','experiments.html','research.html','observations/OBS-0009.html'),
+            'archives.html':('index.html','observations/OBS-0001.html','observations/OBS-0009.html','reassurance/PR-0001.html'),
         }
         portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
         for name in scenes:
@@ -87,7 +89,7 @@ class TestFoundations(unittest.TestCase):
         for number in range(1,9):
             self.assertIn(f'Shift note {number:03d}',notes)
     def test_brand_publication_links_are_local_and_styles_are_separate(self):
-        for path in ('observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0008.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html'):
+        for path in ('observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0008.html','observations/OBS-0009.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html'):
             page=ROOT/'app'/path
             html=page.read_text(encoding='utf-8')
             self.assertNotRegex(html,r'<style\b|\sstyle=',path)
@@ -98,6 +100,14 @@ class TestFoundations(unittest.TestCase):
         dispatch=(ROOT/'app/observations/OBS-0008.html').read_text(encoding='utf-8')
         self.assertIn('LIMEN RESEARCH / OBS-0008',dispatch)
         self.assertIn('Awaiting Public Reassurance',dispatch)
+        dispatch9=(ROOT/'app/observations/OBS-0009.html').read_text(encoding='utf-8')
+        self.assertIn('LIMEN RESEARCH / OBS-0009',dispatch9)
+        self.assertIn('Awaiting Public Reassurance',dispatch9)
+        report9=(ROOT/'reports/observations/OBS-0009.md').read_text(encoding='utf-8')
+        for target in re.findall(r'\]\(([^)]+)\)',report9):
+            if target.startswith(('http:','https:')):
+                continue
+            self.assertTrue((ROOT/'reports/observations'/target).is_file(),target)
     def test_publication_identities_and_history(self):
         research=(ROOT/'reports/observations/OBS-0004.md').read_text(encoding='utf-8')
         reassurance=(ROOT/'reports/reassurance/PR-0001.md').read_text(encoding='utf-8')

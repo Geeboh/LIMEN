@@ -36,7 +36,18 @@
 
 **Research dispatch:** [OBS-0008](reports/observations/OBS-0008.md) and [brand digest](app/observations/OBS-0008.html).
 
-### Qualification register
+### LIMEN Research dispatch · OBS-0009 — Four department doors, now in separate pages!
+- Added separate offline-first Research, Experiments, Calibration, and Archives pages with shared responsive styles, keyboard skip links, and local navigation.
+- Linked the scenes from Reception and updated their latest-dispatch routes. Kept the approved photograph, signage, External Reference / 00 route, and discreet B-00 footer path.
+- Calibration copy records that the site represents no calibrated apparatus or calibration protocol. No experiment engine or scientific evidence status changed.
+- `python3 tools/validate.py` passed with 0 problems; all 15 unit tests passed; all local JavaScript assets passed `node --check`.
+- Chrome 157 headless rendered the four department scenes and OBS-0009 at 320×844 and 1280×900. Ten screenshots are linked from the Evidence Docket. No interactive, real-device, audio, zoom, screen-reader, formal contrast, or measured-overflow tests were run.
+
+**Department of Public Reassurance:** Awaiting Public Reassurance.
+
+**Research dispatch:** [OBS-0009](reports/observations/OBS-0009.md) and [browser digest](app/observations/OBS-0009.html).
+
+### OBS-0008 qualification register
 - `python3 tools/build_brand_variants.py`: built four SVG variants. `python3 tools/validate.py`: passed with 0 problems. `python3 -m unittest discover -s tests -v`: passed 14 tests. Both local JavaScript assets passed `node --check`.
 - Chrome 157 headless rendered Reception at 320×844, 360×800, 390×844, 430×932, 568×320, 768×1024, 932×430, 1024×768, 1280×900 and 1440×900. Selected screenshots are in `reports/observations/`.
 - PHONOMA, Boundary Lab, OBS-0004, PR-0001, brand standards and custodial notes rendered at 320×844. No audio, touchscreen or orientation interaction was exercised.
