@@ -41,3 +41,8 @@ html.custodial-notes,html.custodial-notes body{margin:0}
 .custodial-notes small{font-size:12px;color:#58665b}
 .custodial-notes .foot{border-top:3px double #798677;padding-top:22px;margin-top:24px;font-size:13px;color:#4c5e51}
 @media(max-width:550px){.custodial-notes .wrap{margin:12px;padding:22px 19px;transform:none}.custodial-notes .wrap:before{display:none}}
+@keyframes custodial-paper-shift{from{translate:-1px 0}to{translate:1px 0}}
+@supports(animation-timeline:scroll()){
+ .custodial-notes .wrap{animation:custodial-paper-shift 1s linear both;animation-timeline:scroll(root block)}
+}
+@media(prefers-reduced-motion:reduce){.custodial-notes .wrap{animation:none;translate:none}}

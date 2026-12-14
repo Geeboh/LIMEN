@@ -86,7 +86,7 @@ section[id] { scroll-margin-top: 88px; }
 }
 @media (max-width: 900px) {
   header { align-items: flex-start; flex-direction: column; }
-  section[id] { scroll-margin-top: 110px; }
+  section[id] { scroll-margin-top: 130px; }
 }
 @media (max-width: 760px) {
   .grid { grid-template-columns: 1fr; }
@@ -99,6 +99,17 @@ section[id] { scroll-margin-top: 88px; }
   .atlas-row span:nth-child(3), .atlas-row span:nth-child(4) { grid-column: 2; }
   .section { padding: 50px 18px; }
   section[id] { scroll-margin-top: 204px; }
+}
+@media (min-width: 1101px) {
+  .hero-inner { max-width: none; margin: 0; padding: 58px 24px 75px; }
+  .hero h1 { font-size: clamp(46px, 5.85vw, 75px); }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero h1 { font-size: clamp(46px, 7vw, 54px); }
+}
+@media (max-width: 360px) {
+  .hero { display: block; min-height: 0; padding-top: 340px; background-color: #07100f; background-size: 100% 340px, auto 340px; background-position: 0 0, 20% 0; background-repeat: no-repeat; }
+  .hero-inner { width: auto; max-width: none; margin: 0; padding: 30px 16px 38px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -63,6 +63,16 @@
 **Existing rollout evidence:** [OBS-0008 custodial scene qualification](reports/observations/OBS-0008.md#custodial-scene-rollout-evidence-2026-12-14).
 
 
+### LIMEN Research rollout update (2026-12-14) — The welcome sign is visible at four widths!
+- Updated `app/assets/reception.css` to keep the unchanged Reception photograph readable at 320 px and keep the LIMEN wordmark clear of the sign at wider sizes.
+- Updated `app/assets/custodial.css` with scroll-driven paper movement bounded to -1 px and +1 px. Unsupported browsers retain a static layout; reduced-motion disables the effect.
+- T17 headless Chromium checks passed at 320×844, 390×844, 768×1024 and 1280×900. The sign remained visible, the page had no horizontal overflow, and navigation and both Reception actions worked. Door pointer and keyboard checks passed.
+- `python3 tools/validate.py` passed with 0 problems; all 15 unit tests passed; both local JavaScript assets passed `node --check`.
+- Evidence: [OBS-0008 Research Docket](reports/observations/OBS-0008.md#responsive-presentation-follow-up-2026-12-14), [HTML digest](app/observations/OBS-0008.html#responsive-presentation-follow-up-2026-12-14). The six T17 screenshots are linked in both records.
+- Physical-device, screen-reader, enlarged-text, audio and human-perception checks remain unverified.
+
+**Department of Public Reassurance:** Awaiting Public Reassurance.
+
 ### OBS-0008 qualification register
 - `python3 tools/build_brand_variants.py`: built four SVG variants. `python3 tools/validate.py`: passed with 0 problems. `python3 -m unittest discover -s tests -v`: passed 14 tests. Both local JavaScript assets passed `node --check`.
 - Chrome 157 headless rendered Reception at 320×844, 360×800, 390×844, 430×932, 568×320, 768×1024, 932×430, 1024×768, 1280×900 and 1440×900. Selected screenshots are in `reports/observations/`.
