@@ -155,4 +155,36 @@ class TestFoundations(unittest.TestCase):
         self.assertIn('Scientific observations',(ROOT/'reports/observations/OBS-0001.md').read_text())
         self.assertIn('0.1.0',(ROOT/'CHANGELOG.md').read_text())
 
+    def test_custodial_return_links_are_local_and_preserve_access(self):
+        closet=(ROOT/'app/custodial/closet.html').read_text(encoding='utf-8')
+        notes=(ROOT/'app/custodial/shift-notes.html').read_text(encoding='utf-8')
+        for page in (closet,notes):
+            self.assertIn('href="../index.html#reception">Return to Reception</a>',page)
+        self.assertIn('href="closet.html">Back through the service door</a>',notes)
+        self.assertIn('class="door-hit"',closet)
+        self.assertEqual(notes.count('<article>'),8)
+        css=(ROOT/'app/assets/custodial.css').read_text(encoding='utf-8')
+        self.assertIn('min-height:44px',css)
+        self.assertIn('@media(prefers-reduced-motion:reduce)',css)
+        self.assertIn('animation:none;translate:none',css)
+
+    def test_reception_keeps_fictional_context_external(self):
+        portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
+        research=portal.split('<section class="section" id="research">',1)[1].split('</section>',1)[0]
+        footer=portal.split('<footer class="footer">',1)[1].split('</footer>',1)[0]
+        self.assertNotIn('fiction',research.lower())
+        self.assertNotIn('fiction',footer.lower())
+        self.assertIn('A claim enters the record with its source, method, and limitations.',research)
+        self.assertIn('No reported percept is treated as verified',research)
+        self.assertIn('No implied proof of subjective effects.',footer)
+        self.assertIn('abstract-checked',portal)
+        self.assertIn('Stop any experience that causes discomfort.',portal)
+        research_page=(ROOT/'app/research.html').read_text(encoding='utf-8')
+        self.assertNotIn('fiction',research_page.lower())
+        self.assertIn('observed stimulus properties',research_page)
+        self.assertIn('not evidence that any particular subjective effect',research_page)
+        self.assertIn('href="external-reference.html"',portal)
+        external=(ROOT/'app/external-reference.html').read_text(encoding='utf-8')
+        self.assertIn('The institution around them',external)
+        self.assertIn('is a fictional setting for exploration',external)
 if __name__=='__main__': unittest.main()

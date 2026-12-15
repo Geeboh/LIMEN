@@ -4,6 +4,14 @@ This is the shared technical version history. Research Dispatches and Public Rea
 
 ## [Unreleased]
 
+### LIMEN Research rollout correction (2026-12-15) — Reception routes restored
+- Added visible relative Return to Reception links to the custodial corridor and Shift Notes. The service-door route and eight notes remain intact.
+- Removed explicit fiction disclosures from the Reception Research introduction and footer, and from the standalone Research page. Evidence limitations and External Reference / 00 remain.
+- `python3 tools/validate.py` passed with 0 problems. The focused foundation tests passed all 16 tests, the full suite passed all 17 tests, and all local JavaScript assets passed `node --check`.
+- Headless Chromium screenshots confirmed the approved Reception welcome sign and both return links at 320, 390, 768, and 1280 px. Local-file and HTTP-preview links reached `index.html#reception`; pointer and keyboard door access, eight notes, and reduced-motion paper styling passed.
+- Four standalone department images and their responsive placement and crossfades remain unimplemented. See the dated handoff in [OBS-0009](reports/observations/OBS-0009.md).
+
+
 ### LIMEN Research dispatch · OBS-0005 — The reception sign is legible
 - Restored the approved WELCOME signage and made atlas full-text status visible and filterable.
 - Added full-text source reviews for P-0035 and P-0082; six other P0 records remain at abstract-check status.
