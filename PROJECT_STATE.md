@@ -2,8 +2,8 @@
 
 - As of: **2026-12-15**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current work: **Custodial navigation and the Reception/Research reality-boundary corrections are published at `a9173dd01b796730f82e20e9519ac696ca167e1f`. Individual department imagery and transitions remain open.**
-- Repository: **https://github.com/Geeboh/LIMEN — the fetched `origin/main` reference update at `63cc66c948bf7c8a7c0116d958ced3beea505ad2` adds the supplied concept sheets.**
+- Current work: **Custodial navigation and Reception/Research reality-boundary corrections are published at `2cfd9b6856dc0c81bb61b2c2851cee13eb98a74a`. Individual department imagery and transitions remain open.**
+- Repository: **https://github.com/Geeboh/LIMEN — latest published `main` includes correction commit `2cfd9b6856dc0c81bb61b2c2851cee13eb98a`; the supplied concept references arrived in `63cc66c948bf7c8a7c0116d958ced3beea505ad2`.**
 - Programme phase: **Published release; preserve recovery work pending separate canonical consolidation**
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; Research and Public Reassurance remain independent publishers**
 
@@ -17,7 +17,7 @@
 - The reconciled tree passed `python3 tools/validate.py` with 0 problems, all 15 unit tests, `python3 tools/build_brand_variants.py --check`, every local JavaScript syntax check, and `git diff --check`.
 - Chrome 157 headless rendered Reception at 10 viewport sizes from 320×844 through 1440×900. The four department scenes and OBS-0009 rendered at 320×844 and 1280×900. Those source-branch captures remain under `app/observations/evidence/`.
 - Static source scans on the source integration branch found no remote scripts, stylesheets, images, iframes, or outbound API dependencies.
-- Pages is enabled. Workflow [49461891332](https://github.com/Geeboh/LIMEN/actions/runs/49461891332) succeeded for `main` at `a9173dd01b796730f82e20e9519ac696ca167e1f`; Reception, both custodial pages, Research, and External Reference returned HTTP 200.
+- Pages is enabled. Workflow [49498374053](https://github.com/Geeboh/LIMEN/actions/runs/49498374053) succeeded for `main` at `2cfd9b6856dc0c81bb61b2c2851cee13eb98a`; Reception, both custodial pages, Research, and External Reference returned HTTP 200.
 
 ## Not verified / not accomplished
 
@@ -35,4 +35,4 @@
 - Keep the temporary worktree, recovery archives and any unique local work until remote publication and eventual canonical consolidation are verified.
 - Preserve the temporary worktree, recovery archives and unique local work until separately authorized canonical consolidation.
 - Do not remove recovery evidence or worktrees as part of this release.
-- **Management status:** OBS-0008 and OBS-0009 remain published. Correction commit `a9173dd01b796730f82e20e9519ac696ca167e1f` is on `main`; Pages workflow 49461891332 succeeded. OBS-0008 and OBS-0009 still await independent Public Reassurance. Scientific outcomes remain unverified.
+- **Management status:** OBS-0008 and OBS-0009 remain published. Correction commits `a9173dd01b796730f82e20e9519ac696ca167e1f` and `2cfd9b6856dc0c81bb61b2c2851cee13eb98a` are on `main`; Pages workflows 49497380809 and 49498374053 succeeded. OBS-0008 and OBS-0009 still await independent Public Reassurance. Scientific outcomes remain unverified.
