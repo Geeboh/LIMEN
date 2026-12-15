@@ -92,6 +92,7 @@ This is the shared technical version history. Research Dispatches and Public Rea
 - This correction records design implementation only. No perceptual outcome or human data was added.
 - `python3 tools/build_brand_variants.py --check` passed; the focused brand variant test passed. A 53-node comparison confirmed that only paint-role metadata differs from the recovered approved SVG. Chrome 157 rendered the canonical mark at 512×512.
 - Final qualification passed: `python3 tools/validate.py` reported 0 problems, all 15 unit tests passed, and brand, atlas, JavaScript syntax and whitespace checks passed.
+- Stored the render under `app/observations/evidence/OBS-0008-mark-reconciled-512x512.png`, inside the published `app/` tree.
 
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 
