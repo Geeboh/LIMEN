@@ -93,6 +93,8 @@ This is the shared technical version history. Research Dispatches and Public Rea
 - `python3 tools/build_brand_variants.py --check` passed; the focused brand variant test passed. A 53-node comparison confirmed that only paint-role metadata differs from the recovered approved SVG. Chrome 157 rendered the canonical mark at 512×512.
 - Final qualification passed: `python3 tools/validate.py` reported 0 problems, all 15 unit tests passed, and brand, atlas, JavaScript syntax and whitespace checks passed.
 - Stored the render under `app/observations/evidence/OBS-0008-mark-reconciled-512x512.png`, inside the published `app/` tree.
+- Published release commit `7dac97bbe1544710377ff7024e25056fa5841699` to `main`. Pages workflow [49460906862](https://github.com/Geeboh/LIMEN/actions/runs/49460906862) succeeded. The live Reception, OBS-0008, brand standards and canonical SVG returned HTTP 200.
+- No Public Reassurance notice was created. The two departments remain separate; physical-device, screen-reader, enlarged-text, formal contrast, headphone and human-perceptual qualifications remain outstanding.
 
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 

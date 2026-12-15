@@ -2,9 +2,9 @@
 
 - As of: **2026-12-15**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current work: **The release candidate's approved mark geometry is reconciled. Final validation and remote publication remain pending. `/code/LIMEN` and its uncommitted work are preserved.**
-- Repository: **https://github.com/Geeboh/LIMEN — `integration/limen-reconcile-20261215` is the release candidate.**
-- Programme phase: **Final release qualification and authorized remote publication**
+- Current work: **Release commit `7dac97bbe1544710377ff7024e25056fa5841699` is on `main`; Pages deployment and public HTTP smoke checks passed. Local canonical consolidation and human/device qualifications remain outstanding.**
+- Repository: **https://github.com/Geeboh/LIMEN — `main` includes the validated release candidate.**
+- Programme phase: **Published release; preserve recovery work pending separate canonical consolidation**
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; Research and Public Reassurance remain independent publishers**
 
 ## Verified within this package
@@ -17,7 +17,7 @@
 - The reconciled tree passed `python3 tools/validate.py` with 0 problems, all 15 unit tests, `python3 tools/build_brand_variants.py --check`, every local JavaScript syntax check, and `git diff --check`.
 - Chrome 157 headless rendered Reception at 10 viewport sizes from 320×844 through 1440×900. The four department scenes and OBS-0009 rendered at 320×844 and 1280×900. Those source-branch captures remain under `app/observations/evidence/`.
 - Static source scans on the source integration branch found no remote scripts, stylesheets, images, iframes, or outbound API dependencies.
-- Pages is enabled. Workflow 49095518984 succeeded for `origin/main` at `88b66bacfe891eea383904a34aa348231c237b32`; Reception, OBS-0003, and OBS-0009 returned HTTP 200. The release candidate remains unpublished pending final qualification.
+- Pages is enabled. Workflow [49460906862](https://github.com/Geeboh/LIMEN/actions/runs/49460906862) succeeded for `main` at `7dac97bbe1544710377ff7024e25056fa5841699`; Reception, OBS-0008, brand standards, and the canonical mark returned HTTP 200.
 
 ## Not verified / not accomplished
 
@@ -27,11 +27,11 @@
 - The repository has a root MIT license; a complete asset-specific rights inventory was not found.
 - T17 headless Chromium checks passed at 320×844, 390×844, 768×1024, and 1280×900. The welcome sign remained visible, the page had no horizontal overflow, and Reception navigation and actions worked. Door pointer and keyboard checks passed. The source photograph was not changed.
 - The owner-approved custodial photograph is integrated in the temporary branch. The eight shift notes and paper treatment remain intact. Real-device, screen-reader, 200% zoom, formal contrast, physical audio, and perceptual checks remain unverified.
-- The original local `main` and integration branch remain preserved. The recovered patch was applied only in the authorized temporary worktree. No branch was reset, rebased, force-pushed, or deployed. The P0 source review is recorded in local commit `241301db8c805ab0aa5e4e6a949fa67c67e9afb1`.
+- The original local `main` and integration branch remain preserved. The recovered patch was applied only in the authorized temporary worktree; no branch was reset, rebased, or force-pushed. The P0 source review is recorded in local commit `241301db8c805ab0aa5e4e6a949fa67c67e9afb1`.
 
 ## Immediately next
 
 - Keep the temporary worktree, recovery archives and any unique local work until remote publication and eventual canonical consolidation are verified.
-- Publish only after final validation, current remote-ancestry confirmation, and a safe non-force fast-forward check.
-
-**Management status:** OBS-0008 and OBS-0009 remain published. This release candidate and the approved custodial rollout remain unpublished. Scientific outcomes remain unverified.
+- Preserve the temporary worktree, recovery archives and unique local work until separately authorized canonical consolidation.
+- Do not remove recovery evidence or worktrees as part of this release.
+- **Management status:** OBS-0008 and OBS-0009 remain published. Release commit `7dac97bbe1544710377ff7024e25056fa5841699` is published on `main`; OBS-0008 and OBS-0009 still await independent Public Reassurance. Scientific outcomes remain unverified.
