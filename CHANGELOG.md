@@ -80,7 +80,7 @@ This is the shared technical version history. Research Dispatches and Public Rea
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 
 ### LIMEN Research integration qualification · OBS-0008
-- Reconciled the preserved canonical-worktree patch with the seven rollout commits in the authorized temporary branch. `/code/LIMEN` remains unchanged; no commit, push, or deployment has occurred.
+- Reconciled the preserved canonical-worktree patch with the seven rollout commits in the authorized temporary branch. Local commits record the reviewed P0 source update and reconciliation evidence. `/code/LIMEN` remains unchanged; the branch is unpublished, with no push or deployment.
 - The initial combined test run caught an incorrect OBS-0003 conflict resolution. Restored its 13 December commissioning digest and shared stylesheet. The final repository validator reported 0 problems, all 15 unit tests passed, brand variants matched, JavaScript syntax checks passed, and `git diff --check` passed.
 - Managed headless Chromium checked Reception at 13 viewports from 320×844 through 1440×900 with no horizontal overflow. Navigation and both hero actions worked; B-00, pointer and keyboard door access, all eight Shift Notes, and reduced motion passed. Publication pages and Public Reassurance had no overflow at 320×844.
 - Four integrated-state screenshots and the full qualification record are linked in [OBS-0008](reports/observations/OBS-0008.md#integration-reconciliation-qualification-2026-12-14).
