@@ -12,7 +12,7 @@ FILES = [
     ASSETS / "limen-impossible-threshold--utility.svg",
     ASSETS / "limen-impossible-threshold--two-tone.svg",
 ]
-PALETTE = {"#0F1A1A", "#E6E5DF", "#C9CEC7", "#94B0A4", "#5B7A70", "#D3E2D8"}
+PALETTE = {"#0F1A1A", "#172321", "#E6E5DF", "#C9CEC7", "#94B0A4", "#5B7A70", "#D3E2D8"}
 GEOMETRY = {"d", "points", "x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "viewBox", "transform", "clip-path"}
 URL_REF = re.compile(r"url\(#([^)]+)\)")
 
@@ -46,7 +46,7 @@ class BrandVariantTests(unittest.TestCase):
         roots = [parse(path) for path in FILES]
         expected_geometry = geometry(roots[0])
         defined = {node.get("id") for node in roots[0].iter() if node.get("id")}
-        self.assertEqual(len(expected_geometry), 20)
+        self.assertEqual(len(expected_geometry), 22)
         self.assertEqual(colors(roots[0]), PALETTE)
         self.assertFalse(any(node.tag.endswith("rect") for node in roots[0].iter()))
         for path, root in zip(FILES, roots):

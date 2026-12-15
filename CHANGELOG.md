@@ -86,6 +86,15 @@ This is the shared technical version history. Research Dispatches and Public Rea
 - Four integrated-state screenshots and the full qualification record are linked in [OBS-0008](reports/observations/OBS-0008.md#integration-reconciliation-qualification-2026-12-14).
 - Physical devices, screen readers, 200% text, formal contrast, experiment audio, and human-perception outcomes remain unverified.
 
+### LIMEN Research rollout correction · OBS-0008
+- Restored the owner-approved triangular right-wall peak and soft diagonal blend in the canonical SVG. Added paint-role metadata for the existing offline variant generator.
+- Preserved the approved doorway shading, opacity, floor geometry and palette. Regenerated all four variants from the canonical source.
+- This correction records design implementation only. No perceptual outcome or human data was added.
+- `python3 tools/build_brand_variants.py --check` passed; the focused brand variant test passed. A 53-node comparison confirmed that only paint-role metadata differs from the recovered approved SVG. Chrome 157 rendered the canonical mark at 512×512.
+- Final qualification passed: `python3 tools/validate.py` reported 0 problems, all 15 unit tests passed, and brand, atlas, JavaScript syntax and whitespace checks passed.
+
+**Department of Public Reassurance:** Awaiting Public Reassurance.
+
 ### Initial OBS-0008 qualification register
 - `python3 tools/build_brand_variants.py`: built four SVG variants. `python3 tools/validate.py`: passed with 0 problems. `python3 -m unittest discover -s tests -v`: passed 14 tests. Both local JavaScript assets passed `node --check`.
 - Chrome 157 headless rendered Reception at 320×844, 360×800, 390×844, 430×932, 568×320, 768×1024, 932×430, 1024×768, 1280×900 and 1440×900. Selected screenshots are in `reports/observations/`.

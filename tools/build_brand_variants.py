@@ -21,17 +21,19 @@ PALETTE = {
     "sage": "#94B0A4",
     "depth": "#5B7A70",
     "mint": "#D3E2D8",
+    "void-light": "#172321",
 }
 ROLE_COLORS = {
-    "ground": "charcoal", "frame": "stone", "void": "charcoal", "wall": "sage",
-    "wall-highlight": "drift", "well": "charcoal", "inner-shadow": "depth",
-    "doorway": "mint", "doorway-shade": "drift", "steps": "charcoal",
+    "frame": "stone", "void": "charcoal", "wall": "sage",
+    "wall-highlight": "mint", "well": "charcoal", "inner-shadow": "depth",
+    "doorway": "mint", "doorway-shade": "stone", "steps": "charcoal",
     "floor-highlight": "mint",
 }
 INK = {"mono-light": PALETTE["stone"], "mono-dark": PALETTE["charcoal"], "utility": PALETTE["depth"]}
 TWO_TONE = {
     "charcoal": "#0F1A1A", "stone": "#E6E5DF", "drift": "#E6E5DF",
     "sage": "#E6E5DF", "depth": "#0F1A1A", "mint": "#E6E5DF",
+    "void-light": "#0F1A1A",
 }
 TRANSPARENT_ROLES = {"ground", "void", "well"}
 SVG = "{http://www.w3.org/2000/svg}"
@@ -52,11 +54,10 @@ def variant(name):
             stop_role = node.get("data-paint-role")
             color = ink if mono else TWO_TONE[stop_role] if name == "two-tone" else PALETTE[stop_role]
             node.set("stop-color", color)
+        elif role in TRANSPARENT_ROLES and mono and "fill" in node.attrib:
+            node.set("fill", "none")
+            node.attrib.pop("fill-opacity", None)
         elif role and "fill" in node.attrib and not node.get("fill", "").startswith("url("):
-            if role in TRANSPARENT_ROLES and mono:
-                node.set("fill", "none")
-                node.attrib.pop("fill-opacity", None)
-                continue
             color = ink if mono else TWO_TONE[ROLE_COLORS[role]] if name == "two-tone" else PALETTE[ROLE_COLORS[role]]
             node.set("fill", color)
     return serialize(root)

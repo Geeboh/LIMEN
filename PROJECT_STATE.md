@@ -2,9 +2,9 @@
 
 - As of: **2026-12-15**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current work: **The rollout and reviewed updates are validated and recorded in local commits on the registered temporary branch. The branch is unpublished. `/code/LIMEN` remains unchanged.**
-- Repository: **https://github.com/Geeboh/LIMEN — `integration/limen-reconcile-20261215` preserves seven rollout commits and adds local reconciliation commits. `origin/main` is `88b66bacfe891eea383904a34aa348231c237b32`.**
-- Programme phase: **Validated local reconciliation awaits an approved canonical-checkout procedure**
+- Current work: **The release candidate's approved mark geometry is reconciled. Final validation and remote publication remain pending. `/code/LIMEN` and its uncommitted work are preserved.**
+- Repository: **https://github.com/Geeboh/LIMEN — `integration/limen-reconcile-20261215` is the release candidate.**
+- Programme phase: **Final release qualification and authorized remote publication**
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; Research and Public Reassurance remain independent publishers**
 
 ## Verified within this package
@@ -17,7 +17,7 @@
 - The reconciled tree passed `python3 tools/validate.py` with 0 problems, all 15 unit tests, `python3 tools/build_brand_variants.py --check`, every local JavaScript syntax check, and `git diff --check`.
 - Chrome 157 headless rendered Reception at 10 viewport sizes from 320×844 through 1440×900. The four department scenes and OBS-0009 rendered at 320×844 and 1280×900. Those source-branch captures remain under `app/observations/evidence/`.
 - Static source scans on the source integration branch found no remote scripts, stylesheets, images, iframes, or outbound API dependencies.
-- Pages is enabled. Workflow 49095518984 succeeded for `origin/main` at `88b66bacfe891eea383904a34aa348231c237b32`; Reception, OBS-0003, and OBS-0009 returned HTTP 200. The reconciliation branch is unpublished.
+- Pages is enabled. Workflow 49095518984 succeeded for `origin/main` at `88b66bacfe891eea383904a34aa348231c237b32`; Reception, OBS-0003, and OBS-0009 returned HTTP 200. The release candidate remains unpublished pending final qualification.
 
 ## Not verified / not accomplished
 
@@ -31,8 +31,7 @@
 
 ## Immediately next
 
-- Use an approved host procedure to consolidate into `/code/LIMEN`. No such procedure is exposed in the available tools, and the shared-checkout guard remains in force.
-- Keep the temporary worktree and recovery archives until canonical integration is permitted and verified.
-- Publish only after canonical-checkout validation and verified Pages deployment.
+- Keep the temporary worktree, recovery archives and any unique local work until remote publication and eventual canonical consolidation are verified.
+- Publish only after final validation, current remote-ancestry confirmation, and a safe non-force fast-forward check.
 
-**Management status:** OBS-0008 and OBS-0009 remain published. The approved custodial rollout and reconciliation branch are not published. Scientific outcomes remain unverified.
+**Management status:** OBS-0008 and OBS-0009 remain published. This release candidate and the approved custodial rollout remain unpublished. Scientific outcomes remain unverified.

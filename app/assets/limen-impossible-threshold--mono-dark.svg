@@ -1,41 +1,62 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
 <title id="title">LIMEN — The Impossible Threshold</title>
-<desc id="desc">A stone institutional frame opens onto a sage corridor. A softly blending diagonal beam meets the triangular crest of the right wall, with shaded depth, a distant doorway, and receding floor planes.</desc>
+<desc id="desc">A pale institutional doorway encloses a receding corridor; the diagonal receding beam softly blends into its foreground frame and the right-hand jade wall ends in a distinct triangular peak.</desc>
 <defs>
-  <linearGradient id="receding-frame" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#0F1A1A" data-paint-role="stone" />
-    <stop offset=".34" stop-color="#0F1A1A" stop-opacity=".88" data-paint-role="drift" />
-    <stop offset="1" stop-color="#0F1A1A" stop-opacity=".42" data-paint-role="sage" />
-  </linearGradient>
-  <linearGradient id="sage-wall" x1="0" y1="0" x2="1" y2=".8">
-    <stop offset="0" stop-color="#0F1A1A" data-paint-role="depth" />
-    <stop offset=".5" stop-color="#0F1A1A" data-paint-role="sage" />
-    <stop offset="1" stop-color="#0F1A1A" stop-opacity=".78" data-paint-role="drift" />
-  </linearGradient>
-  <linearGradient id="threshold-floor" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#0F1A1A" data-paint-role="depth" />
-    <stop offset="1" stop-color="#0F1A1A" data-paint-role="sage" />
-  </linearGradient>
-  <clipPath id="floor-clip"><path d="M235 376H273L422 452H89Z" /></clipPath>
+ <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="160" y1="221" x2="441" y2="125">
+  <stop offset="0" stop-color="#0F1A1A" data-paint-role="depth" />
+  <stop offset=".28" stop-color="#0F1A1A" data-paint-role="drift" />
+  <stop offset=".62" stop-color="#0F1A1A" data-paint-role="stone" />
+  <stop offset=".84" stop-color="#0F1A1A" data-paint-role="drift" />
+  <stop offset="1" stop-color="#0F1A1A" data-paint-role="stone" />
+ </linearGradient>
+ <linearGradient id="beamSoft" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0F1A1A" stop-opacity=".68" data-paint-role="mint" />
+  <stop offset=".36" stop-color="#0F1A1A" stop-opacity=".52" data-paint-role="drift" />
+  <stop offset="1" stop-color="#0F1A1A" stop-opacity=".14" data-paint-role="depth" />
+ </linearGradient>
+ <linearGradient id="beamBlend" gradientUnits="userSpaceOnUse" x1="144" y1="336" x2="451" y2="139">
+  <stop offset="0" stop-color="#0F1A1A" stop-opacity=".06" data-paint-role="depth" />
+  <stop offset=".3" stop-color="#0F1A1A" stop-opacity=".4" data-paint-role="drift" />
+  <stop offset=".68" stop-color="#0F1A1A" stop-opacity=".72" data-paint-role="stone" />
+  <stop offset="1" stop-color="#0F1A1A" stop-opacity=".12" data-paint-role="mint" />
+ </linearGradient>
+ <linearGradient id="rightWall" x1="0" y1="0" x2="1" y2=".5">
+  <stop offset="0" stop-color="#0F1A1A" data-paint-role="depth" />
+  <stop offset=".45" stop-color="#0F1A1A" data-paint-role="sage" />
+  <stop offset=".85" stop-color="#0F1A1A" data-paint-role="mint" />
+  <stop offset="1" stop-color="#0F1A1A" data-paint-role="depth" />
+ </linearGradient>
+ <linearGradient id="void" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0F1A1A" data-paint-role="charcoal" />
+  <stop offset=".55" stop-color="#0F1A1A" data-paint-role="void-light" />
+  <stop offset="1" stop-color="#0F1A1A" data-paint-role="charcoal" />
+ </linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0F1A1A" data-paint-role="depth" />
+  <stop offset="1" stop-color="#0F1A1A" data-paint-role="sage" />
+ </linearGradient>
+ <clipPath id="floorClip"><path d="M242 377H287L425 477H87Z" /></clipPath>
 </defs>
-<path data-paint-role="ground" fill="none" d="M60 52H452V452H60Z" />
-<path data-paint-role="frame" fill="#0F1A1A" d="M60 52H452V112H122V452H60Z" />
-<path data-paint-role="void" fill="none" d="M122 112H452V452H122Z" />
-<path data-paint-role="receding-frame" fill="url(#receding-frame)" d="M122 178L365 107L412 128L177 257V385L122 437Z" />
-<path data-paint-role="wall" fill="url(#sage-wall)" d="M334 185L414 143L452 112V452H334Z" />
-<path data-paint-role="wall-highlight" fill="#0F1A1A" fill-opacity=".34" d="M414 143L452 112V452H433V177Z" />
-<path data-paint-role="well" fill="none" d="M177 257L334 212V452H177Z" />
-<path data-paint-role="inner-shadow" fill="#0F1A1A" fill-opacity=".52" d="M195 281L306 250V408H195Z" />
-<path data-paint-role="doorway" fill="#0F1A1A" d="M235 304H273V376H235Z" />
-<path data-paint-role="doorway-shade" fill="#0F1A1A" fill-opacity=".48" d="M235 304H243V376H235Z" />
-<path data-paint-role="floor" fill="url(#threshold-floor)" d="M235 376H273L422 452H89Z" />
-<g clip-path="url(#floor-clip)" fill="#0F1A1A" fill-opacity=".5" data-paint-role="steps">
-  <path d="M223 384H286V390H223Z" />
-  <path d="M211 396H302V404H211Z" />
-  <path d="M195 411H320V420H195Z" />
-  <path d="M174 429H355V440H174Z" />
-  <path d="M135 447H394V460H135Z" />
+<path data-paint-role="frame" fill="#0F1A1A" d="M58 52H449V111H124V477H58Z" />
+<path data-paint-role="void" fill="none" d="M124 111H449V477H124Z" />
+<path data-paint-role="receding-frame" fill="url(#beam)" d="M160 221L403 117L441 125L206 254V423L160 468Z" />
+<path data-paint-role="receding-frame" fill="url(#beamSoft)" opacity=".64" d="M160 221L403 117L440 125L206 254V423L160 468Z" />
+<path data-paint-role="receding-frame" fill="url(#beamBlend)" d="M121 173L406 100L451 139L204 274L144 336Z" />
+<path data-paint-role="wall" fill="url(#rightWall)" d="M402 190L433 171L454 199V477H386V218Z" />
+<path data-paint-role="wall-highlight" fill="#0F1A1A" opacity=".52" d="M433 171L454 199V477H440V210Z" />
+<path data-paint-role="well" fill="none" d="M207 255L387 212V477H207Z" />
+<path data-paint-role="inner-shadow" fill="#0F1A1A" opacity=".52" d="M226 280L343 238V436H226Z" />
+<path data-paint-role="inner-shadow" fill="#0F1A1A" d="M240 278H313V396H240Z" />
+<path data-paint-role="doorway" fill="#0F1A1A" d="M256 300H296V383H256Z" />
+<path data-paint-role="doorway-shade" fill="#0F1A1A" opacity=".36" d="M256 300H265V383H256Z" />
+<path data-paint-role="floor" fill="url(#floor)" d="M256 382H296L430 477H83Z" />
+<g clip-path="url(#floorClip)" fill="#0F1A1A" opacity=".38" data-paint-role="steps">
+ <path d="M243 391H308V397H243Z" />
+ <path d="M232 404H321V412H232Z" />
+ <path d="M218 422H339V431H218Z" />
+ <path d="M190 443H369V454H190Z" />
+ <path d="M138 469H407V482H138Z" />
 </g>
-<path data-paint-role="floor-highlight" fill="#0F1A1A" fill-opacity=".18" d="M235 376L89 452H123L239 379Z" />
+<path data-paint-role="floor-highlight" fill="#0F1A1A" opacity=".18" d="M256 382L83 477H121L260 385Z" />
 </svg>
