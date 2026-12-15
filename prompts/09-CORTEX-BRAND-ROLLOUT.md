@@ -25,6 +25,15 @@ Real safety warnings, consent and scientific evidence remain explicit and accura
 6. **Custodial Easter egg:** `B-00 / SERVICE ACCESS` -> `app/custodial/closet.html` -> clickable slightly ajar door -> `app/custodial/shift-notes.html`. The user LOVES the existing shift-note content, original dry janitor voice and delightfully slight skew/drift effect as one scrolls; do not rewrite the blog or remove its character. The old cartoonish 90s Flash-like closet is REJECTED; the current detailed SVG service corridor is an interim attempt, not the final approved art. Make the access environment photorealistic, grounded, architectural, atmospherically consistent with Reception. Accessible clickable door, mobile, no glitches/cheap animations. Preserve Easter egg discoverability without primary nav placement.
 7. Update `docs/INSTITUTIONAL-STYLE.md`, `AGENTS.md`, relevant docs, status and tests with the approved canon so future runs inherit it.
 
+### Department scene references available in the repository
+
+The original source boards for build target 4 are now available under [`docs/branding/references/department-scenes/`](../docs/branding/references/department-scenes/README.md):
+
+- [`reception-and-section-banners.png`](../docs/branding/references/department-scenes/reception-and-section-banners.png) — original **LIMEN Reception and Section Banners.png**.
+- [`lobby-and-department-banners.png`](../docs/branding/references/department-scenes/lobby-and-department-banners.png) — original **LIMEN Lobby and Department Banners.png**.
+
+Both are unchanged 1672 × 941 composite concept boards. Use them as visual references for the four separate responsive department scenes; preserve the canonical logo and approved Reception/custodial assets. Reference availability is not evidence that the department images or transitions have been implemented.
+
 ## The required institutional response: SCIENTISTS HAVE SOMETHING TO SAY
 The branding rollout merits a fresh numbered `OBS-####` **LIMEN Research Dispatch**, with matching Markdown under `reports/observations/` and HTML under `app/observations/`. Follow `docs/RELEASE-OBSERVATORY.md` and determine the next number from actual files: do not assume OBS-0005 or create a duplicate. The Research scientists are uncontainably delighted by the standardized entrance geometry, formally approved icon, document markings and systematic signs. They believe all doors should adopt a reproducible geometric standard; they have not considered the possibility that the entrances now lead somewhere they weren't previously connected to. They are wondrous, playfully confident, **and rigorously ethical and factual about what software/art changed**.
 
