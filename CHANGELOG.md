@@ -8,7 +8,7 @@ This is the shared technical version history. Research Dispatches and Public Rea
 - Added visible relative Return to Reception links to the custodial corridor and Shift Notes. The service-door route and eight notes remain intact.
 - Removed explicit fiction disclosures from the Reception Research introduction and footer, and from the standalone Research page. Evidence limitations and External Reference / 00 remain.
 - `python3 tools/validate.py` passed with 0 problems. The focused foundation tests passed all 16 tests, the full suite passed all 17 tests, and all local JavaScript assets passed `node --check`.
-- Headless Chromium screenshots confirmed the approved Reception welcome sign and both return links at 320, 390, 768, and 1280 px. Local-file and HTTP-preview links reached `index.html#reception`; pointer and keyboard door access, eight notes, and reduced-motion paper styling passed.
+- Managed Chromium screenshots confirmed the approved Reception welcome sign and both return links at 320, 390, 768, and 1280 px. Local-file and HTTP-preview links reached `index.html#reception`; pointer and keyboard door access, eight notes, and reduced-motion paper styling passed. Pages workflow [#37](https://github.com/Geeboh/LIMEN/actions/runs/49461891332) deployed commit `a9173dd01b796730f82e20e9519ac696ca167e1f`; live `/LIMEN/`, custodial links, and Research/External Reference routes returned HTTP 200.
 - Four standalone department images and their responsive placement and crossfades remain unimplemented. See the dated handoff in [OBS-0009](reports/observations/OBS-0009.md).
 
 
