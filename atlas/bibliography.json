@@ -27,12 +27,12 @@
       "id": "SRC-003",
       "authors": "Culling, Edmonds & Hodder (2006)",
       "title": "Speech perception from monaural and binaural information",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/16454309/",
+      "url": "https://orca.cardiff.ac.uk/id/eprint/3274/",
       "doi": "10.1121/1.2140806",
       "kind": "primary",
-      "reviewed": "2026-12-12",
-      "verification": "metadata_or_abstract_checked",
-      "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
+      "reviewed": "2026-12-14",
+      "verification": "full_text_checked",
+      "limits": "Published-version full text reviewed via Cardiff ORCA. In two sentence-in-noise experiments, combined resynthesized monaural-intensity and binaural-correlation cues improved intelligibility over either cue alone but remained below the original NoS condition. The authors note possible resynthesis-fidelity limits. This source does not establish speech restoration or any LIMEN effect."
     },
     {
       "id": "SRC-004",

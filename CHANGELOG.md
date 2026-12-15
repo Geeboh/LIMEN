@@ -1,8 +1,8 @@
 # Ledger of Apparatus Alterations
 
-*Maintained by the Department of Perceptual Discrepancies, with unsolicited assistance from the Department of Public Reassurance.*
+This is the shared technical version history. Research Dispatches and Public Reassurance notices remain separate publications and link to their own records.
 
-## [Unreleased] — 2026-12-13
+## [Unreleased]
 
 ### LIMEN Research dispatch · OBS-0005 — The reception sign is legible
 - Restored the approved WELCOME signage and made atlas full-text status visible and filterable.
@@ -13,24 +13,30 @@
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 
 ### LIMEN Research dispatch · OBS-0006 — THE HEADING IS DISSOLVING. THE SIGN IS STILL HERE.
-- Moved Reception presentation and filter behavior into local `app/assets/reception.css` and `app/assets/reception.js`; `atlas-seed.js` remains the separate data asset.
-- Matched the opening wordmark font to the top-menu LIMEN brand. Added a static right-side fade with a solid fallback and no mask on narrow screens.
-- Preserved in-flight Boundary Lab and report responsive CSS. Corrected the narrow-screen and landscape Reception composition after screenshot review.
+- Moved Reception presentation and filter behavior into local `app/assets/reception.css` and `app/assets/reception.js`; `atlas-seed.js` remains separate generated data.
+- Matched the opening wordmark font to the top-menu LIMEN brand. Added a static right-side fade with a solid fallback and disabled the mask on narrow screens.
+- Preserved the in-flight Boundary Lab and report-responsive CSS. Corrected the narrow-screen and landscape Reception composition after screenshot review.
+- The initial validator run found the linked but missing OBS-0006 digest. The initial unit-test run found a stray indented assertion. Both failures were corrected and remain recorded in OBS-0006.
 
 **Department of Public Reassurance:** Awaiting Public Reassurance.
+
+**Research dispatch:** [OBS-0006](reports/observations/OBS-0006.md) and [Reception digest](app/observations/OBS-0006.html).
 
 ### LIMEN Research dispatch · OBS-0007 — Complex pitches, precise questions!
 - Reviewed the full text of primary source SRC-002. Promoted SRC-002 and P-0004 to `full_text_checked` with the source's small-sample and stimulus-specific limits.
 - Audited all eight P0 entries against six linked primary records. Five remain abstract-checked and in the full-text review queue; no other evidence status changed.
-- Regenerated `app/assets/atlas-seed.js` from `atlas/phenomena.json`. No experiment code, stimulus or human data changed.
+- Later P0 follow-up reviewed the published full text for SRC-003 and updated P-0028 to `full_text_checked`. Four other P0 entries that cite SRC-001 remain abstract-checked because no full text was found in the sources checked.
+- Regenerated `app/assets/atlas-seed.js` from `atlas/phenomena.json`. No experiment code, stimulus, or human data changed.
 
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 
+**Research dispatch:** [OBS-0007](reports/observations/OBS-0007.md) and [P0 review digest](app/observations/OBS-0007.html).
+
 ### LIMEN Research dispatch · OBS-0008 — One canonical mark, four derived variants!
-- Compared the existing mark with the owner-approved board and supporting logo detail. Refined the right-wall peak, receding diagonal blend and shaded depth while preserving doorway and floor opacity.
-- Added one canonical role-tagged SVG and a deterministic builder for light monochrome, dark monochrome, utility and two-tone variants.
+- Compared the existing mark with the owner-approved board and supporting logo detail. Refined the right-wall peak, receding diagonal blend, and shaded depth while preserving doorway and floor opacity.
+- Added one canonical role-tagged SVG and a deterministic builder for light monochrome, dark monochrome, utility, and two-tone variants.
 - Standardized the LIMEN wordmark through shared identity tokens. Integrated the upstream custodial pages without changing the janitor's notes or their paper-drift styling.
-- The approved photoreal department and custodial scene assets were unavailable. No replacement artwork was generated; the corridor illustration remains provisional.
+- The approved photoreal department and custodial art was unavailable at OBS-0008 publication. No replacement artwork was generated. Later custodial rollout details follow below.
 
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 
@@ -73,15 +79,26 @@
 
 **Department of Public Reassurance:** Awaiting Public Reassurance.
 
-### OBS-0008 qualification register
+### LIMEN Research integration qualification · OBS-0008
+- Reconciled the preserved canonical-worktree patch with the seven rollout commits in the authorized temporary branch. `/code/LIMEN` remains unchanged; no commit, push, or deployment has occurred.
+- The initial combined test run caught an incorrect OBS-0003 conflict resolution. Restored its 13 December commissioning digest and shared stylesheet. The final repository validator reported 0 problems, all 15 unit tests passed, brand variants matched, JavaScript syntax checks passed, and `git diff --check` passed.
+- Managed headless Chromium checked Reception at 13 viewports from 320×844 through 1440×900 with no horizontal overflow. Navigation and both hero actions worked; B-00, pointer and keyboard door access, all eight Shift Notes, and reduced motion passed. Publication pages and Public Reassurance had no overflow at 320×844.
+- Four integrated-state screenshots and the full qualification record are linked in [OBS-0008](reports/observations/OBS-0008.md#integration-reconciliation-qualification-2026-12-14).
+- Physical devices, screen readers, 200% text, formal contrast, experiment audio, and human-perception outcomes remain unverified.
+
+### Initial OBS-0008 qualification register
 - `python3 tools/build_brand_variants.py`: built four SVG variants. `python3 tools/validate.py`: passed with 0 problems. `python3 -m unittest discover -s tests -v`: passed 14 tests. Both local JavaScript assets passed `node --check`.
 - Chrome 157 headless rendered Reception at 320×844, 360×800, 390×844, 430×932, 568×320, 768×1024, 932×430, 1024×768, 1280×900 and 1440×900. Selected screenshots are in `reports/observations/`.
 - PHONOMA, Boundary Lab, OBS-0004, PR-0001, brand standards and custodial notes rendered at 320×844. No audio, touchscreen or orientation interaction was exercised.
-- Follow-up: moved B-00 and shift-notes presentation into shared local `app/assets/custodial.css`, preserving the corridor art, eight journal entries, and paper-drift effect. A 320px screenshot exposed overlapping footer labels; the narrow layout now stacks the authorization notice above the location label.
+- At the initial follow-up, moved B-00 and Shift Notes presentation into shared local `app/assets/custodial.css`, preserving the then-provisional corridor art, eight journal entries, and paper-drift effect. A 320px screenshot exposed overlapping footer labels; the narrow layout now stacks the authorization notice above the location label. The later approved photo replacement is recorded above.
 - Headless Chromium rendered both custodial pages with 320×844 and 1280×900 screenshot requests. These are host-browser captures, not real-device or interactive mobile qualification; the separate layout probe reported a 500px CSS viewport for the 320px request.
-- OMP browser startup failed because the Linux session has no X server / `$DISPLAY`. Playwright Fast planning stopped because this static repository has no `package.json`. Interactive browser checks remain unavailable.
+- The initial OMP headed-browser launch failed because the Linux session had no X server / `$DISPLAY`. Playwright Fast planning stopped because this static repository had no `package.json`. Interactive checks were unavailable at that stage; the later managed headless Chromium qualification is recorded above.
 - No real mobile browser, 200% zoom, formal contrast measurement, screen reader, or human perceptual outcomes were tested.
 - Pages first published the release content at `4bbce14311c1deb86a5b67a30f82e712e66ef082` in [workflow 49084227170](https://github.com/Geeboh/LIMEN/actions/runs/49084227170). The publication-status update at `152827c9c142f10cb0756c2c02bf60191bb16978` deployed successfully in [workflow 49085188096](https://github.com/Geeboh/LIMEN/actions/runs/49085188096). Chrome 157 headless loaded Reception, PHONOMA, Boundary Lab, OBS-0008, PR-0001 and custodial notes at `https://geeboh.github.io/LIMEN/`.
+
+
+
+
 
 ## Earlier local qualification — OBS-0003
 - The commissioning qualification report is dated 2026-12-13 and assesses revision `470cdec50df5cbc38bf0ac6ef00347c7adc8c951`. Its original deployment and browser evidence, source review, limitations, and no-human-data finding are preserved. The editorial placeholder that displaced it was removed; the app digest now summarizes the historical report.
@@ -96,10 +113,10 @@
 **Department of Public Reassurance interjects — [PR-0001](reports/reassurance/PR-0001.md):** We have become aware of Research's proclamation that another department has been invented. We can confirm that separate publication records and linked browser pages have been commissioned. To be clear: software documentation has gained two distinct narrators. No additional humans, corridors or human perceptual effects have been created by this operation. Research is continuing to describe this as a major breakthrough. We do not currently have the authority to prevent them from using exclamation marks.
 
 ### Apparatus alterations
-- Adopted one institutional voice for Observation Reports, report templates, release instructions, and the Changelog.
-- Removed theatrical genre labels from report headings; the Evidence Docket retains real test results, limitations, and exact source references.
-- Recorded later Pages recovery: [deployment run 48974958003 (attempt 2)](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) succeeded, and the repository owner confirmed the public entrance was accessible.
-- Issued [OBS-0003](reports/observations/OBS-0003.md), an editorial observation without new perceptual findings.
+- Adopted separate LIMEN Research and Public Reassurance publications. Their records retain distinct authorship and exact technical evidence.
+- Removed explanatory genre labels from report headings while retaining test results, limitations, and source references.
+- Restored the OBS-0003 digest to match its historical 13 December commissioning report. No new perceptual results were added.
+- Recorded the later Pages recovery: [deployment run 48974958003](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) succeeded, and the repository owner confirmed that the public entrance was accessible.
 
 ### Outstanding irregularities
 - No new perceptual experiment, subjective response, or headphone playback has been qualified by this editorial change.
@@ -119,7 +136,7 @@
 
 ### Observations and irregularities
 - Initial [Facility Integrity workflow passed](https://github.com/Geeboh/LIMEN/actions/runs/48974665202).
-- The first [Pages workflow failed](https://github.com/Geeboh/LIMEN/actions/runs/48974665182) because Pages wasn't yet enabled; subsequent recovery is documented above.
+- The first [Pages workflow failed](https://github.com/Geeboh/LIMEN/actions/runs/48974665182) because Pages was not yet enabled; subsequent recovery is documented above.
 - Browser audio and visual perception were not qualified in the original testing environment.
 - No human perceptual results were measured. The atlas inventory is not an exhaustive validated corpus.
 

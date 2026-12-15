@@ -6,13 +6,13 @@
 
 ![LIMEN reception — an empty institutional waiting room](app/assets/limen-reception.webp)
 
-> Welcome to LIMEN. You are here. We are still determining where that is.
+> **WELCOME TO LIMEN.** You are here. We are still determining where that is.
 
 ## Departmental orientation
 
 LIMEN is an **open, browser-first research and creative laboratory** for studying and composing with the gaps among physical stimuli, expectations, inferred objects, conscious perception, and actions. It does **not** claim to create arbitrary experiences on demand: that is the ambition to investigate, with measurements and controls.
 
-The fiction is an extravagantly certain, chronically underfunded research department. Its experimental evidence must be accurately reported regardless of management's opinion. The Board is delighted. The Board does not exist.
+The facility is fictional. LIMEN Research speaks with delighted scientific wonder; the Department of Public Reassurance writes separately, with tired precision. Every experimental claim and test result remains factual.
 
 ### Enter the facility now
 
@@ -29,7 +29,7 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | --- | --- | --- |
 | Founding charter, philosophical boundary | [`docs/CHARTER.md`](docs/CHARTER.md) | Draft v0.1 |
 | Comprehensive initial discovery inventory | [`atlas/phenomena.json`](atlas/phenomena.json) | **149** seeded entries; not exhaustive |
-| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 20 sources; 18 abstract/metadata-level and 2 full-text checked |
+| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 20 sources; 16 metadata or abstract checks and 4 bounded full-text checks |
 | Source-level evidence rules | [`docs/RESEARCH-ATLAS.md`](docs/RESEARCH-ATLAS.md) | Defined; ongoing review required |
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
 | Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |
@@ -69,13 +69,13 @@ python3 tools/validate.py
 python3 -m unittest discover -s tests -v
 ```
 
-The website contains no CDN dependencies, account sign-in, remote font loading or telemetry. The chosen banner is an AI-generated project illustration, not a photograph of a real facility. A scientific project requires explicit consent before participant audio or behavior is recorded; the current demos do not require microphone access.
+The site has no CDN, telemetry or upload service. Neither demonstration requests microphone or camera access. PHONOMA stores a response locally only after a user selects one; it offers export and clear controls but has no separate consent prompt. Boundary Lab keeps entries in tab memory until export. Do not use these controls for participant research without an approved consent protocol.
 
 ## Start with OMP
 
 The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
 
-**Repository status:** The starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). OBS-0009 is published on `main` at [`6ba6373`](https://github.com/Geeboh/LIMEN/commit/6ba6373ad6081169b139b989999f7df0246ccd91); [Pages workflow 49089821750](https://github.com/Geeboh/LIMEN/actions/runs/49089821750) succeeded, and the report plus its ten screenshots are publicly accessible. Browser and device limits remain in the applicable Observation Reports.
+**Repository status:** The starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). OBS-0009 is published on `main` at [`6ba6373`](https://github.com/Geeboh/LIMEN/commit/6ba6373ad6081169b139b989999f7df0246ccd91); Pages workflow [49095518984](https://github.com/Geeboh/LIMEN/actions/runs/49095518984) succeeded for `origin/main` at `88b66bacfe891eea383904a34aa348231c237b32`. This integration branch is not deployed. Browser and device limits remain in the applicable Observation Reports.
 
 ---
 

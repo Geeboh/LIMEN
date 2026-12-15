@@ -520,7 +520,7 @@
       "domain": "Auditory / speech and meaning",
       "mechanism_hypothesis": "interaural correlation coding",
       "readiness": "P0",
-      "evidence_status": "abstract_checked",
+      "evidence_status": "full_text_checked",
       "source_ids": [
         "SRC-003"
       ],
@@ -530,8 +530,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "Published-version full text reviewed. In sentence-in-noise tasks, combined resynthesized monaural-intensity and binaural-correlation cues improved intelligibility over either isolated cue, but remained below the original NoS condition. This does not establish speech restoration or a LIMEN effect.",
+      "last_reviewed": "2026-12-14"
     },
     {
       "id": "P-0029",
