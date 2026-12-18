@@ -41,17 +41,22 @@ class TestFoundations(unittest.TestCase):
             self.assertNotRegex(html,r'<script\s[^>]*src=["\']https?://',p.name)
     def test_links_in_index(self):
         html=(ROOT/'app/index.html').read_text()
-        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
+        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
             self.assertIn('href="'+path+'"',html)
             self.assertTrue((ROOT/'app'/path).is_file(),path)
+        self.assertIn('href="observations/OBS-0010.html"',html)
+        self.assertTrue((ROOT/'app/observations/OBS-0010.html').is_file())
         self.assertIn('href="observations/OBS-0009.html"',html)
         self.assertTrue((ROOT/'app/observations/OBS-0009.html').is_file())
+        archives=(ROOT/'app/archives.html').read_text()
+        self.assertIn('href="observations/OBS-0008.html"',archives)
+        self.assertTrue((ROOT/'app/observations/OBS-0008.html').is_file())
     def test_department_scenes_are_offline_and_linked(self):
         scenes={
-            'research.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0009.html'),
-            'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0009.html'),
-            'calibration.html':('index.html','experiments.html','research.html','observations/OBS-0009.html'),
-            'archives.html':('index.html','observations/OBS-0001.html','observations/OBS-0009.html','reassurance/PR-0001.html'),
+            'research.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0010.html','observations/OBS-0009.html'),
+            'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0010.html','observations/OBS-0009.html'),
+            'calibration.html':('index.html','experiments.html','research.html','observations/OBS-0010.html','observations/OBS-0009.html'),
+            'archives.html':('index.html','observations/OBS-0001.html','observations/OBS-0010.html','observations/OBS-0009.html','reassurance/PR-0001.html'),
         }
         portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
         for name in scenes:
@@ -155,11 +160,20 @@ class TestFoundations(unittest.TestCase):
         self.assertIn('Scientific observations',(ROOT/'reports/observations/OBS-0001.md').read_text())
         self.assertIn('0.1.0',(ROOT/'CHANGELOG.md').read_text())
 
+    def test_obs0010_evidence_links_are_local_and_well_quoted(self):
+        page=ROOT/'app/observations/OBS-0010.html'
+        html=page.read_text(encoding='utf-8')
+        self.assertNotIn(r'href=\"',html)
+        self.assertNotIn(r'src=\"',html)
+        for target in re.findall(r'(?:href|src)="([^"]+)"',html):
+            if not target.startswith(('http:','https:','#','mailto:')):
+                self.assertTrue((page.parent/target.split('#',1)[0]).is_file(),target)
     def test_custodial_return_links_are_local_and_preserve_access(self):
         closet=(ROOT/'app/custodial/closet.html').read_text(encoding='utf-8')
         notes=(ROOT/'app/custodial/shift-notes.html').read_text(encoding='utf-8')
-        for page in (closet,notes):
-            self.assertIn('href="../index.html#reception">Return to Reception</a>',page)
+        self.assertIn('href="../index.html#reception">Return to Reception</a>',closet)
+        self.assertIn('href="../index.html#reception">← RETURN TO RECEPTION</a>',notes)
+        self.assertIn('href="closet.html">← BACK TO SERVICE CORRIDOR</a>',notes)
         self.assertIn('href="closet.html">Back through the service door</a>',notes)
         self.assertIn('class="door-hit"',closet)
         self.assertEqual(notes.count('<article>'),8)

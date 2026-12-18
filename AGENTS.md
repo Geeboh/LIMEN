@@ -21,7 +21,12 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 4. Check JavaScript parse (`node --check`) where Node is installed; perform real browser tests and note if unavailable.
 5. LIMEN Research publishes independently authored, ecstatic and ethically rigorous `OBS-####` dispatches. The Department of Public Reassurance publishes its own later `PR-####` notices. These are distinct publication streams, NOT one author changing voice. The Changelog records exact changes and an attributed PR interjection only when PR actually publishes (otherwise `Awaiting Public Reassurance`). Preserve evidence and remove genre labels from headings.
 6. GitHub Pages must publish `app/` only, after repository-specific Pages configuration. Validate the built site at the deployed base path.
-7. Preserve the canonical artwork and signage. Do not modify images or the user's approved text without asking unless directly requested.
+7. `app/activity.html` is the static Activity Board. The Pages workflow builds its ignored feed with `tools/build_activity.py`; feed-generation failure must not block Pages deployment.
+8. The feed contains one deterministic entry for each commit reachable from the build `HEAD`. Merge changes use the first-parent diff. The feed has no timestamps and records repository history, not research outcomes or deployment status.
+9. Classification uses changed paths and commit text. Paired `LIMEN-Classification` and `LIMEN-Classification-Reason` trailers may request an override. Scientific paths or uncertain scientific content retain all three voices even when a trailer changes the category.
+10. Show Research before Public Reassurance, with Janitor last when selected. Link only existing OBS and PR records. The generator reads Git metadata, not file contents; never copy personal Shift Notes into the feed.
+11. Preserve the canonical artwork and signage. Do not modify images or the user's approved text without asking unless directly requested.
+- Treat any local integration candidate as unreleased until current source checks and an actual Pages workflow deployment are verified. Earlier `main` deployment evidence does not verify a local candidate.
 
 ## Public-facing reality boundary
 
@@ -34,15 +39,14 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 
 ## Custodial Easter egg / independent unofficial voice
 
-- Reception's understated `B-00 / SERVICE ACCESS` footer entry points to `app/custodial/closet.html`; the ajar door leads to `app/custodial/shift-notes.html`. Keep it discoverable but out of primary navigation, keyboard accessible, mobile friendly, offline first, and free of telemetry.
-- The journal is a **third, unofficial, original voice**, not a LIMEN Research dispatch, a Public Reassurance notice, a scientific evidence source, or part of the Changelog's departmental record. The janitor is a seasoned, unimpressed, sharp-eyed facilities worker: no briefing, every key, all the cleanup. Dry practical complaints, wry petty grudges, mundane maintenance priorities; never omniscient, theatrical, derivative of an existing TV character, or knowingly explaining impossible phenomena.
-- Notes may loosely echo actually published `OBS-####`/`PR-####` material but must not fabricate events as real measured outcomes. If linking to official publications, verify they exist. Prefer short independently enjoyable personal anecdotes, appended as individually numbered shift notes. Do not auto-generate fictional dated entries on a timer; write them deliberately.
+- Reception's understated `B-00 / SERVICE ACCESS` footer entry points to `app/custodial/closet.html`; the ajar door leads to `app/custodial/shift-notes.html`. Keep both pages' visible Return to Reception links, keyboard access, mobile layout, offline behavior and no telemetry.
+- LIMEN has three distinct voices: Research, Public Reassurance, and the custodian's private notes. Only Research Dispatches and Public Reassurance notices are formal publications. The eight numbered notes are manual, unofficial personal writing, not scientific evidence or Changelog entries. Preserve their paper-drift styling and do not generate dated notes.
 - Never put explicit out-of-character fiction disclaimers on these in-world pages. Preserve safety/provenance disclosures on actual apparatus pages.
 
 ## Corrected master symbol and custodial environment
 
-- The editable peaked-threshold candidate is `app/assets/limen-impossible-threshold.svg`. The right-hand green wall has a **visible triangular upper peak**; the **diagonal receding beam** must softly and gradually blend into the foreground frame. These are different details. Retain the independently shaded dark inner portal, distant lit door, and tiered floor. Never move the peak onto the beam or flatten the inner portal. Treat the SVG as a reviewed candidate until the user approves the exact geometry; do not silently overwrite the reception art.
-- The custodial access page is `app/custodial/closet.html`. Its desired presentation is photoreal/institutional and liminal, matching the reception architecture. The old cartoon shelf-and-door concept was rejected. A textured architectural SVG scene has replaced it as a **provisional implementation**; replace with a separately approved full-resolution photorealistic environment asset when available, preserving the accessible clickable ajar door and offline behavior. Do not revert to icon-like or Flash-style art.
+- The approved canonical mark is `app/assets/limen-impossible-threshold.svg`, derived from the owner-approved reference. Preserve the right-hand wall's visible triangular peak, the softly graded receding diagonal, shaded inner portal, distant lit door, and tiered floor. Generate the four geometry-identical color variants with `python3 tools/build_brand_variants.py`; do not redraw department marks.
+- The custodial access page uses the approved local photograph `app/assets/limen-custodial.png`. Preserve the accessible ajar-door link to the eight shift notes. Do not replace the photo or alter the notes without direct authorization.
 
 ## Departmental voice
 

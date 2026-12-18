@@ -23,8 +23,10 @@ header { position: sticky; top: 0; z-index: 20; display: flex; justify-content: 
 .brand::before { width: 36px; height: 36px; flex: none; background: url("limen-impossible-threshold.svg") center/contain no-repeat; content: ""; }
 nav { display: flex; flex-wrap: wrap; gap: 19px; }
 nav a { color: #d7e6df; font-size: 12px; letter-spacing: .04em; text-decoration: none; }
-.hero { position: relative; display: flex; align-items: flex-end; min-height: min(740px, 85vh); background: linear-gradient(0deg, #07100ffa 3%, #07100f99 45%, #07100f18 100%), url("limen-reception.webp") center 40%/cover no-repeat; }
-.hero-inner { width: 100%; max-width: 1160px; margin: 0 auto; padding: 58px 24px 75px; }
+.hero { position: relative; display: flex; align-items: flex-end; min-height: min(740px, 85vh); background: linear-gradient(0deg,#07100fb3 3%,#07100f66 45%,#07100f2e 100%),url("limen-reception.webp") center 40%/cover no-repeat; }
+.hero-inner { position: relative; isolation: isolate; width: 100%; max-width: 1160px; margin: 0 auto; padding: 58px 24px 75px; }
+.hero-inner::before { position: absolute; z-index: 0; inset: 0 auto 0 0; width: min(760px,100%); background: linear-gradient(90deg,#07100fe3 0%,#07100fdc 78%,#07100fc8 100%); content: ""; pointer-events: none; }
+.hero-inner > * { position: relative; z-index: 1; }
 .eyebrow, .index { color: var(--mint); font-size: 11px; font-weight: 750; letter-spacing: .21em; text-transform: uppercase; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin: 16px 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(46px, 8vw, 105px); font-weight: 500; letter-spacing: .09em; line-height: .96; }
@@ -113,4 +115,33 @@ section[id] { scroll-margin-top: 88px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+.department-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.department-card { position: relative; isolation: isolate; min-height: 330px; overflow: hidden; padding: 0; border-color: #82938b; background: #111b19; }
+.department-card::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg,rgba(5,8,7,.55) 0%,rgba(5,8,7,.55) 38%,rgba(5,8,7,.82) 100%); content: ""; pointer-events: none; }
+.department-card__image { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--tile-position, center); }
+.department-card h3, .department-card p, .department-card a { position: relative; z-index: 2; padding-inline: 22px; }
+.department-card h3 { margin: 0; padding-top: 28px; font-size: 19px; text-shadow: 0 2px 8px #000; }
+.department-card p { margin: auto 0 0; padding-top: 80px; padding-bottom: 14px; color: #f1f5f2; font-size: 13px; text-shadow: 0 1px 4px #000; }
+.department-card a { position: relative; z-index: 2; display: inline-flex; align-items: center; min-height: 52px; margin: 0; padding: 0 22px 12px; color: #c6f3e4; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 4px #000; }
+.department-card:focus-within { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.department-card a:focus-visible { outline: 3px solid var(--gold); outline-offset: -5px; border-radius: 4px; }
+@supports (transition: transform 180ms ease) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .department-card { transition: transform 180ms ease, border-color 180ms ease; }
+    .department-card:hover { transform: translateY(-3px); }
+    .department-card__image { transition: transform 240ms ease, filter 180ms ease; }
+    .department-card:hover .department-card__image, .department-card:focus-within .department-card__image { transform: scale(1.025); filter: brightness(1.08); }
+  }
+}
+@media (max-width: 900px) {
+  .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .department-grid { grid-template-columns: 1fr; }
+  .department-card { min-height: 300px; }
+}
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 600px) {
+  .department-card { min-height: 250px; }
 }

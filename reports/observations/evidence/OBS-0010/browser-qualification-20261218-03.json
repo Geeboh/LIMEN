@@ -1,0 +1,5613 @@
+{
+  "createdAt": "2026-12-18T10:39:54.995Z",
+  "environment": {
+    "browser": "160.0.8195.19",
+    "node": "v24.23.0",
+    "os": "linux 7.0.14-14-pve x64",
+    "mobileEmulation": "Chromium viewport/isMobile/hasTouch emulation only; not a physical-device test"
+  },
+  "routes": [
+    "reception",
+    "research",
+    "experiments",
+    "calibration",
+    "archives",
+    "closet",
+    "shift-notes",
+    "activity"
+  ],
+  "viewports": [
+    {
+      "width": 812,
+      "height": 375
+    },
+    {
+      "width": 932,
+      "height": 430
+    }
+  ],
+  "matrixCases": 32,
+  "expectedMatrixCases": 32,
+  "matrix": [
+    {
+      "mode": "file",
+      "route": "reception",
+      "file": "index.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "LIMEN — We Build the Places Between Places.",
+        "h1": "LIMENWE BUILD THE PLACES BETWEEN PLACES.",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"file:///code/.omp/worktrees/LIMEN/LIMEN-RECON-20261215-01/app/assets/limen-reception.webp\")",
+        "heroImage": null,
+        "departmentTiles": [
+          {
+            "department": "research",
+            "image": "limen-research.webp"
+          },
+          {
+            "department": "experiments",
+            "image": "limen-experiments.webp"
+          },
+          {
+            "department": "calibration",
+            "image": "limen-calibration.webp"
+          },
+          {
+            "department": "archives",
+            "image": "limen-archives.webp"
+          }
+        ],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-research.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "54% 52%",
+            "box": {
+              "x": 25,
+              "y": 653.515625,
+              "width": 372,
+              "height": 248
+            },
+            "crop": {
+              "leftSourcePx": 202.50000000000009,
+              "rightSourcePx": 172.50000000000006,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-experiments.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": 415,
+              "y": 653.515625,
+              "width": 372,
+              "height": 248
+            },
+            "crop": {
+              "leftSourcePx": 187.50000000000006,
+              "rightSourcePx": 187.50000000000006,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-calibration.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "50% 52%",
+            "box": {
+              "x": 25,
+              "y": 919.515625,
+              "width": 372,
+              "height": 248
+            },
+            "crop": {
+              "leftSourcePx": 187.50000000000006,
+              "rightSourcePx": 187.50000000000006,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-archives.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "73% 50%",
+            "box": {
+              "x": 415,
+              "y": 919.515625,
+              "width": 372,
+              "height": 248
+            },
+            "crop": {
+              "leftSourcePx": 273.7500000000001,
+              "rightSourcePx": 101.25000000000004,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 4,
+        "decodedBackgroundCount": 1,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 33,
+        "links": [
+          {
+            "href": "#reception",
+            "rawHref": "#reception",
+            "text": "LIMENDEPARTMENT OF PERCEPTUAL DISCREPANCIES"
+          },
+          {
+            "href": "#research",
+            "rawHref": "#research",
+            "text": "Research"
+          },
+          {
+            "href": "#experiments",
+            "rawHref": "#experiments",
+            "text": "Experiments"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Archives"
+          },
+          {
+            "href": "#observations",
+            "rawHref": "#observations",
+            "text": "Observations"
+          },
+          {
+            "href": "#experiments",
+            "rawHref": "#experiments",
+            "text": "Enter the laboratory"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Review known anomalies"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Enter Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Enter Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration status"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Open the archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Enter auditory fabrication →"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Enter boundary lab →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Open registered phenomena →"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Open apparatus →"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Open apparatus →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Examine research basis →"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "Report (source package) →"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "Read departmental statement →"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "Read the observation →"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "Read Research's announcement →"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "Read the clarification →"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "Read the research dispatch →"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "Read the research dispatch →"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "Read the Research dispatch →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Check existing anomaly records →"
+          },
+          {
+            "href": "#reception",
+            "rawHref": "#reception",
+            "text": "Return to reception →"
+          },
+          {
+            "href": "brand-standards.html",
+            "rawHref": "brand-standards.html",
+            "text": "Brand standards"
+          },
+          {
+            "href": "external-reference.html",
+            "rawHref": "external-reference.html",
+            "text": "External Reference / 00"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Latest Research Dispatch · OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "Previous Research Dispatch · OBS-0008"
+          },
+          {
+            "href": "custodial/closet.html",
+            "rawHref": "custodial/closet.html",
+            "text": "B-00 / SERVICE ACCESS"
+          },
+          {
+            "href": "activity.html",
+            "rawHref": "activity.html",
+            "text": "Activity Board"
+          }
+        ],
+        "ids": [
+          "reception",
+          "department-access",
+          "research",
+          "experiments",
+          "atlas",
+          "searchAtlas",
+          "domainAtlas",
+          "statusAtlas",
+          "resultsCount",
+          "atlasList",
+          "observations"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "research",
+      "file": "research.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Research — LIMEN",
+        "h1": "Research",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-research.webp",
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-research.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "A research laboratory with a microscope and measurement equipment",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "55% 49%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 812,
+              "height": 292.5
+            },
+            "crop": {
+              "leftSourcePx": 0,
+              "rightSourcePx": 0,
+              "topSourcePx": 237.8793103448276,
+              "bottomSourcePx": 247.58866995073893,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 11,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "PHONOMA · Binaural Voice Lab"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Boundary Lab · Cue Disagreement"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "experiments",
+      "file": "experiments.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Experiments — LIMEN",
+        "h1": "Experiments",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-experiments.webp",
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-experiments.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "A circular industrial tunnel receding into the distance",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 812,
+              "height": 311.5625
+            },
+            "crop": {
+              "leftSourcePx": 0,
+              "rightSourcePx": 0,
+              "topSourcePx": 214.5628078817734,
+              "bottomSourcePx": 214.5628078817734,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 12,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Open PHONOMA apparatus"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Open Boundary Lab"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research overview"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "calibration",
+      "file": "calibration.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Calibration — LIMEN",
+        "h1": "Calibration",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-calibration.webp",
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-calibration.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "An acoustic measurement stand centered in a faceted calibration room",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "50% 53%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 812,
+              "height": 292.5
+            },
+            "crop": {
+              "leftSourcePx": 0,
+              "rightSourcePx": 0,
+              "topSourcePx": 257.29802955665025,
+              "bottomSourcePx": 228.16995073891627,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 11,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Review the experiment demonstrations"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research scope and caveats"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "archives",
+      "file": "archives.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Archives — LIMEN",
+        "h1": "Archives",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-archives.webp",
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-archives.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "An archive aisle of records leading to a distant closed door",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "73% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 812,
+              "height": 292.5
+            },
+            "crop": {
+              "leftSourcePx": 0,
+              "rightSourcePx": 0,
+              "topSourcePx": 242.73399014778326,
+              "bottomSourcePx": 242.73399014778326,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 18,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001 · Establishment"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002 · Commissioning"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003 · Editorial directive"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004 · Department announcement"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "OBS-0006 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009 · Latest Research dispatch"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001 · Regarding the alleged new department"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "external-reference.html",
+            "rawHref": "external-reference.html",
+            "text": "External Reference / 00"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "closet",
+      "file": "custodial/closet.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "LIMEN — Service Corridor B-00",
+        "h1": null,
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-custodial.png",
+            "loaded": true,
+            "natural": [
+              1672,
+              941
+            ],
+            "alt": "A custodial facilities corridor with an open, dark-green service door. Warm light reveals an office beyond it.",
+            "loading": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": -0.008758544921875,
+              "y": -41.2421875,
+              "width": 812,
+              "height": 456.984375
+            },
+            "crop": null
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [
+          {
+            "text": "Return to Reception",
+            "href": "../index.html#reception",
+            "box": {
+              "x": 32.46875,
+              "y": -1,
+              "width": 151.140625,
+              "height": 44
+            },
+            "visibleInViewport": false
+          }
+        ],
+        "custodialDoor": {
+          "href": "shift-notes.html",
+          "label": "Open the ajar custodial door to read the janitor's private shift notes",
+          "tabindex": "0"
+        },
+        "linkCount": 2,
+        "links": [
+          {
+            "href": "shift-notes.html",
+            "rawHref": "shift-notes.html",
+            "text": ""
+          },
+          {
+            "href": "../index.html#reception",
+            "rawHref": "../index.html#reception",
+            "text": "Return to Reception"
+          }
+        ],
+        "ids": [],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "shift-notes",
+      "file": "custodial/shift-notes.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Shift Notes / Custodial Services",
+        "h1": "Things I Had to Mop Around",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [],
+        "decodedImageCount": 0,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [
+          {
+            "text": "← BACK TO SERVICE CORRIDOR",
+            "href": "closet.html",
+            "box": {
+              "x": 51.59375,
+              "y": 330,
+              "width": 253.625,
+              "height": 44
+            },
+            "visibleInViewport": true
+          },
+          {
+            "text": "← RETURN TO RECEPTION",
+            "href": "../index.html#reception",
+            "box": {
+              "x": 320.484375,
+              "y": 330,
+              "width": 208.046875,
+              "height": 44
+            },
+            "visibleInViewport": true
+          }
+        ],
+        "custodialDoor": null,
+        "linkCount": 5,
+        "links": [
+          {
+            "href": "closet.html",
+            "rawHref": "closet.html",
+            "text": "← BACK TO SERVICE CORRIDOR"
+          },
+          {
+            "href": "../index.html#reception",
+            "rawHref": "../index.html#reception",
+            "text": "← RETURN TO RECEPTION"
+          },
+          {
+            "href": "../observations/OBS-0004.html",
+            "rawHref": "../observations/OBS-0004.html",
+            "text": "Research Dispatch OBS-0004"
+          },
+          {
+            "href": "../reassurance/PR-0001.html",
+            "rawHref": "../reassurance/PR-0001.html",
+            "text": "Public Reassurance PR-0001"
+          },
+          {
+            "href": "closet.html",
+            "rawHref": "closet.html",
+            "text": "Back through the service door"
+          }
+        ],
+        "ids": [],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "activity",
+      "file": "activity.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Facility Activity — LIMEN",
+        "h1": "What changed. Who noticed.",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [],
+        "decodedImageCount": 0,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 46,
+        "links": [
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMENDEPARTMENT OF PERCEPTUAL DISCREPANCIES"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "index.html#observations",
+            "rawHref": "index.html#observations",
+            "text": "Publications"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "OBS-0006"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          }
+        ],
+        "ids": [
+          "feedStatus",
+          "activity"
+        ],
+        "activityEntries": 54,
+        "activityStatus": "54 commits reachable from HEAD 7f16d8989cdd2132991f9413444792fb908aaaf1. This is a snapshot, not a live event stream.",
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "reception",
+      "file": "index.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "LIMEN — We Build the Places Between Places.",
+        "h1": "LIMENWE BUILD THE PLACES BETWEEN PLACES.",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"file:///code/.omp/worktrees/LIMEN/LIMEN-RECON-20261215-01/app/assets/limen-reception.webp\")",
+        "heroImage": null,
+        "departmentTiles": [
+          {
+            "department": "research",
+            "image": "limen-research.webp"
+          },
+          {
+            "department": "experiments",
+            "image": "limen-experiments.webp"
+          },
+          {
+            "department": "calibration",
+            "image": "limen-calibration.webp"
+          },
+          {
+            "department": "archives",
+            "image": "limen-archives.webp"
+          }
+        ],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-research.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "55% 54%",
+            "box": {
+              "x": 25,
+              "y": 496.171875,
+              "width": 207,
+              "height": 328
+            },
+            "crop": {
+              "leftSourcePx": 851.4100609756097,
+              "rightSourcePx": 696.608231707317,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-experiments.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": 250,
+              "y": 496.171875,
+              "width": 207,
+              "height": 328
+            },
+            "crop": {
+              "leftSourcePx": 774.0091463414634,
+              "rightSourcePx": 774.0091463414634,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-calibration.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "50% 53%",
+            "box": {
+              "x": 475,
+              "y": 496.171875,
+              "width": 207,
+              "height": 328
+            },
+            "crop": {
+              "leftSourcePx": 774.0091463414634,
+              "rightSourcePx": 774.0091463414634,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-archives.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "72% 52%",
+            "box": {
+              "x": 700,
+              "y": 496.171875,
+              "width": 207,
+              "height": 328
+            },
+            "crop": {
+              "leftSourcePx": 1114.5731707317073,
+              "rightSourcePx": 433.4451219512194,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 4,
+        "decodedBackgroundCount": 1,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 33,
+        "links": [
+          {
+            "href": "#reception",
+            "rawHref": "#reception",
+            "text": "LIMENDEPARTMENT OF PERCEPTUAL DISCREPANCIES"
+          },
+          {
+            "href": "#research",
+            "rawHref": "#research",
+            "text": "Research"
+          },
+          {
+            "href": "#experiments",
+            "rawHref": "#experiments",
+            "text": "Experiments"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Archives"
+          },
+          {
+            "href": "#observations",
+            "rawHref": "#observations",
+            "text": "Observations"
+          },
+          {
+            "href": "#experiments",
+            "rawHref": "#experiments",
+            "text": "Enter the laboratory"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Review known anomalies"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Enter Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Enter Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration status"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Open the archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Enter auditory fabrication →"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Enter boundary lab →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Open registered phenomena →"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Open apparatus →"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Open apparatus →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Examine research basis →"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "Report (source package) →"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "Read departmental statement →"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "Read the observation →"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "Read Research's announcement →"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "Read the clarification →"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "Read the research dispatch →"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "Read the research dispatch →"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "Read the Research dispatch →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Check existing anomaly records →"
+          },
+          {
+            "href": "#reception",
+            "rawHref": "#reception",
+            "text": "Return to reception →"
+          },
+          {
+            "href": "brand-standards.html",
+            "rawHref": "brand-standards.html",
+            "text": "Brand standards"
+          },
+          {
+            "href": "external-reference.html",
+            "rawHref": "external-reference.html",
+            "text": "External Reference / 00"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Latest Research Dispatch · OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "Previous Research Dispatch · OBS-0008"
+          },
+          {
+            "href": "custodial/closet.html",
+            "rawHref": "custodial/closet.html",
+            "text": "B-00 / SERVICE ACCESS"
+          },
+          {
+            "href": "activity.html",
+            "rawHref": "activity.html",
+            "text": "Activity Board"
+          }
+        ],
+        "ids": [
+          "reception",
+          "department-access",
+          "research",
+          "experiments",
+          "atlas",
+          "searchAtlas",
+          "domainAtlas",
+          "statusAtlas",
+          "resultsCount",
+          "atlasList",
+          "observations"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "research",
+      "file": "research.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Research — LIMEN",
+        "h1": "Research",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-research.webp",
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-research.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "A research laboratory with a microscope and measurement equipment",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "54% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 932,
+              "height": 419.390625
+            },
+            "crop": {
+              "leftSourcePx": -1.5808813485752617e-13,
+              "rightSourcePx": -1.3466767043418897e-13,
+              "topSourcePx": 135.01207081545064,
+              "bottomSourcePx": 135.01207081545064,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 11,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "PHONOMA · Binaural Voice Lab"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Boundary Lab · Cue Disagreement"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "experiments",
+      "file": "experiments.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Experiments — LIMEN",
+        "h1": "Experiments",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-experiments.webp",
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-experiments.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "A circular industrial tunnel receding into the distance",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 932,
+              "height": 419.390625
+            },
+            "crop": {
+              "leftSourcePx": -1.4637790264585755e-13,
+              "rightSourcePx": -1.4637790264585755e-13,
+              "topSourcePx": 135.01207081545064,
+              "bottomSourcePx": 135.01207081545064,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 12,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Open PHONOMA apparatus"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Open Boundary Lab"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research overview"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "calibration",
+      "file": "calibration.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Calibration — LIMEN",
+        "h1": "Calibration",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-calibration.webp",
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-calibration.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "An acoustic measurement stand centered in a faceted calibration room",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "50% 52%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 932,
+              "height": 419.390625
+            },
+            "crop": {
+              "leftSourcePx": -1.4637790264585755e-13,
+              "rightSourcePx": -1.4637790264585755e-13,
+              "topSourcePx": 140.41255364806867,
+              "bottomSourcePx": 129.61158798283265,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 11,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Review the experiment demonstrations"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research scope and caveats"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "archives",
+      "file": "archives.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Archives — LIMEN",
+        "h1": "Archives",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-archives.webp",
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-archives.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "An archive aisle of records leading to a distant closed door",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "73% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 932,
+              "height": 419.390625
+            },
+            "crop": {
+              "leftSourcePx": -2.1371173786295202e-13,
+              "rightSourcePx": -7.904406742876308e-14,
+              "topSourcePx": 135.01207081545064,
+              "bottomSourcePx": 135.01207081545064,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 18,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001 · Establishment"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002 · Commissioning"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003 · Editorial directive"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004 · Department announcement"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "OBS-0006 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009 · Latest Research dispatch"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001 · Regarding the alleged new department"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "external-reference.html",
+            "rawHref": "external-reference.html",
+            "text": "External Reference / 00"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "closet",
+      "file": "custodial/closet.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "LIMEN — Service Corridor B-00",
+        "h1": null,
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [
+          {
+            "name": "limen-custodial.png",
+            "loaded": true,
+            "natural": [
+              1672,
+              941
+            ],
+            "alt": "A custodial facilities corridor with an open, dark-green service door. Warm light reveals an office beyond it.",
+            "loading": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": -0.00250244140625,
+              "y": -47.7578125,
+              "width": 932,
+              "height": 524.515625
+            },
+            "crop": null
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [
+          {
+            "text": "Return to Reception",
+            "href": "../index.html#reception",
+            "box": {
+              "x": 37.265625,
+              "y": -4,
+              "width": 151.140625,
+              "height": 44
+            },
+            "visibleInViewport": false
+          }
+        ],
+        "custodialDoor": {
+          "href": "shift-notes.html",
+          "label": "Open the ajar custodial door to read the janitor's private shift notes",
+          "tabindex": "0"
+        },
+        "linkCount": 2,
+        "links": [
+          {
+            "href": "shift-notes.html",
+            "rawHref": "shift-notes.html",
+            "text": ""
+          },
+          {
+            "href": "../index.html#reception",
+            "rawHref": "../index.html#reception",
+            "text": "Return to Reception"
+          }
+        ],
+        "ids": [],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "shift-notes",
+      "file": "custodial/shift-notes.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Shift Notes / Custodial Services",
+        "h1": "Things I Had to Mop Around",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [],
+        "decodedImageCount": 0,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [
+          {
+            "text": "← BACK TO SERVICE CORRIDOR",
+            "href": "closet.html",
+            "box": {
+              "x": 93.07341003417969,
+              "y": 356.2443542480469,
+              "width": 253.7920684814453,
+              "height": 44.973541259765625
+            },
+            "visibleInViewport": true
+          },
+          {
+            "text": "← RETURN TO RECEPTION",
+            "href": "../index.html#reception",
+            "box": {
+              "x": 361.9620361328125,
+              "y": 355.38690185546875,
+              "width": 208.21429443359375,
+              "height": 44.79852294921875
+            },
+            "visibleInViewport": true
+          }
+        ],
+        "custodialDoor": null,
+        "linkCount": 5,
+        "links": [
+          {
+            "href": "closet.html",
+            "rawHref": "closet.html",
+            "text": "← BACK TO SERVICE CORRIDOR"
+          },
+          {
+            "href": "../index.html#reception",
+            "rawHref": "../index.html#reception",
+            "text": "← RETURN TO RECEPTION"
+          },
+          {
+            "href": "../observations/OBS-0004.html",
+            "rawHref": "../observations/OBS-0004.html",
+            "text": "Research Dispatch OBS-0004"
+          },
+          {
+            "href": "../reassurance/PR-0001.html",
+            "rawHref": "../reassurance/PR-0001.html",
+            "text": "Public Reassurance PR-0001"
+          },
+          {
+            "href": "closet.html",
+            "rawHref": "closet.html",
+            "text": "Back through the service door"
+          }
+        ],
+        "ids": [],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "file",
+      "route": "activity",
+      "file": "activity.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Facility Activity — LIMEN",
+        "h1": "What changed. Who noticed.",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [],
+        "images": [],
+        "decodedImageCount": 0,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 46,
+        "links": [
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMENDEPARTMENT OF PERCEPTUAL DISCREPANCIES"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "index.html#observations",
+            "rawHref": "index.html#observations",
+            "text": "Publications"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "OBS-0006"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          }
+        ],
+        "ids": [
+          "feedStatus",
+          "activity"
+        ],
+        "activityEntries": 54,
+        "activityStatus": "54 commits reachable from HEAD 7f16d8989cdd2132991f9413444792fb908aaaf1. This is a snapshot, not a live event stream.",
+        "viewTransitionRule": [],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "reception",
+      "file": "index.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "LIMEN — We Build the Places Between Places.",
+        "h1": "LIMENWE BUILD THE PLACES BETWEEN PLACES.",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18765/LIMEN/assets/limen-reception.webp\")",
+        "heroImage": null,
+        "departmentTiles": [
+          {
+            "department": "research",
+            "image": "limen-research.webp"
+          },
+          {
+            "department": "experiments",
+            "image": "limen-experiments.webp"
+          },
+          {
+            "department": "calibration",
+            "image": "limen-calibration.webp"
+          },
+          {
+            "department": "archives",
+            "image": "limen-archives.webp"
+          }
+        ],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "reception.css",
+          "reception.js",
+          "atlas-seed.js",
+          "limen-impossible-threshold.svg",
+          "limen-reception.webp",
+          "limen-research.webp",
+          "limen-experiments.webp",
+          "limen-calibration.webp",
+          "limen-archives.webp"
+        ],
+        "images": [
+          {
+            "name": "limen-research.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "54% 52%",
+            "box": {
+              "x": 25,
+              "y": 568.515625,
+              "width": 372,
+              "height": 248
+            },
+            "crop": {
+              "leftSourcePx": 202.50000000000009,
+              "rightSourcePx": 172.50000000000006,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-experiments.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": 415,
+              "y": 568.515625,
+              "width": 372,
+              "height": 248
+            },
+            "crop": {
+              "leftSourcePx": 187.50000000000006,
+              "rightSourcePx": 187.50000000000006,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-calibration.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "50% 52%",
+            "box": {
+              "x": 25,
+              "y": 834.515625,
+              "width": 372,
+              "height": 248
+            },
+            "crop": {
+              "leftSourcePx": 187.50000000000006,
+              "rightSourcePx": 187.50000000000006,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-archives.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "73% 50%",
+            "box": {
+              "x": 415,
+              "y": 834.515625,
+              "width": 372,
+              "height": 248
+            },
+            "crop": {
+              "leftSourcePx": 273.7500000000001,
+              "rightSourcePx": 101.25000000000004,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 4,
+        "decodedBackgroundCount": 1,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 33,
+        "links": [
+          {
+            "href": "#reception",
+            "rawHref": "#reception",
+            "text": "LIMENDEPARTMENT OF PERCEPTUAL DISCREPANCIES"
+          },
+          {
+            "href": "#research",
+            "rawHref": "#research",
+            "text": "Research"
+          },
+          {
+            "href": "#experiments",
+            "rawHref": "#experiments",
+            "text": "Experiments"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Archives"
+          },
+          {
+            "href": "#observations",
+            "rawHref": "#observations",
+            "text": "Observations"
+          },
+          {
+            "href": "#experiments",
+            "rawHref": "#experiments",
+            "text": "Enter the laboratory"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Review known anomalies"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Enter Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Enter Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration status"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Open the archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Enter auditory fabrication →"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Enter boundary lab →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Open registered phenomena →"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Open apparatus →"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Open apparatus →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Examine research basis →"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "Report (source package) →"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "Read departmental statement →"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "Read the observation →"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "Read Research's announcement →"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "Read the clarification →"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "Read the research dispatch →"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "Read the research dispatch →"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "Read the Research dispatch →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Check existing anomaly records →"
+          },
+          {
+            "href": "#reception",
+            "rawHref": "#reception",
+            "text": "Return to reception →"
+          },
+          {
+            "href": "brand-standards.html",
+            "rawHref": "brand-standards.html",
+            "text": "Brand standards"
+          },
+          {
+            "href": "external-reference.html",
+            "rawHref": "external-reference.html",
+            "text": "External Reference / 00"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Latest Research Dispatch · OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "Previous Research Dispatch · OBS-0008"
+          },
+          {
+            "href": "custodial/closet.html",
+            "rawHref": "custodial/closet.html",
+            "text": "B-00 / SERVICE ACCESS"
+          },
+          {
+            "href": "activity.html",
+            "rawHref": "activity.html",
+            "text": "Activity Board"
+          }
+        ],
+        "ids": [
+          "reception",
+          "department-access",
+          "research",
+          "experiments",
+          "atlas",
+          "searchAtlas",
+          "domainAtlas",
+          "statusAtlas",
+          "resultsCount",
+          "atlasList",
+          "observations"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "research",
+      "file": "research.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Research — LIMEN",
+        "h1": "Research",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-research.webp",
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "limen-research.webp",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-research.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "A research laboratory with a microscope and measurement equipment",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "55% 49%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 812,
+              "height": 292.5
+            },
+            "crop": {
+              "leftSourcePx": 0,
+              "rightSourcePx": 0,
+              "topSourcePx": 237.8793103448276,
+              "bottomSourcePx": 247.58866995073893,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 11,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "PHONOMA · Binaural Voice Lab"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Boundary Lab · Cue Disagreement"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "experiments",
+      "file": "experiments.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Experiments — LIMEN",
+        "h1": "Experiments",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-experiments.webp",
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "limen-experiments.webp",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-experiments.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "A circular industrial tunnel receding into the distance",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 812,
+              "height": 311.5625
+            },
+            "crop": {
+              "leftSourcePx": 0,
+              "rightSourcePx": 0,
+              "topSourcePx": 214.5628078817734,
+              "bottomSourcePx": 214.5628078817734,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 12,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Open PHONOMA apparatus"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Open Boundary Lab"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research overview"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "calibration",
+      "file": "calibration.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Calibration — LIMEN",
+        "h1": "Calibration",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-calibration.webp",
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "limen-calibration.webp",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-calibration.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "An acoustic measurement stand centered in a faceted calibration room",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "50% 53%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 812,
+              "height": 292.5
+            },
+            "crop": {
+              "leftSourcePx": 0,
+              "rightSourcePx": 0,
+              "topSourcePx": 257.29802955665025,
+              "bottomSourcePx": 228.16995073891627,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 11,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Review the experiment demonstrations"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research scope and caveats"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "archives",
+      "file": "archives.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Archives — LIMEN",
+        "h1": "Archives",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-archives.webp",
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "limen-archives.webp",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-archives.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "An archive aisle of records leading to a distant closed door",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "73% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 812,
+              "height": 292.5
+            },
+            "crop": {
+              "leftSourcePx": 0,
+              "rightSourcePx": 0,
+              "topSourcePx": 242.73399014778326,
+              "bottomSourcePx": 242.73399014778326,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 18,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001 · Establishment"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002 · Commissioning"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003 · Editorial directive"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004 · Department announcement"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "OBS-0006 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009 · Latest Research dispatch"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001 · Regarding the alleged new department"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "external-reference.html",
+            "rawHref": "external-reference.html",
+            "text": "External Reference / 00"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "closet",
+      "file": "custodial/closet.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "LIMEN — Service Corridor B-00",
+        "h1": null,
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "custodial.css",
+          "limen-custodial.png",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-custodial.png",
+            "loaded": true,
+            "natural": [
+              1672,
+              941
+            ],
+            "alt": "A custodial facilities corridor with an open, dark-green service door. Warm light reveals an office beyond it.",
+            "loading": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": -0.008758544921875,
+              "y": -41.2421875,
+              "width": 812,
+              "height": 456.984375
+            },
+            "crop": null
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [
+          {
+            "text": "Return to Reception",
+            "href": "../index.html#reception",
+            "box": {
+              "x": 32.46875,
+              "y": -1,
+              "width": 151.140625,
+              "height": 44
+            },
+            "visibleInViewport": false
+          }
+        ],
+        "custodialDoor": {
+          "href": "shift-notes.html",
+          "label": "Open the ajar custodial door to read the janitor's private shift notes",
+          "tabindex": "0"
+        },
+        "linkCount": 2,
+        "links": [
+          {
+            "href": "shift-notes.html",
+            "rawHref": "shift-notes.html",
+            "text": ""
+          },
+          {
+            "href": "../index.html#reception",
+            "rawHref": "../index.html#reception",
+            "text": "Return to Reception"
+          }
+        ],
+        "ids": [],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "shift-notes",
+      "file": "custodial/shift-notes.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Shift Notes / Custodial Services",
+        "h1": "Things I Had to Mop Around",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "custodial.css",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [],
+        "decodedImageCount": 0,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [
+          {
+            "text": "← BACK TO SERVICE CORRIDOR",
+            "href": "closet.html",
+            "box": {
+              "x": 51.59375,
+              "y": 330,
+              "width": 253.625,
+              "height": 44
+            },
+            "visibleInViewport": true
+          },
+          {
+            "text": "← RETURN TO RECEPTION",
+            "href": "../index.html#reception",
+            "box": {
+              "x": 320.484375,
+              "y": 330,
+              "width": 208.046875,
+              "height": 44
+            },
+            "visibleInViewport": true
+          }
+        ],
+        "custodialDoor": null,
+        "linkCount": 5,
+        "links": [
+          {
+            "href": "closet.html",
+            "rawHref": "closet.html",
+            "text": "← BACK TO SERVICE CORRIDOR"
+          },
+          {
+            "href": "../index.html#reception",
+            "rawHref": "../index.html#reception",
+            "text": "← RETURN TO RECEPTION"
+          },
+          {
+            "href": "../observations/OBS-0004.html",
+            "rawHref": "../observations/OBS-0004.html",
+            "text": "Research Dispatch OBS-0004"
+          },
+          {
+            "href": "../reassurance/PR-0001.html",
+            "rawHref": "../reassurance/PR-0001.html",
+            "text": "Public Reassurance PR-0001"
+          },
+          {
+            "href": "closet.html",
+            "rawHref": "closet.html",
+            "text": "Back through the service door"
+          }
+        ],
+        "ids": [],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "activity",
+      "file": "activity.html",
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Facility Activity — LIMEN",
+        "h1": "What changed. Who noticed.",
+        "scrollWidth": 812,
+        "bodyScrollWidth": 812,
+        "viewportWidth": 812,
+        "viewportHeight": 375,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "activity.css",
+          "activity-feed.js",
+          "activity.js",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [],
+        "decodedImageCount": 0,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 46,
+        "links": [
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMENDEPARTMENT OF PERCEPTUAL DISCREPANCIES"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "index.html#observations",
+            "rawHref": "index.html#observations",
+            "text": "Publications"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "OBS-0006"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          }
+        ],
+        "ids": [
+          "feedStatus",
+          "activity"
+        ],
+        "activityEntries": 54,
+        "activityStatus": "54 commits reachable from HEAD 7f16d8989cdd2132991f9413444792fb908aaaf1. This is a snapshot, not a live event stream.",
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "reception",
+      "file": "index.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "LIMEN — We Build the Places Between Places.",
+        "h1": "LIMENWE BUILD THE PLACES BETWEEN PLACES.",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18765/LIMEN/assets/limen-reception.webp\")",
+        "heroImage": null,
+        "departmentTiles": [
+          {
+            "department": "research",
+            "image": "limen-research.webp"
+          },
+          {
+            "department": "experiments",
+            "image": "limen-experiments.webp"
+          },
+          {
+            "department": "calibration",
+            "image": "limen-calibration.webp"
+          },
+          {
+            "department": "archives",
+            "image": "limen-archives.webp"
+          }
+        ],
+        "resourceNames": [
+          "identity.css",
+          "reception.css",
+          "scenes.css",
+          "atlas-seed.js",
+          "reception.js",
+          "limen-impossible-threshold.svg",
+          "limen-reception.webp",
+          "limen-research.webp",
+          "limen-calibration.webp",
+          "limen-experiments.webp",
+          "limen-archives.webp"
+        ],
+        "images": [
+          {
+            "name": "limen-research.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "55% 54%",
+            "box": {
+              "x": 25,
+              "y": 585.171875,
+              "width": 207,
+              "height": 328
+            },
+            "crop": {
+              "leftSourcePx": 851.4100609756097,
+              "rightSourcePx": 696.608231707317,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-experiments.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": 250,
+              "y": 585.171875,
+              "width": 207,
+              "height": 328
+            },
+            "crop": {
+              "leftSourcePx": 774.0091463414634,
+              "rightSourcePx": 774.0091463414634,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-calibration.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "50% 53%",
+            "box": {
+              "x": 475,
+              "y": 585.171875,
+              "width": 207,
+              "height": 328
+            },
+            "crop": {
+              "leftSourcePx": 774.0091463414634,
+              "rightSourcePx": 774.0091463414634,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          },
+          {
+            "name": "limen-archives.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "",
+            "loading": "lazy",
+            "objectFit": "cover",
+            "objectPosition": "72% 52%",
+            "box": {
+              "x": 700,
+              "y": 585.171875,
+              "width": 207,
+              "height": 328
+            },
+            "crop": {
+              "leftSourcePx": 1114.5731707317073,
+              "rightSourcePx": 433.4451219512194,
+              "topSourcePx": 0,
+              "bottomSourcePx": 0,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 4,
+        "decodedBackgroundCount": 1,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 33,
+        "links": [
+          {
+            "href": "#reception",
+            "rawHref": "#reception",
+            "text": "LIMENDEPARTMENT OF PERCEPTUAL DISCREPANCIES"
+          },
+          {
+            "href": "#research",
+            "rawHref": "#research",
+            "text": "Research"
+          },
+          {
+            "href": "#experiments",
+            "rawHref": "#experiments",
+            "text": "Experiments"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Archives"
+          },
+          {
+            "href": "#observations",
+            "rawHref": "#observations",
+            "text": "Observations"
+          },
+          {
+            "href": "#experiments",
+            "rawHref": "#experiments",
+            "text": "Enter the laboratory"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Review known anomalies"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Enter Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Enter Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration status"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Open the archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Enter auditory fabrication →"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Enter boundary lab →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Open registered phenomena →"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Open apparatus →"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Open apparatus →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Examine research basis →"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "Report (source package) →"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "Read departmental statement →"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "Read the observation →"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "Read Research's announcement →"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "Read the clarification →"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "Read the research dispatch →"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "Read the research dispatch →"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "Read the Research dispatch →"
+          },
+          {
+            "href": "#atlas",
+            "rawHref": "#atlas",
+            "text": "Check existing anomaly records →"
+          },
+          {
+            "href": "#reception",
+            "rawHref": "#reception",
+            "text": "Return to reception →"
+          },
+          {
+            "href": "brand-standards.html",
+            "rawHref": "brand-standards.html",
+            "text": "Brand standards"
+          },
+          {
+            "href": "external-reference.html",
+            "rawHref": "external-reference.html",
+            "text": "External Reference / 00"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Latest Research Dispatch · OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "Previous Research Dispatch · OBS-0008"
+          },
+          {
+            "href": "custodial/closet.html",
+            "rawHref": "custodial/closet.html",
+            "text": "B-00 / SERVICE ACCESS"
+          },
+          {
+            "href": "activity.html",
+            "rawHref": "activity.html",
+            "text": "Activity Board"
+          }
+        ],
+        "ids": [
+          "reception",
+          "department-access",
+          "research",
+          "experiments",
+          "atlas",
+          "searchAtlas",
+          "domainAtlas",
+          "statusAtlas",
+          "resultsCount",
+          "atlasList",
+          "observations"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "research",
+      "file": "research.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Research — LIMEN",
+        "h1": "Research",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-research.webp",
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "limen-research.webp",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-research.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "A research laboratory with a microscope and measurement equipment",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "54% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 932,
+              "height": 419.390625
+            },
+            "crop": {
+              "leftSourcePx": -1.5808813485752617e-13,
+              "rightSourcePx": -1.3466767043418897e-13,
+              "topSourcePx": 135.01207081545064,
+              "bottomSourcePx": 135.01207081545064,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 11,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "PHONOMA · Binaural Voice Lab"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Boundary Lab · Cue Disagreement"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "experiments",
+      "file": "experiments.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Experiments — LIMEN",
+        "h1": "Experiments",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-experiments.webp",
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "limen-experiments.webp",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-experiments.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "A circular industrial tunnel receding into the distance",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 932,
+              "height": 419.390625
+            },
+            "crop": {
+              "leftSourcePx": -1.4637790264585755e-13,
+              "rightSourcePx": -1.4637790264585755e-13,
+              "topSourcePx": 135.01207081545064,
+              "bottomSourcePx": 135.01207081545064,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 12,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments/phonoma-lab.html",
+            "rawHref": "experiments/phonoma-lab.html",
+            "text": "Open PHONOMA apparatus"
+          },
+          {
+            "href": "experiments/boundary-lab.html",
+            "rawHref": "experiments/boundary-lab.html",
+            "text": "Open Boundary Lab"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research overview"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "calibration",
+      "file": "calibration.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Calibration — LIMEN",
+        "h1": "Calibration",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-calibration.webp",
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "limen-calibration.webp",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-calibration.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "An acoustic measurement stand centered in a faceted calibration room",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "50% 52%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 932,
+              "height": 419.390625
+            },
+            "crop": {
+              "leftSourcePx": -1.4637790264585755e-13,
+              "rightSourcePx": -1.4637790264585755e-13,
+              "topSourcePx": 140.41255364806867,
+              "bottomSourcePx": 129.61158798283265,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 11,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Archives"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Review the experiment demonstrations"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research scope and caveats"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "Research dispatch · OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "archives.html",
+            "rawHref": "archives.html",
+            "text": "Departmental archives"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "archives",
+      "file": "archives.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Archives — LIMEN",
+        "h1": "Archives",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": "limen-archives.webp",
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "scenes.css",
+          "limen-archives.webp",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-archives.webp",
+            "loaded": true,
+            "natural": [
+              2400,
+              1350
+            ],
+            "alt": "An archive aisle of records leading to a distant closed door",
+            "loading": "eager",
+            "objectFit": "cover",
+            "objectPosition": "73% 50%",
+            "box": {
+              "x": 0,
+              "y": 89,
+              "width": 932,
+              "height": 419.390625
+            },
+            "crop": {
+              "leftSourcePx": -2.1371173786295202e-13,
+              "rightSourcePx": -7.904406742876308e-14,
+              "topSourcePx": 135.01207081545064,
+              "bottomSourcePx": 135.01207081545064,
+              "sourceWidth": 2400,
+              "sourceHeight": 1350
+            }
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 18,
+        "links": [
+          {
+            "href": "#main-content",
+            "rawHref": "#main-content",
+            "text": "Skip to main content"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMEN"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "research.html",
+            "rawHref": "research.html",
+            "text": "Research"
+          },
+          {
+            "href": "experiments.html",
+            "rawHref": "experiments.html",
+            "text": "Experiments"
+          },
+          {
+            "href": "calibration.html",
+            "rawHref": "calibration.html",
+            "text": "Calibration"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001 · Establishment"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002 · Commissioning"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003 · Editorial directive"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004 · Department announcement"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "OBS-0006 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008 · Research dispatch"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009 · Latest Research dispatch"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001 · Regarding the alleged new department"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          },
+          {
+            "href": "external-reference.html",
+            "rawHref": "external-reference.html",
+            "text": "External Reference / 00"
+          }
+        ],
+        "ids": [
+          "main-content",
+          "page-title"
+        ],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }",
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "closet",
+      "file": "custodial/closet.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "LIMEN — Service Corridor B-00",
+        "h1": null,
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "custodial.css",
+          "limen-custodial.png",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [
+          {
+            "name": "limen-custodial.png",
+            "loaded": true,
+            "natural": [
+              1672,
+              941
+            ],
+            "alt": "A custodial facilities corridor with an open, dark-green service door. Warm light reveals an office beyond it.",
+            "loading": "auto",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "box": {
+              "x": -0.00250244140625,
+              "y": -47.7578125,
+              "width": 932,
+              "height": 524.515625
+            },
+            "crop": null
+          }
+        ],
+        "decodedImageCount": 1,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [
+          {
+            "text": "Return to Reception",
+            "href": "../index.html#reception",
+            "box": {
+              "x": 37.265625,
+              "y": -4,
+              "width": 151.140625,
+              "height": 44
+            },
+            "visibleInViewport": false
+          }
+        ],
+        "custodialDoor": {
+          "href": "shift-notes.html",
+          "label": "Open the ajar custodial door to read the janitor's private shift notes",
+          "tabindex": "0"
+        },
+        "linkCount": 2,
+        "links": [
+          {
+            "href": "shift-notes.html",
+            "rawHref": "shift-notes.html",
+            "text": ""
+          },
+          {
+            "href": "../index.html#reception",
+            "rawHref": "../index.html#reception",
+            "text": "Return to Reception"
+          }
+        ],
+        "ids": [],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "shift-notes",
+      "file": "custodial/shift-notes.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Shift Notes / Custodial Services",
+        "h1": "Things I Had to Mop Around",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "custodial.css",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [],
+        "decodedImageCount": 0,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [
+          {
+            "text": "← BACK TO SERVICE CORRIDOR",
+            "href": "closet.html",
+            "box": {
+              "x": 93.07341003417969,
+              "y": 356.2443542480469,
+              "width": 253.7920684814453,
+              "height": 44.973541259765625
+            },
+            "visibleInViewport": true
+          },
+          {
+            "text": "← RETURN TO RECEPTION",
+            "href": "../index.html#reception",
+            "box": {
+              "x": 361.9620361328125,
+              "y": 355.38690185546875,
+              "width": 208.21429443359375,
+              "height": 44.79852294921875
+            },
+            "visibleInViewport": true
+          }
+        ],
+        "custodialDoor": null,
+        "linkCount": 5,
+        "links": [
+          {
+            "href": "closet.html",
+            "rawHref": "closet.html",
+            "text": "← BACK TO SERVICE CORRIDOR"
+          },
+          {
+            "href": "../index.html#reception",
+            "rawHref": "../index.html#reception",
+            "text": "← RETURN TO RECEPTION"
+          },
+          {
+            "href": "../observations/OBS-0004.html",
+            "rawHref": "../observations/OBS-0004.html",
+            "text": "Research Dispatch OBS-0004"
+          },
+          {
+            "href": "../reassurance/PR-0001.html",
+            "rawHref": "../reassurance/PR-0001.html",
+            "text": "Public Reassurance PR-0001"
+          },
+          {
+            "href": "closet.html",
+            "rawHref": "closet.html",
+            "text": "Back through the service door"
+          }
+        ],
+        "ids": [],
+        "activityEntries": 0,
+        "activityStatus": null,
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "http",
+      "route": "activity",
+      "file": "activity.html",
+      "viewport": {
+        "width": 932,
+        "height": 430
+      },
+      "mobileEmulation": true,
+      "loaded": true,
+      "status": 200,
+      "page": {
+        "title": "Facility Activity — LIMEN",
+        "h1": "What changed. Who noticed.",
+        "scrollWidth": 932,
+        "bodyScrollWidth": 932,
+        "viewportWidth": 932,
+        "viewportHeight": 430,
+        "pointerCoarse": true,
+        "hoverNone": true,
+        "heroBackground": null,
+        "heroImage": null,
+        "departmentTiles": [],
+        "resourceNames": [
+          "identity.css",
+          "activity.css",
+          "activity.js",
+          "activity-feed.js",
+          "limen-impossible-threshold.svg"
+        ],
+        "images": [],
+        "decodedImageCount": 0,
+        "decodedBackgroundCount": 0,
+        "backgroundDecodeErrors": [],
+        "topExits": [],
+        "custodialDoor": null,
+        "linkCount": 46,
+        "links": [
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "LIMENDEPARTMENT OF PERCEPTUAL DISCREPANCIES"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Reception"
+          },
+          {
+            "href": "index.html#observations",
+            "rawHref": "index.html#observations",
+            "text": "Publications"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005"
+          },
+          {
+            "href": "observations/OBS-0001.html",
+            "rawHref": "observations/OBS-0001.html",
+            "text": "OBS-0001"
+          },
+          {
+            "href": "observations/OBS-0002.html",
+            "rawHref": "observations/OBS-0002.html",
+            "text": "OBS-0002"
+          },
+          {
+            "href": "observations/OBS-0005.html",
+            "rawHref": "observations/OBS-0005.html",
+            "text": "OBS-0005"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0004.html",
+            "rawHref": "observations/OBS-0004.html",
+            "text": "OBS-0004"
+          },
+          {
+            "href": "observations/OBS-0006.html",
+            "rawHref": "observations/OBS-0006.html",
+            "text": "OBS-0006"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "reassurance/PR-0001.html",
+            "rawHref": "reassurance/PR-0001.html",
+            "text": "PR-0001"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0003.html",
+            "rawHref": "observations/OBS-0003.html",
+            "text": "OBS-0003"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0007.html",
+            "rawHref": "observations/OBS-0007.html",
+            "text": "OBS-0007"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0008.html",
+            "rawHref": "observations/OBS-0008.html",
+            "text": "OBS-0008"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "observations/OBS-0009.html",
+            "rawHref": "observations/OBS-0009.html",
+            "text": "OBS-0009"
+          },
+          {
+            "href": "index.html",
+            "rawHref": "index.html",
+            "text": "Return to Reception"
+          }
+        ],
+        "ids": [
+          "feedStatus",
+          "activity"
+        ],
+        "activityEntries": 54,
+        "activityStatus": "54 commits reachable from HEAD 7f16d8989cdd2132991f9413444792fb908aaaf1. This is a snapshot, not a live event stream.",
+        "viewTransitionRule": [
+          "@view-transition { navigation: auto; }"
+        ],
+        "viewTransitionRuleClass": "function",
+        "reducedMotion": false
+      },
+      "pageErrors": [],
+      "httpErrors": [],
+      "externalRequests": []
+    }
+  ],
+  "linkChecks": {
+    "count": 552
+  },
+  "requests": {
+    "count": 196,
+    "external": []
+  },
+  "reducedMotionChecks": 8,
+  "textScaleSimulationChecks": 8,
+  "screenshots": [],
+  "contrastSamples": [],
+  "failures": []
+}
