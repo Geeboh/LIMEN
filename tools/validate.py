@@ -32,6 +32,9 @@ app=ROOT/'app'
 for rel in ('index.html','research.html','experiments.html','calibration.html','archives.html','brand-standards.html','external-reference.html','assets/identity.css','assets/scenes.css','assets/brand-standards.css','assets/external-reference.css','assets/observation.css','assets/custodial.css','assets/limen-custodial.png','assets/limen-impossible-threshold.svg','assets/limen-impossible-threshold--mono-light.svg','assets/limen-impossible-threshold--mono-dark.svg','assets/limen-impossible-threshold--utility.svg','assets/limen-impossible-threshold--two-tone.svg','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','custodial/closet.html','custodial/shift-notes.html'):
     check((app/rel).is_file(),f'Site asset {rel}')
 check((app/'observations/OBS-0009.html').is_file(),'Site asset observations/OBS-0009.html')
+for rel in ('activity.html','assets/activity.css','assets/activity.js','assets/limen-research.webp','assets/limen-experiments.webp','assets/limen-calibration.webp','assets/limen-archives.webp'):
+    check((app/rel).is_file(),f'Site asset {rel}')
+check((ROOT/'reports/observations/OBS-0009.md').is_file(),'Research report reports/observations/OBS-0009.md')
 portal=(app/'index.html').read_text(encoding='utf-8')
 for phrase in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES'):
     check(phrase in portal,'Required branding '+phrase[:26])

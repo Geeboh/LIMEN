@@ -158,8 +158,9 @@ class TestFoundations(unittest.TestCase):
     def test_custodial_return_links_are_local_and_preserve_access(self):
         closet=(ROOT/'app/custodial/closet.html').read_text(encoding='utf-8')
         notes=(ROOT/'app/custodial/shift-notes.html').read_text(encoding='utf-8')
-        for page in (closet,notes):
-            self.assertIn('href="../index.html#reception">Return to Reception</a>',page)
+        self.assertIn('href="../index.html#reception">Return to Reception</a>',closet)
+        self.assertIn('href="../index.html#reception">← RETURN TO RECEPTION</a>',notes)
+        self.assertIn('href="closet.html">← BACK TO SERVICE CORRIDOR</a>',notes)
         self.assertIn('href="closet.html">Back through the service door</a>',notes)
         self.assertIn('class="door-hit"',closet)
         self.assertEqual(notes.count('<article>'),8)

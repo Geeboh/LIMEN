@@ -45,9 +45,11 @@ html.custodial-notes,html.custodial-notes body{margin:0}
 .custodial-notes .foot a{display:inline-flex;align-items:center;min-height:44px}
 .custodial-notes .return-link{margin:0 0 12px}
 .custodial-notes .return-link a{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:550px){.custodial-notes .wrap{margin:12px;padding:22px 19px;transform:none}.custodial-notes .wrap:before{display:none}}
+@media(max-width:812px){.custodial-notes .wrap{margin-left:12px;margin-right:12px;transform:none}}
+@media(max-width:550px){.custodial-notes .wrap{margin:12px;padding:22px 19px}.custodial-notes .wrap:before{display:none}}
 @keyframes custodial-paper-shift{from{translate:-1px 0}to{translate:1px 0}}
 @supports(animation-timeline:scroll()){
  .custodial-notes .wrap{animation:custodial-paper-shift 1s linear both;animation-timeline:scroll(root block)}
 }
 @media(prefers-reduced-motion:reduce){.custodial-notes .wrap{animation:none;translate:none}}
+@media (orientation:landscape) and (max-height:400px){.custodial-notes .wrap{margin-top:8px;padding-top:16px}.custodial-notes .top{padding-bottom:8px;margin-bottom:8px}.custodial-notes .sub{margin-top:4px}}

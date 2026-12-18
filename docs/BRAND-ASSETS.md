@@ -2,7 +2,7 @@
 
 ## Primary asset
 
-`app/assets/limen-reception.webp` — AI-generated illustration produced for this project's reception concept; optimized to WebP for offline loading. It depicts a fictional facility, not a photograph of an actual location. Maintain exact institutional signage as selectable HTML text even when an image contains text.
+`app/assets/limen-reception.webp` is the approved Reception artwork. Its immutable Git blob is `32f9864db4070ed01cad648744d171482b2fc89a`. Keep its bytes unchanged. It depicts the fictional facility, not a photograph of an actual location. Keep institutional signage as selectable HTML text.
 
 ## Fidelity request
 
@@ -22,15 +22,26 @@ The image is an artistic banner, not proof that the actual laboratory is a physi
 
 ## Approved LIMEN mark
 
-`app/assets/limen-impossible-threshold.svg` is the editable canonical mark. The approved reference is `docs/branding/references/LIMEN_APPROVED_BRAND_BOARD_2026-12-13.webp`, with `LIMEN_APPROVED_LOGO_DETAIL.webp` as supporting detail. Keep the right-wall peak, receding diagonal gradient, shaded doorway and floor depth.
+`app/assets/limen-impossible-threshold.svg` is the approved canonical mark. The approved reference is `docs/branding/references/LIMEN_APPROVED_BRAND_BOARD_2026-12-13.webp`, supported by `LIMEN_APPROVED_LOGO_DETAIL.webp`.
 
-Generate the monochrome, utility and shaded two-tone variants from the canonical SVG:
+Preserve the right-hand wall's visible triangular peak, softly graded receding diagonal, shaded inner portal, distant lit door, and tiered floor. Keep the peak on the wall, not the diagonal beam.
 
-```sh
-python3 tools/build_brand_variants.py
-python3 tools/build_brand_variants.py --check
-```
+Generate these four color variants from the canonical SVG. Their geometry stays identical:
+
+| Variant | File |
+| --- | --- |
+| Light monochrome | `app/assets/limen-impossible-threshold--mono-light.svg` |
+| Dark monochrome | `app/assets/limen-impossible-threshold--mono-dark.svg` |
+| Utility | `app/assets/limen-impossible-threshold--utility.svg` |
+| Two-tone shaded | `app/assets/limen-impossible-threshold--two-tone.svg` |
+
+Run `python3 tools/build_brand_variants.py` to regenerate variants and `python3 tools/build_brand_variants.py --check` to check generated files against the canonical SVG.
+
 
 Use `app/assets/identity.css` for the LIMEN wordmark font, weight and tracking. The font is the system stack used by the Reception navigation. Do not add or substitute a font file.
+
+The four existing 2400×1350 local department WebPs are used as both their page heroes and Reception tiles. Their responsive image crops live in shared `app/assets/scenes.css`. The shared navigation fade and reduced-motion fallback live in `app/assets/identity.css`.
+
+All 22 active HTML pages under `app/` use the canonical SVG favicon at `assets/limen-impossible-threshold.svg` or its relative equivalent.
 
 The vector was visually compared with the approved references. It is not claimed to be a pixel-identical trace. Keep the reception artwork and its selectable signage unchanged.

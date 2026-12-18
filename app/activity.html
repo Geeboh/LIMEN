@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A deterministic snapshot of facility changes and the departments' recorded reactions.">
+<title>Facility Activity — LIMEN</title>
+<link rel="stylesheet" href="assets/identity.css">
+<link rel="stylesheet" href="assets/activity.css">
+<link rel="icon" href="assets/limen-impossible-threshold.svg" type="image/svg+xml">
+</head>
+<body>
+<header><a class="brand" href="index.html">LIMEN<small>DEPARTMENT OF PERCEPTUAL DISCREPANCIES</small></a><nav aria-label="Facility navigation"><a href="index.html">Reception</a><a href="index.html#observations">Publications</a></nav></header>
+<main>
+<section class="intro"><p class="eyebrow">Facility activity · Reachable history snapshot</p><h1>What changed. Who noticed.</h1><p>Each entry represents a commit reachable from the revision used to build this page. It is a snapshot, not a live event stream. Reactions describe the recorded change; they do not certify research, tests, or deployment.</p><p id="feedStatus" class="notice" role="status" aria-live="polite">Activity snapshot not generated. Run <code>python3 tools/build_activity.py</code> to create the local feed.</p></section>
+<section id="activity" aria-label="Activity entries"></section>
+</main>
+<footer><p><a href="index.html">Return to Reception</a></p><p>Changes outside the currently reachable history, including commits removed by a force update, do not appear in this snapshot.</p></footer>
+<script defer src="assets/activity-feed.js"></script>
+<script defer src="assets/activity.js"></script>
+</body>
+</html>

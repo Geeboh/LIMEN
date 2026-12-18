@@ -12,7 +12,7 @@
 
 LIMEN is an **open, browser-first research and creative laboratory** for studying and composing with the gaps among physical stimuli, expectations, inferred objects, conscious perception, and actions. It does **not** claim to create arbitrary experiences on demand: that is the ambition to investigate, with measurements and controls.
 
-The facility is fictional. LIMEN Research speaks with delighted scientific wonder; the Department of Public Reassurance writes separately, with tired precision. Every experimental claim and test result remains factual.
+The facility and its departments are fictional. LIMEN Research and the Department of Public Reassurance are separate formal publishers. The custodian's private shift notes provide a third, unofficial voice; they are not a formal publication or scientific evidence. All claims about research and test results must remain factual.
 
 ### Enter the facility now
 
@@ -34,9 +34,9 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
 | Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
-| Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Separate numbered streams; OBS-0001 through OBS-0009 and PR-0001; no merged narrative voice |
-| OMP handover | [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) | Ready |
-| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Static validation and browser checks are recorded in the relevant Research Dispatches; Pages publishes `app/` |
+| Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Two separate formal publication streams; the custodian's manually written shift notes remain unofficial |
+| Facility Activity Board | [`app/activity.html`](app/activity.html), `tools/build_activity.py` | Generated during the Pages build from reachable Git history; no generated feed commit and no claimed research results |
+| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Pages publishes `app/`; the Activity Board is a build-time snapshot |
 
 ## Core research distinction
 
@@ -55,6 +55,8 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 - **Perceptual Atlas:** structured catalogue of candidate phenomena and their primary research.
 - **Perceptual Compiler (future):** searches for stimuli that make a target percept more likely for a particular calibrated listener.
 - **Experience Composer (future):** combines tested primitives and interaction operators while preserving honest evidence labels.
+
+The Activity Board lists commits reachable from the Pages build's `HEAD`. It is a build-time snapshot, not live activity, and includes no timestamps or claims about deployment, tests, or research outcomes. See [Release Observatory](docs/RELEASE-OBSERVATORY.md) for its limits.
 
 ### Initial release and commissioning
 
@@ -75,7 +77,7 @@ The site has no CDN, telemetry or upload service. Neither demonstration requests
 
 The commissioned repository is **[Geeboh/LIMEN](https://github.com/Geeboh/LIMEN)**. Clone or extract this kit into that repository, then paste [`prompts/00-OMP-KICKOFF.md`](prompts/00-OMP-KICKOFF.md) into a new project-scoped OMP session. The kickoff prompt instructs OMP to assess/validate before changing anything and not to touch other projects.
 
-**Repository status:** The starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). OBS-0009 is published on `main` at [`6ba6373`](https://github.com/Geeboh/LIMEN/commit/6ba6373ad6081169b139b989999f7df0246ccd91); Pages workflow [49095518984](https://github.com/Geeboh/LIMEN/actions/runs/49095518984) succeeded for `origin/main` at `88b66bacfe891eea383904a34aa348231c237b32`. This integration branch is not deployed. Browser and device limits remain in the applicable Observation Reports.
+**Repository status:** The starter kit was committed to [Geeboh/LIMEN](https://github.com/Geeboh/LIMEN) at [`a5d6755`](https://github.com/Geeboh/LIMEN/commit/a5d6755cd734c8fa7b2d392741d43427bcc27ba2). OBS-0009 was published on `main` at [`6ba6373`](https://github.com/Geeboh/LIMEN/commit/6ba6373ad6081169b139b989999f7df0246ccd91); Pages workflow [49095518984](https://github.com/Geeboh/LIMEN/actions/runs/49095518984) succeeded for `origin/main` at `88b66bacfe891eea383904a34aa348231c237b32`. Those are historical publication facts. The current integration snapshot is not a release or deployment record. No human perceptual result is claimed.
 
 ---
 

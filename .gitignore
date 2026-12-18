@@ -14,3 +14,4 @@ reports/private/
 *.wav
 *.mp3
 *.flac
+app/assets/activity-feed.js

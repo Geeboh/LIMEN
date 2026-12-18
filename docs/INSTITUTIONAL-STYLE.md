@@ -1,6 +1,6 @@
 # Language and Institutional Branding — The Entire Department Is In On It
 
-**Public-facing character:** two separately publishing departments housed in the same chronically underfunded, geometrically suspect research facility. Their voices must be sharply distinct, original and consistently attributed. Never reproduce copyrighted game dialogue or existing characters' distinctive scripts.
+**Public-facing character:** LIMEN has three distinct voices. LIMEN Research and the Department of Public Reassurance are the two formal publishers. The custodian writes private, unofficial shift notes. Keep their voices distinct and original. Never reproduce copyrighted game dialogue or existing characters' distinctive scripts.
 
 ## Mandatory identity text (exact wording)
 
@@ -49,7 +49,7 @@ Always pair fantastical names with plain-language subtitles when comprehension m
 - “Management has reviewed the findings. Management has not been located.”
 - “The facility is operating normally. The definition of ‘normally’ is under review.”
 
-## Two publishing departments — one problem
+## Three voices — two official publishing desks
 
 **LIMEN Research writes first, loudly, and without waiting for Public Reassurance to approve the prose.** Its excitement is authentic: wide-eyed, enthusiastic, intensely curious, impulsive, audacious, relentlessly optimistic and comically convinced that every new question is the greatest discovery ever. The scientists are *earnestly and almost aggressively ethical*: consent, stop controls and repeatable tests are part of their childish enthusiasm, not punchlines to be undermined. They might be ready to patent a corridor before identifying its ends; they may never fabricate a participant, measurement, sample size or reproducible result.
 
@@ -59,11 +59,12 @@ These are **different authors**, not one narrator who changes tone halfway throu
 
 | Publication | Publisher | Voice | Responsibility |
 | --- | --- | --- | --- |
-| Research Dispatch / OBS-#### | LIMEN Research | Wonderstruck, excitable, unhinged-but-consensual experimental delight | Announce the apparatus, hypothesis, and what was actually measured; publish verified evidence in an attached Docket |
-| Clarification / PR-#### | Department of Public Reassurance | Professional, increasingly cornered, trying to prevent phone calls from management | Respond to a specific dispatch or incident, accurately explaining results, risks, defects and next steps |
-| Ledger of Apparatus Alterations | Shared `CHANGELOG.md` | Research's delighted record **interrupted** by an attributed PR correction | Preserve versions, exact changes, failed and passing tests, and links to both independent publications |
+| Research Dispatch / OBS-#### | LIMEN Research | Wonderstruck, excitable, earnestly ethical | Announce the apparatus, hypothesis, and what was actually measured; publish verified evidence in an attached Docket |
+| Clarification / PR-#### | Department of Public Reassurance | Professional, tired, and concerned | Respond to a specific dispatch or incident with verified results, risks, defects, and next steps |
 
-A new dispatch can appear while the relevant PR notice is still **Awaiting Public Reassurance**. No pretend dates or invented background activity. A PR notice is issued as an actual later document/commit when someone writes it. Neither publisher may silently replace prior findings. Errata are dated and cross-linked.
+A new dispatch can appear while the relevant PR notice is still **Awaiting Public Reassurance**. Do not invent publication dates, timed delays, current work status, or background activity. A PR notice is issued only when someone writes it as an actual later document or commit. Neither publisher may silently replace prior findings. Date and cross-link errata.
+
+The Facility Activity Board displays deterministic commit reactions from the three voices. It is a generated history snapshot, not a formal publication. For build and classification limits, see [Release Observatory](RELEASE-OBSERVATORY.md).
 
 **Never use genre labels** such as `— FICTION`, `— FACTUAL ACCOUNT, IN CHARACTER` or `— PLAIN FACTS`. Department identity, bylines and source evidence provide the necessary context. Keep literal safety buttons (**STOP**, **BYPASS**, **RESET**) and unambiguous actual results.
 
@@ -77,11 +78,12 @@ These examples demonstrate voice, not experimental findings. The Evidence Docket
 
 ## Approved mark and wordmark
 
-The approved visual reference is the 2026-12-13 brand board, supported by the approved logo detail in `docs/branding/references/`. Use `app/assets/limen-impossible-threshold.svg` as the canonical vector and generate variants with `tools/build_brand_variants.py`. Do not use earlier concept boards as finished assets or redraw the icon for separate departments.
+The owner-approved 2026-12-13 brand board and supporting logo detail define the mark. Use `app/assets/limen-impossible-threshold.svg` as the approved canonical vector. Generate its four color variants with `tools/build_brand_variants.py`. Do not redraw the mark for individual departments.
 
-Preserve the right-wall peak, the softly graded receding diagonal, the shaded inner doorway and the floor's depth. The two-tone signage variant retains opacity and gradient shading.
+Keep the right-hand wall's visible triangular peak, softly graded receding diagonal, shaded inner doorway, distant light opening, and tiered floor. Keep the peak on the wall, not on the beam.
 
-Use the shared `--brand-font`, `--brand-weight` and `--brand-tracking` tokens from `app/assets/identity.css`. They match the LIMEN wordmark in the Reception menu. Keep the exact identity and slogans as selectable text.
+Use the shared `--brand-font`, `--brand-weight`, and `--brand-tracking` tokens from `app/assets/identity.css`. The canonical SVG also supplies the favicon for all 22 active app HTML pages.
+
 
 ## Visual direction
 
@@ -95,7 +97,7 @@ Use the shared `--brand-font`, `--brand-weight` and `--brand-tracking` tokens fr
 **LIMEN / Department of Perceptual Discrepancies**  
 *This message has been delivered to the correct location, insofar as one can be established.*
 
-## Unofficial publication — Custodial shift notes
+## Unofficial voice — custodial shift notes
 
 The janitor writes privately from the facilities perspective. This voice is distinct from both LIMEN Research and Public Reassurance. A long-tenured custodian has keys to nearly every room, is rarely informed of experiments or management decisions, and has to clean up the consequences. The impossible is not a revelation: it is another thing to get off the carpet before the next shift. His priorities are supplies, doors, complaints, bins, stains and staff who make a mess but never order replacements.
 
@@ -103,16 +105,14 @@ Tone: tersely observant, dry, irreverent, sometimes mildly spiteful, not cruel. 
 
 **Easter egg:** Reception's tiny `B-00 / SERVICE ACCESS` footer link opens `app/custodial/closet.html`. The visual ajar door opens `app/custodial/shift-notes.html`. Keep the closet as an understated space, not a spooky portal, and retain keyboard / mobile / reduced-motion accessibility. Do not add the journal to the main navigation. The archive of shift notes may grow manually with new observations; no false background updates or dates.
 
-## Corrected impossible-threshold mark (visual acceptance pending)
+## Approved Impossible Threshold
 
-The user-supplied annotated reference distinguishes two essential geometry features:
+The approved canonical SVG is `app/assets/limen-impossible-threshold.svg`. Its right-hand jade wall ends in an upward triangular peak. The receding inner beam gradually blends into the pale foreground frame. These are separate shapes; do not move the peak onto the beam.
 
-1. **Green-arrow detail:** the right-hand jade wall/frame ends in an *upward triangular peak* at its top. That pointed silhouette must remain visible and must not become a peak on the diagonal beam.
-2. **Magenta-arrow detail:** the slanting receding inner frame gradually acquires light and softly blends tonally into the broad, pale foreground frame along its length. Avoid sharp high-contrast stripes, a flat uniformly grey beam, or changing the beam into an extra wall.
-3. **Unchanged internal corridor:** retain the original green-grey nested frame shadows, distant light opening, and stepped perspective floor tones; the new blending concerns the beam-to-foreground relationship, not flattening the entire portal.
+Keep the nested green-grey frame shadows, shaded inner portal, distant lit opening, and stepped floor. The four generated color variants retain the canonical geometry. Keep widely tracked LIMEN lettering.
 
-The candidate editable SVG is `app/assets/limen-impossible-threshold.svg`; compare at full size against the annotated uploaded reference before considering it approved. Any brand standard board must feature the same geometry, not invent a different peak in the miniatures. Keep widely tracked LIMEN lettering. Treat brand standards and artwork changes as requiring visual review.
+## Custodial environment
 
-## Custodial environment corrective directive
+`app/custodial/closet.html` uses the approved local photograph `app/assets/limen-custodial.png`. The accessible ajar-door link opens `shift-notes.html`. The Reception footer links to the corridor, and both custodial pages retain a visible Return to Reception link.
 
-The initial closet's illustrated, pseudo-3D CSS shelves and hinge animation were rejected as cheesy 1990s Flash-style presentation. Use the same understated, photorealistic institutional material language as the reception: worn painted walls, fluorescent light, utility signage, concrete/linoleum floor, real depth and an ajar service door. No cartoon props, playful animations, exaggerated portal effects or interface-like decorative furniture. `app/custodial/closet.html` now contains a more architectural SVG scene as a temporary, self-contained improvement, not a replacement for a final photorealistic asset. Door remains a real accessible link to `shift-notes.html`; the janitor's established prose voice and blog content are retained verbatim.
+The shift-notes page retains its eight manually written entries and paper-drift styling. The custodian is a third, unofficial voice, not a formal publication or source of scientific evidence. Keep the notes manual, private, and free of fabricated research outcomes or dated background updates.
