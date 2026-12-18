@@ -1,0 +1,2397 @@
+{
+  "browser": "Chrome for Testing 160.0.8195.19",
+  "os": "Linux x64",
+  "cases": 64,
+  "targetStatuses": [
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/research.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/experiments.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/calibration.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/archives.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/experiments/phonoma-lab.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/experiments/boundary-lab.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0001.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0002.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0003.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0004.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/reassurance/PR-0001.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0005.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0006.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0007.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/brand-standards.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/external-reference.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0010.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0009.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/custodial/closet.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/activity.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/index.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/observations/OBS-0008.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18773/LIMEN/custodial/shift-notes.html",
+      "status": 200
+    }
+  ],
+  "results": [
+    {
+      "route": "reception",
+      "viewport": "320x844",
+      "status": 200,
+      "documentWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "hero",
+        "rect": {
+          "x": 0,
+          "y": 180.171875,
+          "width": 320,
+          "height": 792.71875
+        },
+        "image": null,
+        "backgroundImage": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18773/LIMEN/assets/limen-reception.webp\")"
+      },
+      "imageCount": 4,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "reception-320x844.png"
+    },
+    {
+      "route": "reception",
+      "viewport": "390x844",
+      "status": 200,
+      "documentWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "hero",
+        "rect": {
+          "x": 0,
+          "y": 121,
+          "width": 390,
+          "height": 590
+        },
+        "image": null,
+        "backgroundImage": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18773/LIMEN/assets/limen-reception.webp\")"
+      },
+      "imageCount": 4,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "reception-390x844.png"
+    },
+    {
+      "route": "reception",
+      "viewport": "568x320",
+      "status": 200,
+      "documentWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "hero",
+        "rect": {
+          "x": 0,
+          "y": 121,
+          "width": 568,
+          "height": 590
+        },
+        "image": null,
+        "backgroundImage": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18773/LIMEN/assets/limen-reception.webp\")"
+      },
+      "imageCount": 4,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "reception-568x320.png"
+    },
+    {
+      "route": "reception",
+      "viewport": "768x1024",
+      "status": 200,
+      "documentWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "hero",
+        "rect": {
+          "x": 0,
+          "y": 121,
+          "width": 768,
+          "height": 740
+        },
+        "image": null,
+        "backgroundImage": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18773/LIMEN/assets/limen-reception.webp\")"
+      },
+      "imageCount": 4,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "reception-768x1024.png"
+    },
+    {
+      "route": "reception",
+      "viewport": "812x375",
+      "status": 200,
+      "documentWidth": 812,
+      "innerWidth": 812,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "hero",
+        "rect": {
+          "x": 0,
+          "y": 121,
+          "width": 812,
+          "height": 590
+        },
+        "image": null,
+        "backgroundImage": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18773/LIMEN/assets/limen-reception.webp\")"
+      },
+      "imageCount": 4,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "reception-812x375.png"
+    },
+    {
+      "route": "reception",
+      "viewport": "932x430",
+      "status": 200,
+      "documentWidth": 932,
+      "innerWidth": 932,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "hero",
+        "rect": {
+          "x": 0,
+          "y": 71,
+          "width": 932,
+          "height": 590
+        },
+        "image": null,
+        "backgroundImage": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18773/LIMEN/assets/limen-reception.webp\")"
+      },
+      "imageCount": 4,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "reception-932x430.png"
+    },
+    {
+      "route": "reception",
+      "viewport": "1024x768",
+      "status": 200,
+      "documentWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "hero",
+        "rect": {
+          "x": 0,
+          "y": 71,
+          "width": 1024,
+          "height": 652.796875
+        },
+        "image": null,
+        "backgroundImage": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18773/LIMEN/assets/limen-reception.webp\")"
+      },
+      "imageCount": 4,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "reception-1024x768.png"
+    },
+    {
+      "route": "reception",
+      "viewport": "1280x900",
+      "status": 200,
+      "documentWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "hero",
+        "rect": {
+          "x": 0,
+          "y": 63,
+          "width": 1280,
+          "height": 740
+        },
+        "image": null,
+        "backgroundImage": "linear-gradient(0deg, rgba(7, 16, 15, 0.7) 3%, rgba(7, 16, 15, 0.4) 45%, rgba(7, 16, 15, 0.18) 100%), url(\"http://127.0.0.1:18773/LIMEN/assets/limen-reception.webp\")"
+      },
+      "imageCount": 4,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "reception-1280x900.png"
+    },
+    {
+      "route": "research",
+      "viewport": "320x844",
+      "status": 200,
+      "documentWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 179.390625,
+          "width": 320,
+          "height": 440
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-research.webp",
+          "objectFit": "cover",
+          "objectPosition": "56% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 179.390625,
+            "width": 320,
+            "height": 440
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "research-320x844.png"
+    },
+    {
+      "route": "research",
+      "viewport": "390x844",
+      "status": 200,
+      "documentWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 125.390625,
+          "width": 390,
+          "height": 440
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-research.webp",
+          "objectFit": "cover",
+          "objectPosition": "56% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 125.390625,
+            "width": 390,
+            "height": 440
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "research-390x844.png"
+    },
+    {
+      "route": "research",
+      "viewport": "568x320",
+      "status": 200,
+      "documentWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 125.390625,
+          "width": 568,
+          "height": 249.59375
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-research.webp",
+          "objectFit": "cover",
+          "objectPosition": "55% 49%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 125.390625,
+            "width": 568,
+            "height": 249.59375
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "research-568x320.png"
+    },
+    {
+      "route": "research",
+      "viewport": "768x1024",
+      "status": 200,
+      "documentWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 768,
+          "height": 360
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-research.webp",
+          "objectFit": "cover",
+          "objectPosition": "54% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 768,
+            "height": 360
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "research-768x1024.png"
+    },
+    {
+      "route": "research",
+      "viewport": "812x375",
+      "status": 200,
+      "documentWidth": 812,
+      "innerWidth": 812,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 812,
+          "height": 292.5
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-research.webp",
+          "objectFit": "cover",
+          "objectPosition": "55% 49%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 812,
+            "height": 292.5
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "research-812x375.png"
+    },
+    {
+      "route": "research",
+      "viewport": "932x430",
+      "status": 200,
+      "documentWidth": 932,
+      "innerWidth": 932,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 932,
+          "height": 419.390625
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-research.webp",
+          "objectFit": "cover",
+          "objectPosition": "54% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 932,
+            "height": 419.390625
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "research-932x430.png"
+    },
+    {
+      "route": "research",
+      "viewport": "1024x768",
+      "status": 200,
+      "documentWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 1024,
+          "height": 460.796875
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-research.webp",
+          "objectFit": "cover",
+          "objectPosition": "54% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 1024,
+            "height": 460.796875
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "research-1024x768.png"
+    },
+    {
+      "route": "research",
+      "viewport": "1280x900",
+      "status": 200,
+      "documentWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 1280,
+          "height": 576
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-research.webp",
+          "objectFit": "cover",
+          "objectPosition": "55% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 1280,
+            "height": 576
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "research-1280x900.png"
+    },
+    {
+      "route": "experiments",
+      "viewport": "320x844",
+      "status": 200,
+      "documentWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 179.390625,
+          "width": 320,
+          "height": 440
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-experiments.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 179.390625,
+            "width": 320,
+            "height": 440
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "experiments-320x844.png"
+    },
+    {
+      "route": "experiments",
+      "viewport": "390x844",
+      "status": 200,
+      "documentWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 125.390625,
+          "width": 390,
+          "height": 440
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-experiments.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 125.390625,
+            "width": 390,
+            "height": 440
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "experiments-390x844.png"
+    },
+    {
+      "route": "experiments",
+      "viewport": "568x320",
+      "status": 200,
+      "documentWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 125.390625,
+          "width": 568,
+          "height": 293.484375
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-experiments.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 125.390625,
+            "width": 568,
+            "height": 293.484375
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "experiments-568x320.png"
+    },
+    {
+      "route": "experiments",
+      "viewport": "768x1024",
+      "status": 200,
+      "documentWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 768,
+          "height": 360
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-experiments.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 768,
+            "height": 360
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "experiments-768x1024.png"
+    },
+    {
+      "route": "experiments",
+      "viewport": "812x375",
+      "status": 200,
+      "documentWidth": 812,
+      "innerWidth": 812,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 812,
+          "height": 311.5625
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-experiments.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 812,
+            "height": 311.5625
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "experiments-812x375.png"
+    },
+    {
+      "route": "experiments",
+      "viewport": "932x430",
+      "status": 200,
+      "documentWidth": 932,
+      "innerWidth": 932,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 932,
+          "height": 419.390625
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-experiments.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 932,
+            "height": 419.390625
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "experiments-932x430.png"
+    },
+    {
+      "route": "experiments",
+      "viewport": "1024x768",
+      "status": 200,
+      "documentWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 1024,
+          "height": 460.796875
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-experiments.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 1024,
+            "height": 460.796875
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "experiments-1024x768.png"
+    },
+    {
+      "route": "experiments",
+      "viewport": "1280x900",
+      "status": 200,
+      "documentWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 1280,
+          "height": 576
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-experiments.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 1280,
+            "height": 576
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "experiments-1280x900.png"
+    },
+    {
+      "route": "calibration",
+      "viewport": "320x844",
+      "status": 200,
+      "documentWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 179.390625,
+          "width": 320,
+          "height": 440
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-calibration.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 54%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 179.390625,
+            "width": 320,
+            "height": 440
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "calibration-320x844.png"
+    },
+    {
+      "route": "calibration",
+      "viewport": "390x844",
+      "status": 200,
+      "documentWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 125.390625,
+          "width": 390,
+          "height": 440
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-calibration.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 54%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 125.390625,
+            "width": 390,
+            "height": 440
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "calibration-390x844.png"
+    },
+    {
+      "route": "calibration",
+      "viewport": "568x320",
+      "status": 200,
+      "documentWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 125.390625,
+          "width": 568,
+          "height": 249.59375
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-calibration.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 53%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 125.390625,
+            "width": 568,
+            "height": 249.59375
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "calibration-568x320.png"
+    },
+    {
+      "route": "calibration",
+      "viewport": "768x1024",
+      "status": 200,
+      "documentWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 768,
+          "height": 360
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-calibration.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 52%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 768,
+            "height": 360
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "calibration-768x1024.png"
+    },
+    {
+      "route": "calibration",
+      "viewport": "812x375",
+      "status": 200,
+      "documentWidth": 812,
+      "innerWidth": 812,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 812,
+          "height": 292.5
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-calibration.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 53%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 812,
+            "height": 292.5
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "calibration-812x375.png"
+    },
+    {
+      "route": "calibration",
+      "viewport": "932x430",
+      "status": 200,
+      "documentWidth": 932,
+      "innerWidth": 932,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 932,
+          "height": 419.390625
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-calibration.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 52%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 932,
+            "height": 419.390625
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "calibration-932x430.png"
+    },
+    {
+      "route": "calibration",
+      "viewport": "1024x768",
+      "status": 200,
+      "documentWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 1024,
+          "height": 460.796875
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-calibration.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 52%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 1024,
+            "height": 460.796875
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "calibration-1024x768.png"
+    },
+    {
+      "route": "calibration",
+      "viewport": "1280x900",
+      "status": 200,
+      "documentWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 1280,
+          "height": 576
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-calibration.webp",
+          "objectFit": "cover",
+          "objectPosition": "50% 52%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 1280,
+            "height": 576
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "calibration-1280x900.png"
+    },
+    {
+      "route": "archives",
+      "viewport": "320x844",
+      "status": 200,
+      "documentWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 179.390625,
+          "width": 320,
+          "height": 440
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-archives.webp",
+          "objectFit": "cover",
+          "objectPosition": "74% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 179.390625,
+            "width": 320,
+            "height": 440
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "archives-320x844.png"
+    },
+    {
+      "route": "archives",
+      "viewport": "390x844",
+      "status": 200,
+      "documentWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 179.390625,
+          "width": 390,
+          "height": 440
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-archives.webp",
+          "objectFit": "cover",
+          "objectPosition": "74% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 179.390625,
+            "width": 390,
+            "height": 440
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "archives-390x844.png"
+    },
+    {
+      "route": "archives",
+      "viewport": "568x320",
+      "status": 200,
+      "documentWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 125.390625,
+          "width": 568,
+          "height": 263.125
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-archives.webp",
+          "objectFit": "cover",
+          "objectPosition": "73% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 125.390625,
+            "width": 568,
+            "height": 263.125
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "archives-568x320.png"
+    },
+    {
+      "route": "archives",
+      "viewport": "768x1024",
+      "status": 200,
+      "documentWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 768,
+          "height": 360
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-archives.webp",
+          "objectFit": "cover",
+          "objectPosition": "73% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 768,
+            "height": 360
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "archives-768x1024.png"
+    },
+    {
+      "route": "archives",
+      "viewport": "812x375",
+      "status": 200,
+      "documentWidth": 812,
+      "innerWidth": 812,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 812,
+          "height": 292.5
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-archives.webp",
+          "objectFit": "cover",
+          "objectPosition": "73% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 812,
+            "height": 292.5
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "archives-812x375.png"
+    },
+    {
+      "route": "archives",
+      "viewport": "932x430",
+      "status": 200,
+      "documentWidth": 932,
+      "innerWidth": 932,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 932,
+          "height": 419.390625
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-archives.webp",
+          "objectFit": "cover",
+          "objectPosition": "73% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 932,
+            "height": 419.390625
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "archives-932x430.png"
+    },
+    {
+      "route": "archives",
+      "viewport": "1024x768",
+      "status": 200,
+      "documentWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 1024,
+          "height": 460.796875
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-archives.webp",
+          "objectFit": "cover",
+          "objectPosition": "73% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 1024,
+            "height": 460.796875
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "archives-1024x768.png"
+    },
+    {
+      "route": "archives",
+      "viewport": "1280x900",
+      "status": 200,
+      "documentWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "department-hero",
+        "rect": {
+          "x": 0,
+          "y": 89,
+          "width": 1280,
+          "height": 576
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-archives.webp",
+          "objectFit": "cover",
+          "objectPosition": "72% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 0,
+            "y": 89,
+            "width": 1280,
+            "height": 576
+          },
+          "naturalWidth": 2400,
+          "naturalHeight": 1350
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "archives-1280x900.png"
+    },
+    {
+      "route": "closet",
+      "viewport": "320x844",
+      "status": 200,
+      "documentWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "scene",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 844
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-custodial.png",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": -1032.96484375,
+            "y": -0.2421875,
+            "width": 1500.53125,
+            "height": 844.484375
+          },
+          "naturalWidth": 1672,
+          "naturalHeight": 941
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "closet-320x844.png"
+    },
+    {
+      "route": "closet",
+      "viewport": "390x844",
+      "status": 200,
+      "documentWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "scene",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-custodial.png",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": -971.71484375,
+            "y": -0.2421875,
+            "width": 1500.53125,
+            "height": 844.484375
+          },
+          "naturalWidth": 1672,
+          "naturalHeight": 941
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "closet-390x844.png"
+    },
+    {
+      "route": "closet",
+      "viewport": "568x320",
+      "status": 200,
+      "documentWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "scene",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 568,
+          "height": 320
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-custodial.png",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": -0.806640625,
+            "y": -0.103118896484375,
+            "width": 568.921875,
+            "height": 320.1875
+          },
+          "naturalWidth": 1672,
+          "naturalHeight": 941
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "closet-568x320.png"
+    },
+    {
+      "route": "closet",
+      "viewport": "768x1024",
+      "status": 200,
+      "documentWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "scene",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-custodial.png",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": -920.9921875,
+            "y": -0.3046875,
+            "width": 1820.5625,
+            "height": 1024.609375
+          },
+          "naturalWidth": 1672,
+          "naturalHeight": 941
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "closet-768x1024.png"
+    },
+    {
+      "route": "closet",
+      "viewport": "812x375",
+      "status": 200,
+      "documentWidth": 812,
+      "innerWidth": 812,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "scene",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 812,
+          "height": 375
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-custodial.png",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": -0.008758544921875,
+            "y": -41.2421875,
+            "width": 812,
+            "height": 456.984375
+          },
+          "naturalWidth": 1672,
+          "naturalHeight": 941
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "closet-812x375.png"
+    },
+    {
+      "route": "closet",
+      "viewport": "932x430",
+      "status": 200,
+      "documentWidth": 932,
+      "innerWidth": 932,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "scene",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 932,
+          "height": 430
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-custodial.png",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": -0.00250244140625,
+            "y": -47.7578125,
+            "width": 932,
+            "height": 524.515625
+          },
+          "naturalWidth": 1672,
+          "naturalHeight": 941
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "closet-932x430.png"
+    },
+    {
+      "route": "closet",
+      "viewport": "1024x768",
+      "status": 200,
+      "documentWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "scene",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-custodial.png",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": -186.0767822265625,
+            "y": -0.2265625,
+            "width": 1365.421875,
+            "height": 768.453125
+          },
+          "naturalWidth": 1672,
+          "naturalHeight": 941
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "closet-1024x768.png"
+    },
+    {
+      "route": "closet",
+      "viewport": "1280x900",
+      "status": 200,
+      "documentWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": {
+        "selector": "scene",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 900
+        },
+        "image": {
+          "src": "http://127.0.0.1:18773/LIMEN/assets/limen-custodial.png",
+          "objectFit": "fill",
+          "objectPosition": "50% 50%",
+          "visibility": "visible",
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": -160.046875,
+            "y": -0.2578125,
+            "width": 1600.09375,
+            "height": 900.515625
+          },
+          "naturalWidth": 1672,
+          "naturalHeight": 941
+        },
+        "backgroundImage": "none"
+      },
+      "imageCount": 1,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "closet-1280x900.png"
+    },
+    {
+      "route": "shift-notes",
+      "viewport": "320x844",
+      "status": 200,
+      "documentWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "shift-notes-320x844.png"
+    },
+    {
+      "route": "shift-notes",
+      "viewport": "390x844",
+      "status": 200,
+      "documentWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "shift-notes-390x844.png"
+    },
+    {
+      "route": "shift-notes",
+      "viewport": "568x320",
+      "status": 200,
+      "documentWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "shift-notes-568x320.png"
+    },
+    {
+      "route": "shift-notes",
+      "viewport": "768x1024",
+      "status": 200,
+      "documentWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "shift-notes-768x1024.png"
+    },
+    {
+      "route": "shift-notes",
+      "viewport": "812x375",
+      "status": 200,
+      "documentWidth": 812,
+      "innerWidth": 812,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "shift-notes-812x375.png"
+    },
+    {
+      "route": "shift-notes",
+      "viewport": "932x430",
+      "status": 200,
+      "documentWidth": 932,
+      "innerWidth": 932,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "shift-notes-932x430.png"
+    },
+    {
+      "route": "shift-notes",
+      "viewport": "1024x768",
+      "status": 200,
+      "documentWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "shift-notes-1024x768.png"
+    },
+    {
+      "route": "shift-notes",
+      "viewport": "1280x900",
+      "status": 200,
+      "documentWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "entryCount": 0,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "shift-notes-1280x900.png"
+    },
+    {
+      "route": "activity",
+      "viewport": "320x844",
+      "status": 200,
+      "documentWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "entryCount": 55,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "activity-320x844.png"
+    },
+    {
+      "route": "activity",
+      "viewport": "390x844",
+      "status": 200,
+      "documentWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "entryCount": 55,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "activity-390x844.png"
+    },
+    {
+      "route": "activity",
+      "viewport": "568x320",
+      "status": 200,
+      "documentWidth": 568,
+      "innerWidth": 568,
+      "overflow": false,
+      "entryCount": 55,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "activity-568x320.png"
+    },
+    {
+      "route": "activity",
+      "viewport": "768x1024",
+      "status": 200,
+      "documentWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "entryCount": 55,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "activity-768x1024.png"
+    },
+    {
+      "route": "activity",
+      "viewport": "812x375",
+      "status": 200,
+      "documentWidth": 812,
+      "innerWidth": 812,
+      "overflow": false,
+      "entryCount": 55,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "activity-812x375.png"
+    },
+    {
+      "route": "activity",
+      "viewport": "932x430",
+      "status": 200,
+      "documentWidth": 932,
+      "innerWidth": 932,
+      "overflow": false,
+      "entryCount": 55,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "activity-932x430.png"
+    },
+    {
+      "route": "activity",
+      "viewport": "1024x768",
+      "status": 200,
+      "documentWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "entryCount": 55,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "activity-1024x768.png"
+    },
+    {
+      "route": "activity",
+      "viewport": "1280x900",
+      "status": 200,
+      "documentWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "entryCount": 55,
+      "hero": null,
+      "imageCount": 0,
+      "imageFailures": [],
+      "brokenLinks": [],
+      "httpErrors": [],
+      "failedRequests": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "externalRequests": [],
+      "screenshot": "activity-1280x900.png"
+    }
+  ]
+}

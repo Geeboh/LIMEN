@@ -1,0 +1,5 @@
+command: python3 tools/build_activity.py
+cwd: /code/.omp/worktrees/LIMEN/LIMEN-RECON-20261215-01
+HEAD: 8881434af1582142baed6908f09738f596fa307e
+Built activity feed for HEAD 8881434af1582142baed6908f09738f596fa307e with 55 commits.
+exit: 0

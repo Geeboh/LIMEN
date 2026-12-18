@@ -82,7 +82,7 @@ The owner-approved 2026-12-13 brand board and supporting logo detail define the 
 
 Keep the right-hand wall's visible triangular peak, softly graded receding diagonal, shaded inner doorway, distant light opening, and tiered floor. Keep the peak on the wall, not on the beam.
 
-Use the shared `--brand-font`, `--brand-weight`, and `--brand-tracking` tokens from `app/assets/identity.css`. The canonical SVG also supplies the favicon for all 22 active app HTML pages.
+The canonical SVG also supplies the favicon for all active app HTML pages.
 
 
 ## Visual direction

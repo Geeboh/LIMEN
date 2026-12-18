@@ -42,6 +42,6 @@ Use `app/assets/identity.css` for the LIMEN wordmark font, weight and tracking. 
 
 The four existing 2400×1350 local department WebPs are used as both their page heroes and Reception tiles. Their responsive image crops live in shared `app/assets/scenes.css`. The shared navigation fade and reduced-motion fallback live in `app/assets/identity.css`.
 
-All 22 active HTML pages under `app/` use the canonical SVG favicon at `assets/limen-impossible-threshold.svg` or its relative equivalent.
+All active app HTML pages use the canonical SVG favicon at `assets/limen-impossible-threshold.svg` or its relative equivalent.
 
 The vector was visually compared with the approved references. It is not claimed to be a pixel-identical trace. Keep the reception artwork and its selectable signage unchanged.

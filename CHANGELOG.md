@@ -3,6 +3,22 @@
 This is the shared technical version history. Research Dispatches and Public Reassurance notices remain separate publications and link to their own records.
 
 ## [Unreleased]
+### LIMEN Research dispatch · OBS-0010 — The four doors now know when to glow!
+- Recorded 128 browser route×viewport×transport cases, contrast values of 11.39:1, 12.70:1, and 13.40:1, and large-text contrast of 4.23:1 against the 3:1 threshold.
+- The same-origin fade measured 180 ms; reduced-motion fallback was instant. Page-scale emulation does not verify 200% desktop browser zoom.
+- No participants, perceptual measurements, or new imagery. Existing artwork is pre-existing upstream material. Deployment remains pending.
+- The earlier 42-test run had one stale OBS-0008 Reception assertion failure; its validator run had two link failures. After the route, OBS-0010 link, and escaped-`href` fixes, the 19 December post-edit run passed validation, 44 tests, brand variants, JavaScript syntax, and `git diff --check`.
+- A 32-link OBS-0010 digest smoke resolved all local links. A separate file/HTTP smoke loaded 32/32 screenshot targets at 320×844 and 1280×900 without broken links, resource failures, errors, external requests, or overflow.
+- The earlier 320px digest render measured 392px document width because the plain-text Reception SHA-1 measured 374.25px in a 284px paragraph. Wrapping the hash in existing `<code>` styling fixed it. Post-fix Chromium passed file and local `/LIMEN/` at 320×844 and 1280×900: viewport-matched document width, all 35 local links resolved per load, no errors, external requests, or overflow. Actual 200% desktop zoom remains unverified.
+- The 16-case Activity Board matrix used a feed built at HEAD `8881434af1582142baed6908f09738f596fa307e` with 55 entries. e46 is major; 888 is scientific. Both list Research, Public Reassurance, then Janitor. See the [Activity Board screenshots](app/observations/evidence/OBS-0010/activity-current/).
+- Reception retains blob `32f9864db4070ed01cad648744d171482b2fc89a`. All four department WebPs are 2400×1350 and match their Reception tiles and page heroes.
+- Final responsive qualification on current source passed 64 route×viewport cases across eight routes and eight requested viewports at local `/LIMEN/`. All screenshots matched viewport dimensions; all 23 unique local targets returned HTTP 200, with no overflow, image, request, page, console, or external errors. The first failure was a harness-only SVG `href` serialization issue; corrected without source changes before all 64 passed. Results and logs are in `reports/observations/evidence/OBS-0010/final-responsive-20261219/`; screenshots are in `app/observations/evidence/OBS-0010/final-responsive-20261219/`.
+- Activity feed contained 55 entries; event-specific reaction evidence remains in OBS-0010. Real 200% desktop zoom, physical-device/screen-reader qualification, GitHub workflow, and deployment remain unverified.
+- No GitHub workflow success or deployment is recorded for HEAD `8881434af1582142baed6908f09738f596fa307e`.
+
+**Department of Public Reassurance:** Awaiting response.
+
+**Research dispatch:** [OBS-0010](reports/observations/OBS-0010.md) and [browser digest](app/observations/OBS-0010.html).
 
 ### LIMEN Research rollout correction (2026-12-15) — Reception routes restored
 - Added visible relative Return to Reception links to the custodial corridor and Shift Notes. The service-door route and eight notes remain intact.

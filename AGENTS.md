@@ -21,8 +21,12 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 4. Check JavaScript parse (`node --check`) where Node is installed; perform real browser tests and note if unavailable.
 5. LIMEN Research publishes independently authored, ecstatic and ethically rigorous `OBS-####` dispatches. The Department of Public Reassurance publishes its own later `PR-####` notices. These are distinct publication streams, NOT one author changing voice. The Changelog records exact changes and an attributed PR interjection only when PR actually publishes (otherwise `Awaiting Public Reassurance`). Preserve evidence and remove genre labels from headings.
 6. GitHub Pages must publish `app/` only, after repository-specific Pages configuration. Validate the built site at the deployed base path.
-7. The Activity Board is a deterministic snapshot generated during the Pages build from commits reachable at that build's `HEAD`. The generated feed is not committed. It records repository history, not research results or deployment status.
-8. Preserve the canonical artwork and signage. Do not modify images or the user's approved text without asking unless directly requested.
+7. `app/activity.html` is the static Activity Board. The Pages workflow builds its ignored feed with `tools/build_activity.py`; feed-generation failure must not block Pages deployment.
+8. The feed contains one deterministic entry for each commit reachable from the build `HEAD`. Merge changes use the first-parent diff. The feed has no timestamps and records repository history, not research outcomes or deployment status.
+9. Classification uses changed paths and commit text. Paired `LIMEN-Classification` and `LIMEN-Classification-Reason` trailers may request an override. Scientific paths or uncertain scientific content retain all three voices even when a trailer changes the category.
+10. Show Research before Public Reassurance, with Janitor last when selected. Link only existing OBS and PR records. The generator reads Git metadata, not file contents; never copy personal Shift Notes into the feed.
+11. Preserve the canonical artwork and signage. Do not modify images or the user's approved text without asking unless directly requested.
+- Treat any local integration candidate as unreleased until current source checks and an actual Pages workflow deployment are verified. Earlier `main` deployment evidence does not verify a local candidate.
 
 ## Public-facing reality boundary
 

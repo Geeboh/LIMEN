@@ -53,6 +53,33 @@ REACTIONS = {
         "janitor": "Small wording change at {scope}. The route remains a separate maintenance matter.",
     },
 }
+ART_BUNDLE_PATHS = frozenset({
+    "app/assets/limen-reception.webp",
+    "app/assets/limen-research.webp",
+    "app/assets/limen-experiments.webp",
+    "app/assets/limen-calibration.webp",
+    "app/assets/limen-archives.webp",
+})
+DEPARTMENT_LAUNCH_PATHS = frozenset({
+    "app/index.html",
+    "app/research.html",
+    "app/experiments.html",
+    "app/calibration.html",
+    "app/archives.html",
+})
+EVENT_REACTIONS = {
+    (ART_BUNDLE_PATHS, "major", ("research", "reassurance", "janitor")): {
+        "research": "Four department photographs and Reception's embedded threshold insignia arrive together! Oh, imagine the floor space those pictured rooms might need! We are bursting to explore the images with consent and controls; no room dimensions or visitor outcomes were measured.",
+        "reassurance": "Our office records four department photographs and the Reception image with its embedded threshold insignia. These files do not document new physical rooms or establish a visitor response.",
+        "janitor": "Four department pictures and the Reception picture with its mark. Pictures need no keys; the real B-00 corridor has its own Return-to-Reception route.",
+    },
+    (DEPARTMENT_LAUNCH_PATHS, "scientific", ("research", "reassurance", "janitor")): {
+        "research": "Four department pages now link from Reception! Oh, what a thrilling set of new doors! We are eager to explore the pages with consent and controls; these route changes record no measured visitor responses or research results.",
+        "reassurance": "Our office records Reception links to four image-backed pages. Page links are not physical access or visitor evidence.",
+        "janitor": "A picture door is no exit. Keep B-00 clear, and use the actual return link.",
+    },
+}
+
 
 
 def git(repo, *args):
@@ -60,6 +87,8 @@ def git(repo, *args):
 
 
 def scientific_path(path):
+    if path == "app/assets/limen-calibration.webp":
+        return False
     if path.startswith(SCIENCE_PREFIXES) or path in SCIENCE_PATHS or path in SCIENCE_DOCS:
         return True
     if path.startswith("app/") and re.search(r"calibrat", path, re.I):
@@ -77,6 +106,8 @@ def classify(subject, message, paths):
     scientific = any(scientific_path(path) for path in paths)
     if scientific:
         return "scientific", "SCI-PATH", ("research", "reassurance", "janitor")
+    if ART_BUNDLE_PATHS.issubset(paths):
+        return "major", "MAJOR-CHANGE", ("research", "reassurance", "janitor")
     if SCIENTIFIC_WORDS.search(text):
         return "scientific", "SCI-UNCERTAIN", ("research", "reassurance", "janitor")
     janitor_impact = bool(
@@ -227,6 +258,12 @@ def snapshot(repo):
             rule_ids = [rule_id]
             override_record = None
         scope = scope_label(subject, paths)
+        changed_path_set = frozenset(paths)
+        event_reactions = next((
+            reactions
+            for (required_paths, event_category, event_voices), reactions in EVENT_REACTIONS.items()
+            if required_paths <= changed_path_set and category == event_category and voices == event_voices
+        ), None)
         ids = sorted({match.upper() for match in RECORD_ID.findall(subject + "\n" + message + "\n" + "\n".join(paths)) if match.upper() in existing})
         links = [
             {"id": record_id, "href": f"observations/{record_id}.html" if record_id.startswith("OBS-") else f"reassurance/{record_id}.html"}
@@ -240,7 +277,7 @@ def snapshot(repo):
             "paths": paths,
             "classification": category,
             "ruleIds": rule_ids,
-            "reactions": [{"voice": voice, "text": reaction(voice, category, scope)} for voice in voices],
+            "reactions": [{"voice": voice, "text": event_reactions[voice] if event_reactions else reaction(voice, category, scope)} for voice in voices],
             "records": links,
             "classificationOverride": override_record,
         })

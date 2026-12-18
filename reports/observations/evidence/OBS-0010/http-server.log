@@ -1457,3 +1457,5 @@ Serving HTTP on 127.0.0.1 port 18766 (http://127.0.0.1:18766/) ...
 127.0.0.1 - - [18/Dec/2026 23:08:03] "GET /LIMEN/assets/limen-archives.webp HTTP/1.1" 200 -
 127.0.0.1 - - [18/Dec/2026 23:08:03] "GET /LIMEN/research.html HTTP/1.1" 200 -
 reduced-motion same-origin click test complete; owned port 18766 server stopped.
+
+fresh follow-up matrix complete; owned server stopped.

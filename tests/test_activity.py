@@ -94,6 +94,9 @@ class ActivitySnapshotTests(unittest.TestCase):
             {"id": "OBS-0001", "href": "observations/OBS-0001.html"},
             {"id": "PR-0001", "href": "reassurance/PR-0001.html"},
         ])
+        unlinked = self.commit("Mention OBS-0002 and PR-0002 without records", {"app/index.html": "unpublished references"})
+        entry = next(item for item in self.entries() if item["sha"] == unlinked)
+        self.assertEqual(entry["records"], [])
 
     def test_reactions_are_departmental_and_consequence_specific(self):
         shas = {
@@ -134,6 +137,65 @@ class ActivitySnapshotTests(unittest.TestCase):
                     self.assertTrue(any(cue in text for cue in ("neither", "not a resolution", "none is verified")))
                 else:
                     self.assertIn("egress", text)
+
+    def test_art_bundle_and_department_launch_reactions(self):
+        art_files = (
+            "app/assets/limen-reception.webp",
+            "app/assets/limen-research.webp",
+            "app/assets/limen-experiments.webp",
+            "app/assets/limen-calibration.webp",
+            "app/assets/limen-archives.webp",
+        )
+        launch_files = (
+            "app/index.html",
+            "app/research.html",
+            "app/experiments.html",
+            "app/calibration.html",
+            "app/archives.html",
+        )
+        art_sha = self.commit(
+            "art(limen): add four department scenes and replace the Reception pyramid",
+            {path: "image" for path in art_files},
+            body="Experiment and evidence review for this image-only bundle.",
+        )
+        art_extra_changes = {path: "retouched image" for path in art_files}
+        art_extra_changes["docs/changelog.md"] = "note"
+        art_variant_sha = self.commit(
+            "Refresh Reception photographs",
+            art_extra_changes,
+            body="An experiment in evidence cataloguing for image files.",
+        )
+        launch_changes = {path: "page" for path in launch_files}
+        launch_changes["docs/integration-note.txt"] = "context"
+        launch_sha = self.commit("Open the four department pages", launch_changes)
+        reception_sha = self.commit("Update Reception image", {"app/assets/limen-reception.webp": "updated"})
+        entries = {entry["sha"]: entry for entry in self.entries()}
+
+        art = entries[art_sha]
+        self.assertEqual((art["classification"], art["ruleIds"]), ("major", ["MAJOR-CHANGE"]))
+        self.assertEqual(set(art["paths"]), set(art_files))
+        self.assertEqual([(item["voice"], item["text"]) for item in art["reactions"]], [
+            ("research", "Four department photographs and Reception's embedded threshold insignia arrive together! Oh, imagine the floor space those pictured rooms might need! We are bursting to explore the images with consent and controls; no room dimensions or visitor outcomes were measured."),
+            ("reassurance", "Our office records four department photographs and the Reception image with its embedded threshold insignia. These files do not document new physical rooms or establish a visitor response."),
+            ("janitor", "Four department pictures and the Reception picture with its mark. Pictures need no keys; the real B-00 corridor has its own Return-to-Reception route."),
+        ])
+        art_variant = entries[art_variant_sha]
+        self.assertEqual((art_variant["classification"], art_variant["ruleIds"]), ("major", ["MAJOR-CHANGE"]))
+        self.assertEqual(set(art_variant["paths"]), set(art_files) | {"docs/changelog.md"})
+        self.assertEqual(art_variant["reactions"], art["reactions"])
+
+        launch = entries[launch_sha]
+        self.assertEqual((launch["classification"], launch["ruleIds"]), ("scientific", ["SCI-PATH"]))
+        self.assertEqual(set(launch["paths"]), set(launch_files) | {"docs/integration-note.txt"})
+        self.assertEqual([(item["voice"], item["text"]) for item in launch["reactions"]], [
+            ("research", "Four department pages now link from Reception! Oh, what a thrilling set of new doors! We are eager to explore the pages with consent and controls; these route changes record no measured visitor responses or research results."),
+            ("reassurance", "Our office records Reception links to four image-backed pages. Page links are not physical access or visitor evidence."),
+            ("janitor", "A picture door is no exit. Keep B-00 clear, and use the actual return link."),
+        ])
+
+        reception = entries[reception_sha]
+        self.assertEqual((reception["classification"], reception["ruleIds"]), ("moderate", ["MOD-CHANGE"]))
+        self.assertEqual([item["voice"] for item in reception["reactions"]], ["research", "reassurance"])
 
     def test_atlas_seed_and_formal_records_are_scientific(self):
         paths = (
@@ -356,8 +418,8 @@ class ActivityPageTests(unittest.TestCase):
         page = (app / "activity.html").read_text(encoding="utf-8")
         board = LocalAttributeCollector()
         board.feed(page)
-        self.assertIn("assets/activity.css", board.values)
         self.assertIn("assets/activity.js", board.values)
+        self.assertIn("external-reference.html", board.values)
         for value in board.values:
             path = urlsplit(value).path
             if not path:
