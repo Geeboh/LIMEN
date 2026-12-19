@@ -2,10 +2,10 @@
 
 - As of: **2026-12-20**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
-- Current work: **Research release `af999cf87af14f15a7f0a4eb89c5b2b05d6b5a39` is deployed to GitHub Pages after PR #2 merged source commit `ab470ac64e81ecc5c585b415611f8f3b7fb89b45`. The retained local branch `integration/limen-postdeploy-records` is at the deployed tree. Only post-deployment status notes, the staged/unstaged HTTP log, `.runtime/`, unselected screenshot variants, and worktree registration remain uncommitted.**
-- Repository: **`origin/main` is `af999cf87af14f15a7f0a4eb89c5b2b05d6b5a39`. PR #2 merged to `main`; Validate run `50395264017` and Pages run `50395264153` succeeded. The live site is https://geeboh.github.io/LIMEN/. Initial HTTPS push failed for missing `workflow` scope; authorized device authentication then succeeded.**
-- Programme phase: **Live smoke passed 18 route loads across 9 routes, with 410 local links, a 55-entry Activity feed and five decoded WebPs. Physical-device, screen-reader, and actual 200% desktop-zoom checks remain unverified.**
-- Follow-up source work removes public release/process jargon, bounds Activity Board output to titles, reactions and local records, and completes Reception department-card navigation and hover treatment. These changes are locally qualified but not yet committed or published; the already deployed `af999cf` release remains the hosted baseline.
+- Current work: **PR #3 reconciled the bounded Activity Board, in-character copy and Reception card corrections into `main` at `9e1844378b877645638a5c59305c92f15db8a290`; hosted verification passed.**
+- Repository: **`origin/main` is `9e1844378b877645638a5c59305c92f15db8a290`. PR #3 merged; integrity run `50554402898` and Pages run `50554402904` succeeded. Live site: https://geeboh.github.io/LIMEN/.**
+- Programme phase: **Live smoke returned HTTP 200 for 14 HTML pages and four assets; 13 in-character pages contain no Evidence Docket or GitHub workflow references. The deployed 58-entry feed contains only titles, reactions and local records. Physical-device, screen-reader, real-pointer zoom, and actual 200% desktop-zoom checks remain unverified.**
+- Follow-up correction is published. Approved Reception artwork is unchanged; automated tests verify its existing blob.
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; Research and Public Reassurance remain independent publishers**
 
 ## Verified within this package
@@ -39,6 +39,6 @@
 
 ## Immediately next
 
-- Publish the locally qualified Activity Board, in-character copy and Reception interaction corrections through the existing integration worktree. Verify the resulting Pages deployment and hosted routes before reporting release completion.
-- Preserve the canonical checkout's dirty work, linked integration worktree, its uncommitted evidence, and `/tmp/limen-recovery-XSU9OW`; do not synchronize or retire while preservation is unresolved.
-- **Management status:** OBS-0008 and OBS-0009 remain published and await independent Public Reassurance. PR #2 deployed the integrated release to `main` at `af999cf87af14f15a7f0a4eb89c5b2b05d6b5a39`; Validate run `50395264017` and Pages run `50395264153` passed. Actual 200% desktop zoom, physical-device checks, and screen-reader checks remain unverified.
+- PR #3 merged and Pages deployment verified at `9e1844378b877645638a5c59305c92f15db8a290`. Remaining work is safe workspace retirement, not product integration.
+- Retain the linked integration worktree, its uncommitted evidence and registration, and `/tmp/limen-recovery-XSU9OW`: the canonical checkout remains dirty, and `omp worktree list` reported no agent-managed entries. Do not synchronize or retire without recoverability and supported-workflow confirmation.
+- **Management status:** OBS-0008 and OBS-0009 remain published and await independent Public Reassurance. PR #3 corrected the deployed site. Perceptual results, physical-device checks, assistive-technology checks, and actual 200% browser zoom remain unverified.
