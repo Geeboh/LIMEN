@@ -3,7 +3,7 @@
 - As of: **2026-12-20**
 - Department: **LIMEN — Department of Perceptual Discrepancies**
 - Current work: **PR #3 reconciled the bounded Activity Board, in-character copy and Reception card corrections into `main` at `9e1844378b877645638a5c59305c92f15db8a290`; hosted verification passed.**
-- Repository: **`origin/main` is `9e1844378b877645638a5c59305c92f15db8a290`. PR #3 merged; integrity run `50554402898` and Pages run `50554402904` succeeded. Live site: https://geeboh.github.io/LIMEN/.**
+- Product source release: **PR #3 reached `main` at `9e1844378b877645638a5c59305c92f15db8a290`; documentation-only PR #4 added the deployment record at `d6db2cfc3ab7ecde7929fd1213cd5fc448c8b5aa`. Pages run `50554918803` succeeded.**
 - Programme phase: **Live smoke returned HTTP 200 for 14 HTML pages and four assets; 13 in-character pages contain no Evidence Docket or GitHub workflow references. The deployed 58-entry feed contains only titles, reactions and local records. Physical-device, screen-reader, real-pointer zoom, and actual 200% desktop-zoom checks remain unverified.**
 - Follow-up correction is published. Approved Reception artwork is unchanged; automated tests verify its existing blob.
 - Architecture decision: **HTML-first, offline-first, shared identity and report styles; Research and Public Reassurance remain independent publishers**
