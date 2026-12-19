@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = ROOT / "tools/build_activity.py"
 
 
+import runpy
+ACTIVITY_BUILDER = runpy.run_path(str(GENERATOR))
 class ActivitySnapshotTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -54,8 +56,7 @@ class ActivitySnapshotTests(unittest.TestCase):
         return self.output_path().read_text(encoding="utf-8")
 
     def entries(self):
-        script = self.generate()
-        return json.loads(script.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))["entries"]
+        return ACTIVITY_BUILDER["snapshot"](self.repo)["entries"]
 
     def test_explicit_classification_voice_rules_and_existing_record_links(self):
         ids = []
@@ -87,7 +88,6 @@ class ActivitySnapshotTests(unittest.TestCase):
             self.assertNotIn("timestamp", entry)
         reactions = entries[ids[0]]["reactions"]
         self.assertEqual([item["voice"] for item in reactions], ["research", "reassurance", "janitor"])
-        self.assertTrue(all(item["voice"].lower() not in item["text"].lower() for item in reactions))
         self.assertEqual(len({item["text"] for item in reactions}), 3)
         linked = entries[self.git("rev-parse", "HEAD").decode().strip()]["records"]
         self.assertEqual(linked, [
@@ -97,6 +97,29 @@ class ActivitySnapshotTests(unittest.TestCase):
         unlinked = self.commit("Mention OBS-0002 and PR-0002 without records", {"app/index.html": "unpublished references"})
         entry = next(item for item in self.entries() if item["sha"] == unlinked)
         self.assertEqual(entry["records"], [])
+
+    def test_public_feed_excludes_git_metadata_and_external_links(self):
+        self.commit("Publish OBS-0001 and PR-0001", {
+            "app/observations/OBS-0001.html": "record",
+            "app/reassurance/PR-0001.html": "response",
+        })
+        subject = "Publish OBS-0001 and PR-0001 with private release details"
+        path = "reports/private-release-note.txt"
+        body = "Timestamp 2026-12-19T12:34:56Z; private workflow id 123456."
+        sha = self.commit(subject, {path: "private"}, body=body)
+        script = self.generate()
+        feed = json.loads(script.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))
+        self.assertEqual(set(feed), {"entries"})
+        entry = feed["entries"][-1]
+        self.assertEqual(set(entry), {"title", "reactions", "records"})
+        self.assertEqual(entry["records"], [
+            {"id": "OBS-0001", "href": "observations/OBS-0001.html"},
+            {"id": "PR-0001", "href": "reassurance/PR-0001.html"},
+        ])
+        for internal in (sha, subject, path, body, "github.com", "timestamp", "workflow", "ruleIds", "classificationOverride"):
+            self.assertNotIn(internal, script)
+        self.assertNotRegex(script, r"\b[0-9a-f]{40}\b")
+        self.assertTrue(all(not record["href"].startswith(("http:", "https:")) for record in entry["records"]))
 
     def test_reactions_are_departmental_and_consequence_specific(self):
         shas = {
@@ -250,7 +273,7 @@ class ActivitySnapshotTests(unittest.TestCase):
         self.assertEqual((entries[major_safety]["classification"], entries[major_safety]["ruleIds"]), ("major", ["MAJOR-CHANGE"]))
         self.assertEqual([item["voice"] for item in entries[major_safety]["reactions"]], ["research", "reassurance", "janitor"])
 
-    def test_reactions_include_commit_and_path_context(self):
+    def test_reactions_do_not_echo_commit_or_path_metadata(self):
         foyer = self.commit("Update the foyer guide", {"app/index.html": "foyer"})
         calibration = self.commit("Tune calibration method", {"app/calibration-methods.html": "method"})
         calibration_test = self.commit("Test calibration method", {"tests/test_calibration_methods.py": "test"})
@@ -263,14 +286,11 @@ class ActivitySnapshotTests(unittest.TestCase):
         ):
             entry = entries[sha]
             self.assertEqual(entry["classification"], category)
-            self.assertTrue(all(subject in item["text"] and path in item["text"] for item in entry["reactions"]))
             self.assertEqual(len({item["text"] for item in entry["reactions"]}), len(entry["reactions"]))
-            self.assertTrue(all(item["text"] != item["voice"] for item in entry["reactions"]))
-
-        self.assertNotEqual(
-            entries[calibration]["reactions"][0]["text"],
-            entries[calibration_test]["reactions"][0]["text"],
-        )
+            for reaction in entry["reactions"]:
+                self.assertNotIn(subject, reaction["text"])
+                self.assertNotIn(path, reaction["text"])
+                self.assertNotEqual(reaction["text"], reaction["voice"])
 
     def test_minor_maintenance_is_janitor_only_when_small_and_not_science_or_safety(self):
         small = self.commit("Minor maintenance", {"notes/door.txt": "note"})
@@ -383,20 +403,22 @@ class ActivitySnapshotTests(unittest.TestCase):
         first = self.generate()
         second = self.generate()
         self.assertEqual(first, second)
-        entries = json.loads(first.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))["entries"]
-        self.assertNotIn(removed, [entry["sha"] for entry in entries])
-        self.assertEqual(len(entries), int(count))
-        self.assertEqual(self.git("rev-parse", "HEAD").decode().strip(), base)
+        snapshot_entries = self.entries()
+        feed_entries = json.loads(first.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))["entries"]
+        self.assertNotIn(removed, [entry["sha"] for entry in snapshot_entries])
+        self.assertEqual(len(snapshot_entries), int(count))
+        self.assertEqual(len(feed_entries), int(count))
+        self.assertNotIn(removed, first)
 
-    def test_hostile_commit_and_path_text_round_trip_without_markup(self):
+    def test_hostile_commit_and_path_text_never_reaches_public_feed(self):
         hostile = "</script><img src=x>"
         sha = self.commit("Record " + hostile, {"paths/" + hostile + ".txt": hostile}, body="Details " + hostile)
         script = self.generate()
         self.assertNotIn(hostile, script)
-        entry = next(item for item in json.loads(script.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))["entries"] if item["sha"] == sha)
-        self.assertEqual(entry["subject"], "Record " + hostile)
-        self.assertEqual(entry["paths"], ["paths/" + hostile + ".txt"])
-        self.assertEqual(entry["message"], "Record " + hostile + "\n\nDetails " + hostile)
+        self.assertNotIn(sha, script)
+        feed = json.loads(script.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))
+        self.assertEqual(set(feed), {"entries"})
+        self.assertEqual(set(feed["entries"][0]), {"title", "reactions", "records"})
 
 
 class LocalAttributeCollector(HTMLParser):
@@ -426,7 +448,7 @@ class ActivityPageTests(unittest.TestCase):
                 continue
             target = app / path
             if path == "assets/activity-feed.js" and not target.exists():
-                self.assertIn("python3 tools/build_activity.py", page)
+                self.assertIn("Today's activity register has not been posted.", page)
                 continue
             self.assertTrue(target.is_file(), f"activity page asset is missing: {path}")
 

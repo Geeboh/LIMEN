@@ -66,8 +66,9 @@ class DepartmentPageTests(unittest.TestCase):
         self.assertIn('href="../index.html#reception">← RETURN TO RECEPTION', notes)
         self.assertIn("paper towels are finally arriving on Thursdays", notes)
 
-    def test_tiles_have_visible_department_labels_and_matching_destinations(self):
+    def test_department_tiles_are_full_card_links_with_accessible_states(self):
         reception = (ROOT / "app/index.html").read_text(encoding="utf-8")
+        styles = (ROOT / "app/assets/reception.css").read_text(encoding="utf-8")
         for department, (page_name, expected_src) in DEPARTMENTS.items():
             tile = re.search(
                 rf'<article class="card department-card" data-department="{department}">(.*?)</article>',
@@ -76,13 +77,22 @@ class DepartmentPageTests(unittest.TestCase):
             )
             self.assertIsNotNone(tile, department)
             link_label = {
-                "research": "Enter Research",
-                "experiments": "Enter Experiments",
-                "calibration": "Calibration status",
-                "archives": "Open the archives",
+                "research": "Research",
+                "experiments": "Experiments",
+                "calibration": "Calibration",
+                "archives": "Archives",
             }[department]
             self.assertRegex(tile.group(1), rf'<a href="{re.escape(page_name)}">{re.escape(link_label)}</a>')
             self.assertIn(expected_src, tile.group(1))
+        self.assertIn(".department-card > a { position: absolute; z-index: 3; inset: 0;", styles)
+        self.assertIn("opacity: 0;", styles)
+        self.assertIn(".department-card:hover > a", styles)
+        self.assertIn(".department-card > a:focus-visible", styles)
+        self.assertIn(".department-card > a:active", styles)
+        self.assertIn("color: #fff;", styles)
+        self.assertIn("background: transparent;", styles)
+        self.assertIn("text-shadow: 0 2px 12px #000;", styles)
+        self.assertIn("transition: none;", styles)
 
     def test_department_focus_and_portrait_landscape_focal_points(self):
         styles = (ROOT / "app/assets/scenes.css").read_text(encoding="utf-8")
@@ -94,8 +104,8 @@ class DepartmentPageTests(unittest.TestCase):
         self.assertNotIn("@view-transition", styles)
         self.assertNotIn("::view-transition-old(root)", styles)
         reception_styles = (ROOT / "app/assets/reception.css").read_text(encoding="utf-8")
-        self.assertIn(".department-card a:focus-visible", reception_styles)
-        self.assertIn("min-height: 52px", reception_styles)
+        self.assertIn(".department-card > a:focus-visible", reception_styles)
+        self.assertIn("inset: 0", reception_styles)
         self.assertIn("prefers-reduced-motion: no-preference", reception_styles)
         self.assertIn("@media (max-width: 620px)", styles)
         self.assertIn("@media (max-width: 900px) and (orientation: landscape)", styles)

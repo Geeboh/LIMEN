@@ -3,6 +3,12 @@
 This is the shared technical version history. Research Dispatches and Public Reassurance notices remain separate publications and link to their own records.
 
 ## [Unreleased]
+
+### Reception and Activity Board correction (2026-12-20)
+- Removed Evidence Docket and GitHub workflow details from in-character pages; External Reference / 00 remains the sole public technical reference.
+- The Activity Board now displays bounded titles, department-specific reactions, and existing local OBS/PR links instead of commit metadata, file paths, or external workflow URLs.
+- Department tiles use full-area links with centered department names; the Reception title overlay no longer obscures the approved photograph. The artwork itself is unchanged.
+- Local validation passed with 0 problems, all 46 unit tests passed, JavaScript syntax checks and `git diff --check` passed. Publication of this follow-up remains pending.
 ### LIMEN Research dispatch · OBS-0010 — The four doors now know when to glow!
 - Recorded 128 browser route×viewport×transport cases, contrast values of 11.39:1, 12.70:1, and 13.40:1, and large-text contrast of 4.23:1 against the 3:1 threshold.
 - The same-origin fade measured 180 ms; reduced-motion fallback was instant. Page-scale emulation does not verify 200% desktop browser zoom.
@@ -13,8 +19,9 @@ This is the shared technical version history. Research Dispatches and Public Rea
 - The 16-case Activity Board matrix used a feed built at HEAD `8881434af1582142baed6908f09738f596fa307e` with 55 entries. e46 is major; 888 is scientific. Both list Research, Public Reassurance, then Janitor. See the [Activity Board screenshots](app/observations/evidence/OBS-0010/activity-current/).
 - Reception retains blob `32f9864db4070ed01cad648744d171482b2fc89a`. All four department WebPs are 2400×1350 and match their Reception tiles and page heroes.
 - Final responsive qualification on current source passed 64 route×viewport cases across eight routes and eight requested viewports at local `/LIMEN/`. All screenshots matched viewport dimensions; all 23 unique local targets returned HTTP 200, with no overflow, image, request, page, console, or external errors. The first failure was a harness-only SVG `href` serialization issue; corrected without source changes before all 64 passed. Results and logs are in `reports/observations/evidence/OBS-0010/final-responsive-20261219/`; screenshots are in `app/observations/evidence/OBS-0010/final-responsive-20261219/`.
-- Activity feed contained 55 entries; event-specific reaction evidence remains in OBS-0010. Real 200% desktop zoom, physical-device/screen-reader qualification, GitHub workflow, and deployment remain unverified.
-- No GitHub workflow success or deployment is recorded for HEAD `8881434af1582142baed6908f09738f596fa307e`.
+- The deployed main commit is `af999cf87af14f15a7f0a4eb89c5b2b05d6b5a39`, merged from PR [#2](https://github.com/Geeboh/LIMEN/pull/2) whose source head was `ab470ac64e81ecc5c585b415611f8f3b7fb89b45`. Validate run [50395264017](https://github.com/Geeboh/LIMEN/actions/runs/50395264017) and Pages run [50395264153](https://github.com/Geeboh/LIMEN/actions/runs/50395264153) succeeded; the live URL is [https://geeboh.github.io/LIMEN/](https://geeboh.github.io/LIMEN/).
+- Hosted Chromium smoke passed 18 route loads across nine routes and two viewport sizes. All 410 local links resolved; five WebPs loaded and decoded; the Reception blob remained `32f9864db4070ed01cad648744d171482b2fc89a`. The deployed Activity feed has 55 entries; `af999` uses Research, Public Reassurance, then Janitor. The feed-generation workflow step completed and built all entries.
+- The initial HTTPS push was rejected because the OAuth credential lacked `workflow` scope. Authorized device authentication then succeeded. Public Reassurance remains awaiting response. File-only view-transition opt-in messages were recorded as notes; hosted routes had no page or console errors. Physical-device, screen-reader, and actual 200% desktop-zoom checks remain unverified.
 
 **Department of Public Reassurance:** Awaiting response.
 
