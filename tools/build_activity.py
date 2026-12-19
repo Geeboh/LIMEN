@@ -29,29 +29,43 @@ SCIENTIFIC_WORDS = re.compile(r"\b(research|science|scientific|experiment|stimul
 REACTIONS = {
     "scientific": {
         "research": "A new question at {scope}! We are delighted to investigate, with consent and evidence before any claim.",
-        "reassurance": "Our office appreciates the question about {scope}. This file record establishes neither changed perception nor a result.",
-        "janitor": "Files changed at {scope}. No egress inspection is recorded.",
+        "reassurance": "Our office appreciates this addition to {scope}. This notice establishes neither changed perception nor a research result.",
+        "janitor": "A new notice at {scope}. No egress inspection is recorded.",
     },
     "safety": {
-        "research": "A safety question at {scope}! We are eager to examine the evidence, but a commit cannot resolve it.",
-        "reassurance": "We appreciate your interest in {scope}; our office records a safety-related change, not a resolution.",
-        "janitor": "Safety-related file change at {scope}. No egress inspection or maintenance clearance is recorded.",
+        "research": "A safety question at {scope}! We are eager to examine the evidence, but this notice cannot resolve it.",
+        "reassurance": "Our office records a safety concern at {scope}, not a resolution.",
+        "janitor": "A safety notice at {scope}. No egress inspection or maintenance clearance is recorded.",
     },
     "major": {
-        "research": "A broad change involving {scope}! We are excited to trace its implications, not declare an outcome.",
-        "reassurance": "Our office acknowledges broad change involving {scope}. We would welcome a visitor outcome, but none is verified here.",
-        "janitor": "Broad file changes include {scope}. Egress and service conditions remain uninspected in this record.",
+        "research": "A broad change reaches {scope}! We are excited to trace possible implications, not declare an outcome.",
+        "reassurance": "Our office records a broad change at {scope}. We would welcome a visitor outcome, but none is verified here.",
+        "janitor": "A broad change reaches {scope}. Egress and service conditions remain uninspected in this record.",
     },
     "moderate": {
-        "research": "A change at {scope}! We are curious what it may affect; this commit supplies no experimental result.",
-        "reassurance": "Thank you for your attention to {scope}; our office records an implementation change, not a visitor outcome.",
-        "janitor": "Maintenance has a file entry for {scope}. No corridor or service is certified clear.",
+        "research": "A change at {scope}! We are curious what it may affect; this notice supplies no experimental result.",
+        "reassurance": "Our office records a routine update at {scope}, not a visitor outcome.",
+        "janitor": "The maintenance register notes {scope}. No corridor or service is certified clear.",
     },
     "housekeeping": {
-        "research": "A small wording change at {scope}! We are glad to clarify the record, not claim a new finding.",
-        "reassurance": "Kindly note the wording change at {scope}. The record alone establishes no method or visitor outcome.",
-        "janitor": "Small wording change at {scope}. The route remains a separate maintenance matter.",
+        "research": "A small wording change at {scope}! We are glad to clarify the record, not claim a finding.",
+        "reassurance": "Our office records a wording correction at {scope}. It establishes no method or visitor outcome.",
+        "janitor": "A small wording change at {scope}. The route remains a separate maintenance matter.",
     },
+}
+PUBLIC_SCOPES = {
+    "scientific": "the Research desk",
+    "safety": "the safety desk",
+    "major": "the facility",
+    "moderate": "the facility register",
+    "housekeeping": "the maintenance register",
+}
+PUBLIC_TITLES = {
+    "scientific": "Research notice",
+    "safety": "Safety notice",
+    "major": "Facility change",
+    "moderate": "Facility notice",
+    "housekeeping": "Maintenance note",
 }
 ART_BUNDLE_PATHS = frozenset({
     "app/assets/limen-reception.webp",
@@ -200,17 +214,10 @@ def voices_for_category(category, subject, message, paths):
         return ("research", "reassurance", "janitor")
     return ("research", "reassurance")
 
-def scope_label(subject, paths):
-    source = [subject, paths[0] if paths else "no changed paths"]
-    clean = [
-        re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f\x7f]", " ", value)).strip()
-        for value in source
-    ]
-    return " / ".join(part for part in clean if part)[:96].rstrip()
 
 
 def reaction(voice, category, scope):
-    return REACTIONS[category][voice].format(scope=scope)
+    return REACTIONS[category][voice].format(scope=PUBLIC_SCOPES[category])
 
 
 def changed_paths(repo, sha, parents):
@@ -257,7 +264,7 @@ def snapshot(repo):
             category = default_category
             rule_ids = [rule_id]
             override_record = None
-        scope = scope_label(subject, paths)
+        scope = PUBLIC_SCOPES[category]
         changed_path_set = frozenset(paths)
         event_reactions = next((
             reactions
@@ -282,17 +289,28 @@ def snapshot(repo):
             "classificationOverride": override_record,
         })
     return {"head": head, "entries": entries}
+def visitor_feed(data):
+    return {
+        "entries": [
+            {
+                "title": PUBLIC_TITLES[entry["classification"]],
+                "reactions": entry["reactions"],
+                "records": entry["records"],
+            }
+            for entry in data["entries"]
+        ]
+    }
 
 
 def write_feed(repo, output):
-    data = snapshot(repo)
+    data = visitor_feed(snapshot(repo))
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":"))
     payload = payload.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(output.name + ".tmp")
     temporary.write_text("window.LIMEN_ACTIVITY = " + payload + ";\n", encoding="utf-8", newline="\n")
     temporary.replace(output)
-    print(f"Built activity feed for HEAD {data['head']} with {len(data['entries'])} commits.")
+    print(f"Built facility activity register with {len(data['entries'])} entries.")
 
 
 def main():

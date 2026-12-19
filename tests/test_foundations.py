@@ -137,18 +137,17 @@ class TestFoundations(unittest.TestCase):
         digest=(ROOT/'app/observations/OBS-0003.html').read_text(encoding='utf-8')
         self.assertIn('DEPARTMENT OF OBSERVATIONS / OBS-0003',digest)
         self.assertIn('13 December 2026',digest)
-        self.assertIn('https://github.com/Geeboh/LIMEN/blob/main/reports/observations/OBS-0003.md',digest)
+        self.assertNotIn('github.com',digest.lower())
         policy=(ROOT/'docs/RELEASE-OBSERVATORY.md').read_text(encoding='utf-8')
         self.assertIn('PR-####',policy)
         self.assertIn('Awaiting Public Reassurance',policy)
         self.assertTrue((ROOT/'reports/reassurance/TEMPLATE.md').is_file())
         self.assertIn('PR-0001',(ROOT/'CHANGELOG.md').read_text(encoding='utf-8'))
-    def test_release_digest_links_use_repository_paths(self):
-        changelog='href="https://github.com/Geeboh/LIMEN/blob/main/CHANGELOG.md"'
+    def test_release_documents_remain_off_public_pages(self):
         for number in ('0005','0006','0007'):
             page=(ROOT/f'app/observations/OBS-{number}.html').read_text(encoding='utf-8')
-            self.assertIn(f'href="https://github.com/Geeboh/LIMEN/blob/main/reports/observations/OBS-{number}.md"',page)
-            self.assertIn(changelog,page)
+            self.assertNotIn('github.com',page.lower())
+            self.assertTrue((ROOT/f'reports/observations/OBS-{number}.md').is_file())
     def test_commissioning_notice_is_candid(self):
         report=(ROOT/'reports/observations/OBS-0002.md').read_text()
         self.assertIn('NOT DEPLOYED', report)
@@ -201,4 +200,13 @@ class TestFoundations(unittest.TestCase):
         external=(ROOT/'app/external-reference.html').read_text(encoding='utf-8')
         self.assertIn('The institution around them',external)
         self.assertIn('is a fictional setting for exploration',external)
+    def test_public_app_keeps_repository_dockets_on_external_reference(self):
+        external=ROOT/'app/external-reference.html'
+        self.assertIn('github.com/Geeboh/LIMEN',external.read_text(encoding='utf-8'))
+        forbidden=re.compile(r'(?i)github\.com|github\.io|\bgithub\b|evidence docket|research release trace|\b[0-9a-f]{40}\b|actions/runs|\bworkflow\b|reports/observations|CHANGELOG\.md|PROJECT_STATE\.md|python3 tools/|node --check|HTTP 200')
+        for page in sorted((ROOT/'app').rglob('*.html')):
+            if page==external:
+                continue
+            with self.subTest(page=page.relative_to(ROOT)):
+                self.assertNotRegex(page.read_text(encoding='utf-8'),forbidden)
 if __name__=='__main__': unittest.main()
