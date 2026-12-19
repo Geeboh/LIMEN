@@ -448,7 +448,7 @@ class ActivityPageTests(unittest.TestCase):
                 continue
             target = app / path
             if path == "assets/activity-feed.js" and not target.exists():
-                self.assertIn("python3 tools/build_activity.py", page)
+                self.assertIn("Today's activity register has not been posted.", page)
                 continue
             self.assertTrue(target.is_file(), f"activity page asset is missing: {path}")
 
