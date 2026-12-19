@@ -8,7 +8,7 @@ This is the shared technical version history. Research Dispatches and Public Rea
 - Removed Evidence Docket and GitHub workflow details from in-character pages; External Reference / 00 remains the sole public technical reference.
 - The Activity Board now displays bounded titles, department-specific reactions, and existing local OBS/PR links instead of commit metadata, file paths, or external workflow URLs.
 - Department tiles use full-area links with centered department names; the Reception title overlay no longer obscures the approved photograph. The artwork itself is unchanged.
-- Local validation passed with 0 problems, all 46 unit tests passed, JavaScript syntax checks and `git diff --check` passed. Publication of this follow-up remains pending.
+- PR #3 merged as `9e1844378b877645638a5c59305c92f15db8a290`; integrity run `50554402898` and Pages run `50554402904` succeeded. A live smoke returned HTTP 200 for 14 HTML routes and four assets; the deployed 58-entry Activity Board exposes titles, reactions, and local records only.
 ### LIMEN Research dispatch · OBS-0010 — The four doors now know when to glow!
 - Recorded 128 browser route×viewport×transport cases, contrast values of 11.39:1, 12.70:1, and 13.40:1, and large-text contrast of 4.23:1 against the 3:1 threshold.
 - The same-origin fade measured 180 ms; reduced-motion fallback was instant. Page-scale emulation does not verify 200% desktop browser zoom.
