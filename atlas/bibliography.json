@@ -8,8 +8,10 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/9637035/",
       "doi": "10.1121/1.423059",
       "kind": "primary",
-      "reviewed": "2026-12-12",
+      "reviewed": "2026-12-22",
       "verification": "metadata_or_abstract_checked",
+      "access_note": "PubMed abstract accessed; primary full text was not available from the PubMed record. The publisher DOI route returned HTTP 403/timeout during this review.",
+      "rights_note": "No reuse license verified; do not reuse text, figures, or stimuli.",
       "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
     },
     {
@@ -19,8 +21,10 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/19603884/",
       "doi": "10.1121/1.3132527",
       "kind": "primary",
-      "reviewed": "2026-12-13",
+      "reviewed": "2026-12-22",
       "verification": "full_text_checked",
+      "access_note": "Full text and methods accessed in PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC2869036/.",
+      "rights_note": "Full text access does not establish reuse permission; no separate asset license checked.",
       "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
     },
     {
@@ -30,8 +34,10 @@
       "url": "https://orca.cardiff.ac.uk/id/eprint/3274/",
       "doi": "10.1121/1.2140806",
       "kind": "primary",
-      "reviewed": "2026-12-14",
+      "reviewed": "2026-12-22",
       "verification": "full_text_checked",
+      "access_note": "Cardiff ORCA repository record and published-version PDF link accessible; direct PDF retrieval returned HTTP 403 during this review.",
+      "rights_note": "No reuse license verified; do not reuse text, figures, or stimuli.",
       "limits": "Published-version full text reviewed via Cardiff ORCA. In two sentence-in-noise experiments, combined resynthesized monaural-intensity and binaural-correlation cues improved intelligibility over either cue alone but remained below the original NoS condition. The authors note possible resynthesis-fidelity limits. This source does not establish speech restoration or any LIMEN effect."
     },
     {
@@ -63,8 +69,10 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/14761661/",
       "doi": "10.1016/j.cub.2004.01.029",
       "kind": "primary",
-      "reviewed": "2026-12-12",
+      "reviewed": "2026-12-22",
       "verification": "metadata_or_abstract_checked",
+      "access_note": "PubMed abstract accessed; the publisher full-text route returned HTTP 403/404 during this review.",
+      "rights_note": "No reuse license verified; do not reuse text, figures, or stimuli.",
       "limits": "Research evidence for the named phenomenon only; not proof of any proposed LIMEN composition."
     },
     {
@@ -206,8 +214,10 @@
       "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0161177",
       "doi": "10.1371/journal.pone.0161177",
       "kind": "primary",
-      "reviewed": "2026-12-13",
+      "reviewed": "2026-12-22",
       "verification": "full_text_checked",
+      "access_note": "Full article and methods accessible at the PLOS ONE article URL.",
+      "rights_note": "Article states CC BY 4.0; any reuse must preserve attribution. Linked dataset and code rights were not separately checked.",
       "limits": "Two experiments on awareness and Kanizsa-contour judgments under specific masking and training conditions; not a universal test of contour completion or evidence for LIMEN composition."
     },
     {
@@ -217,9 +227,240 @@
       "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000943",
       "doi": "10.1371/journal.pone.0000943",
       "kind": "primary",
-      "reviewed": "2026-12-13",
+      "reviewed": "2026-12-22",
       "verification": "full_text_checked",
+      "access_note": "Full article and methods accessible at the PLOS ONE article URL.",
+      "rights_note": "Article states CC BY 4.0; any reuse must preserve attribution.",
       "limits": "Spatial audiovisual localization and common-versus-independent-cause model fits in specific experiments; one analysis reuses prior data. Does not validate causal-inference claims across tasks or establish any LIMEN composition."
+    }
+  ]
+  ,
+  "candidate_review_queue": [
+    {
+      "id": "PX-S01",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42957317/",
+"access": "PubMed E-utilities abstract/MeSH route accessible: https://pubmed.ncbi.nlm.nih.gov/42957317/ (PMCID PMC13808798). https://www.jneurosci.org/content/early/2026/10/26/JNEUROSCI.0623-25.2026 and https://pmc.ncbi.nlm.nih.gov/articles/PMC13808798/ attempts returned HTTP 403/Cloudflare. No accessible supplement or author manuscript found in searched routes.",
+"methods_apparatus": "Abstract-level method: cue-guided visual-attention task; reaction times measured by spatial location and cue-target interval; higher theta power at locations aligned by 60 degrees. Full equipment, timing, and analysis protocol unverified.",
+"sample": "PubMed abstract reports 20 participants (10 female, 10 male); recruitment, inclusion, and exclusion details unverified.",
+"controls": "Spatial locations and cue-target intervals varied; baseline/control condition details are not given in the accessible abstract.",
+"limits": "Authors describe a spatially organized theta pattern consistent with hexagonal sampling; no causal grid-cell claim or universal attention clock.",
+"conflicting_evidence": "Not reviewed.",
+"rights": "Copyright 2026 authors; reuse license and redistribution rights not verified. No figures, data, or stimuli reused."
+    },
+    {
+      "id": "PX-S02",
+      "source_url": "https://doi.org/10.1121/1.1919362",
+"access": "Crossref metadata/abstract and official AIP listing https://pubs.aip.org/asa/jasa/article/36/12/2346/721348/Circularity-in-Judgments-of-Relative-Pitch checked; listing says available to purchase. Official AIP PDF https://pubs.aip.org/asa/jasa/article-pdf/36/12/2346/12060753/2346_1_online.pdf returned HTTP 403/Cloudflare. No authorized open author/repository copy found; third-party mirrors not used.",
+"methods_apparatus": "Abstract-level method: computer-generated complex tones judged for relative pitch, including circular/ambiguous pitch judgments. Full apparatus, stimulus parameters, and trial protocol remain unverified.",
+"sample": "Unverified; no count in accessible metadata/abstract.",
+"controls": "Ambiguous diametrically opposed tones are described; exact conditions and control inventory remain unverified.",
+"limits": "Circular relative-pitch judgments do not validate a Shepard-Risset glissando implementation.",
+"conflicting_evidence": "Not independently reviewed.",
+"rights": "AIP full text is purchase-gated in the checked listing; reuse rights not verified. No audio or figures reused."
+    },
+    {
+      "id": "PX-S03",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/5409744/",
+"access": "PubMed abstract accessible at https://pubmed.ncbi.nlm.nih.gov/5409744/. Science publisher page https://www.science.org/doi/10.1126/science.167.3917.392 says no access. Full 3-page PDF accessible from MIT 9.35 course archive https://web.mit.edu/9.35/www/archives/2020/auditory/papers/Warren_PhonemicRestoration.pdf; extraction exposed citation/front matter only, not methods. No authorized author manuscript or supplement located.",
+"methods_apparatus": "Abstract-level method: a cough or tone replaced a speech sound in a recorded sentence and was compared with silence replacement. Recording apparatus and full protocol remain unverified.",
+"sample": "Unverified; not reported in the accessible abstract.",
+"controls": "Extraneous sound versus silence replacement appears in the abstract; intact-speech and other control details remain unverified.",
+"limits": "Specific speech-restoration result; does not support speech perception from arbitrary noise.",
+"conflicting_evidence": "Not reviewed.",
+"rights": "MIT-hosted copy identifies © authors with exclusive licensee AAAS; reuse rights for this hosted copy not established. No speech, figures, or text reused."
+    },
+    {
+      "id": "PX-S04",
+      "source_id": "SRC-001",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/9637035/",
+"access": "PubMed abstract accessible at https://pubmed.ncbi.nlm.nih.gov/9637035/ (DOI 10.1121/1.423059). Official AIP DOI route https://pubs.aip.org/asa/jasa/article-lookup/doi/10.1121/1.423059 and article route https://pubs.aip.org/asa/jasa/article/103/6/3509/103433/Dichotic-pitches-as-illusions-of-binaural-unmasking attempted; no full methods text obtained (publisher 403/timeout reported). No author manuscript or supplement located.",
+"methods_apparatus": "Abstract describes three experiments on Huggins pitch and binaural-edge pitch in broadband noise: transition bandwidth/salience, pitch location at a narrow 0.5 percent transition, and paired narrow 180-degree transitions at vowel-formant frequencies.",
+"sample": "Unverified; the accessible abstract does not report participant counts.",
+"controls": "The abstract describes varying transition bandwidth and location of the in-phase noise segment; diotic band-pass and band-stop controls at corresponding cutoff frequencies produced different identification patterns.",
+"limits": "Do not infer speech, words, or generalization beyond reported dichotic-pitch effects; vowel-identification responses are not evidence of hearing words.",
+"conflicting_evidence": "The paper reports results against the central-activity-pattern model's narrow-band prediction and consistent with modified equalization-cancellation; independent model/conflict review remains incomplete.",
+"rights": "AIP reuse license not verified; no figures, stimuli, or text reused."
+    },
+    {
+      "id": "PX-S05",
+      "source_id": "SRC-006",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/14761661/",
+"access": "PubMed abstract accessible at https://pubmed.ncbi.nlm.nih.gov/14761661/. Current Biology publisher page https://www.cell.com/current-biology/fulltext/S0960-9822(04)00043-0 is marked Open Archive and links an Elsevier user license; University of Florence repository PDF https://flore.unifi.it/bitstream/2158/202581/1/AlaisBurr_Ventril.pdf also accessible.",
+"methods_apparatus": "Full article describes two-interval spatial-localization judgments using brief low-contrast Gaussian light blobs and 1.5 ms auditory clicks. Visual blur varied localization precision; click position used interaural time differences. Unimodal and bimodal/conflict conditions were compared; a reported condition used 250 trials over ten sessions.",
+"sample": "Six observers in the reported final comparison; full article identifies one naive observer, an author, and four additional observers. Small sample.",
+"controls": "Visual-only, auditory-only, and bimodal conditions; varying visual blur and audiovisual spatial disparity; predictions compared with complete visual or auditory capture and weighted cue combination.",
+"limits": "Specific artificial localization task and six-observer sample; not a browser-panning calibration. Some individual pairwise comparisons were not significant.",
+"conflicting_evidence": "Article discusses differing results in prior work and possible design explanations, including depth versus horizontal localization and visual noise versus blur; independent appraisal remains incomplete.",
+"rights": "Publisher marks article Open Archive and links the Elsevier user license; institutional repository copy also accessible. No figures, stimuli, or text reused."
+    },
+    {
+      "id": "PX-S06",
+      "source_id": "SRC-019",
+      "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0161177",
+      "access": "Full primary article and methods accessible.",
+      "methods_apparatus": "Visual orientation/visibility tasks used Kanizsa-like inducers, masking, real-contour and rotated-inducer controls.",
+      "sample": "Experiment 1: 17 participants. Experiment 2: five trained observers.",
+      "controls": "Real luminance edge and rotated Pacmen/no-triangle control; visibility task assessed awareness.",
+      "limits": "Masked performance near chance under tested conditions; not a universal claim about contour completion or unconscious processing.",
+      "conflicting_evidence": "Article discusses conflicting literature; independent appraisal not completed.",
+      "rights": "Article states CC BY 4.0 with attribution; dataset/code rights not separately checked."
+    },
+    {
+      "id": "PX-S07",
+      "source_id": "SRC-020",
+      "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000943",
+      "access": "Full primary article and methods accessible.",
+      "methods_apparatus": "Two auditory-visual spatial-localization experiments fit common-cause versus separate-cause models; second included causal reports.",
+      "sample": "Exact sample counts not extracted in this review.",
+      "controls": "Auditory and visual cue combinations and spatial disparities; full condition-level control inventory not extracted.",
+      "limits": "Specific audiovisual localization task; one analysis reused prior observations. Not universal multisensory causal inference.",
+      "conflicting_evidence": "Not reviewed beyond limitations discussed in article.",
+      "rights": "Article states CC BY 4.0 with attribution."
+    },
+    {
+      "id": "PX-S08",
+      "source_url": "https://psychology.hanover.edu/classes/Cognition/Papers/stroop%201933.pdf",
+"access": "Official MPI publication page https://www.mpi.nl/publications/item2389918/studies-interference-serial-verbal-reactions was under maintenance. Max Planck repository PDF https://pure.mpg.de/rest/items/item_2389918/component/file_2389917/content was reachable, but text extraction was incomplete on pages 1–20. York Classics transcription https://psychclassics.yorku.ca/Stroop/ was accessible; rights not established.",
+"methods_apparatus": "Accessible transcription describes color-naming and word-reading interference sheets, counterbalanced test order, manual timing, and error recording/correction. It gives multiple experiment procedures; full primary-PDF method verification remains incomplete.",
+"sample": "Transcription reports 70 college undergraduates in an initial experiment and 100 students in another (88 undergraduates and 12 graduate students); practice-series sample details not reverified.",
+"controls": "Transcription describes black-print and incongruent color-word/color-naming conditions and counterbalanced orders; exact complete control inventory awaits full primary-PDF verification.",
+"limits": "Historical task-specific color-word interference; not a diagnostic test or equivalent to browser button responses.",
+"conflicting_evidence": "Not independently reviewed; transcription and incomplete PDF extraction need comparison against the complete primary paper.",
+"rights": "Reuse terms for repository PDF and York transcription not verified. No paper text, tables, or figures reused."
+    },
+    {
+      "id": "PX-S09",
+      "source_url": "https://doi.org/10.1111/cgf.15275",
+      "access": "Crossref abstract and metadata; full text not accessed.",
+      "methods_apparatus": "Crowdsourced human annotations of bivariate scatterplot clusters informed HPSCAN point-cloud model.",
+      "sample": "Abstract reports 384 human participants.",
+      "controls": "Ten established clustering techniques compared; full experimental controls unverified.",
+      "limits": "Computational clustering agreement on defined data, not a general theory of perception.",
+      "conflicting_evidence": "Not reviewed.",
+      "rights": "Reuse license not verified; no figures, data, or code reused."
+    },
+    {
+      "id": "PX-S10",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4484984/",
+      "access": "PMC full article, methods, and apparatus sections accessible.",
+      "methods_apparatus": "Repeated human-robot interactions; robot attitude and perception measured, including a Wizard-of-Oz setup and implicit-association task.",
+      "sample": "Exact sample count not extracted in this review.",
+      "controls": "Friendly versus unfriendly robot behavior and repeated interactions; exact control schedule unverified.",
+      "limits": "Specific robot, interaction, and attitude conditions; not a general uncanny-valley law.",
+      "conflicting_evidence": "Not reviewed.",
+      "rights": "Article-specific reuse license not verified; no figures or materials reused."
+    },
+    {
+      "id": "PX-S11",
+      "source_url": "https://doi.org/10.1177/17456916211017858",
+      "access": "Crossref abstract and metadata; secondary review, not a primary experiment; full text not accessed.",
+      "methods_apparatus": "Narrative review of social-vision and people-perception research; no single apparatus.",
+      "sample": "Not applicable to review; underlying-study samples not assessed.",
+      "controls": "Not applicable to review.",
+      "limits": "Review and research agenda, not an individual primary result or validated group-perception apparatus.",
+      "conflicting_evidence": "Underlying-study disagreements not independently reviewed.",
+      "rights": "Reuse license not verified; no text or figures reused."
+    },
+    {
+      "id": "PX-S12",
+      "source_url": "https://arxiv.org/html/2512.19466v1",
+      "access": "Full preprint HTML accessible; version/date metadata inconsistency noted in commission intake.",
+      "methods_apparatus": "Conceptual comparison of human and LLM epistemic pipelines; no experiment or apparatus.",
+      "sample": "Not applicable.",
+      "controls": "Not applicable.",
+      "limits": "Conceptual preprint; not sensory-perception evidence or empirical validation.",
+      "conflicting_evidence": "Not reviewed.",
+      "rights": "Preprint reuse license not verified; no content reused."
+    },
+    {
+      "id": "PX-S13",
+      "source_url": "https://www.frontiersin.org/journals/cognition/articles/10.3389/fcogn.2023.1266404/full",
+      "access": "Full conceptual-analysis article accessible.",
+      "methods_apparatus": "Conceptual analysis; no participant experiment or apparatus.",
+      "sample": "Not applicable.",
+      "controls": "Not applicable.",
+      "limits": "Contextual discussion, not primary evidence for a perceptual phenomenon.",
+      "conflicting_evidence": "Not reviewed.",
+      "rights": "Article-specific reuse terms not verified; no text or figures reused."
+    },
+    {
+      "id": "P-0028",
+      "source_id": "SRC-003",
+      "source_url": "https://orca.cardiff.ac.uk/id/eprint/3274/",
+      "access": "ORCA repository record and published-version PDF link accessible; direct PDF retrieval returned HTTP 403.",
+      "methods_apparatus": "Existing full-text review records two sentence-in-noise experiments using resynthesized monaural-intensity and binaural-correlation cues.",
+      "sample": "Unverified in current retrieval; exact sample sizes not restated.",
+      "controls": "Cue components compared separately and together with original NoS condition.",
+      "limits": "Combined cues improved intelligibility over either isolated cue but remained below original NoS; resynthesis fidelity may limit interpretation. Not phantom speech or speech restoration.",
+      "conflicting_evidence": "Not reviewed in this pass.",
+      "rights": "No source-specific reuse license verified; no text, figures, or stimuli reused."
+    },
+    {
+      "id": "PX-S15",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/9654756/",
+      "access": "PubMed primary abstract and metadata; full methods not accessed.",
+      "methods_apparatus": "Three implicit-association reaction-time experiments with flower/insect, Japanese/Korean, and Black/White category pairings.",
+      "sample": "Abstract reports three experiments; participant counts not stated there.",
+      "controls": "Compatible versus less-compatible shared response-key mappings.",
+      "limits": "Task-specific association-linked response latency; not proof of individual belief, personality, or a diagnostic score.",
+      "conflicting_evidence": "Not reviewed.",
+      "rights": "Reuse license not verified; no task materials or figures reused."
+    },
+    {
+      "id": "PX-S16",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/847061/",
+      "access": "PubMed bibliographic metadata; abstract and full text not available in the record.",
+      "methods_apparatus": "Theoretical review of self-efficacy and behavioral change; no single experiment established.",
+      "sample": "Not applicable to theory article.",
+      "controls": "Not applicable.",
+      "limits": "Theory/context only; no basis for manipulative motivational interventions.",
+      "conflicting_evidence": "Not reviewed.",
+      "rights": "Reuse license not verified; no content reused."
+    },
+    {
+      "id": "PX-S17",
+      "source_url": "https://doi.org/10.1037/0003-066X.55.1.68",
+      "access": "Crossref bibliographic record; no abstract or primary full text accessed.",
+      "methods_apparatus": "Theoretical article; no single experiment or apparatus established.",
+      "sample": "Not applicable to theory article.",
+      "controls": "Not applicable.",
+      "limits": "Secondary/theoretical context; not a perceptual effect or behavioral-targeting justification.",
+      "conflicting_evidence": "Not reviewed.",
+      "rights": "Reuse license not verified; no text or figures reused."
+    },
+    {
+      "id": "PX-S18",
+      "source_url": "https://mynoise.net/noiseMachines.php",
+      "access": "Creative soundscape index accessible; no efficacy evidence reviewed.",
+      "methods_apparatus": "Creative noise and soundscape tools; no controlled experimental method.",
+      "sample": "Not applicable.",
+      "controls": "Not applicable.",
+      "limits": "Creative inspiration only; no brainwave or therapeutic claims.",
+      "conflicting_evidence": "Not applicable; no efficacy claim.",
+      "rights": "Site states FOR PERSONAL USE ONLY; do not copy audio, assets, source code, presets, or interface."
+    },
+    {
+      "id": "PX-S19",
+      "source_url": "https://michaelbach.de/ot/",
+      "access": "Curated demonstration/explanation index accessible; individual primary studies not reviewed here.",
+      "methods_apparatus": "Explanatory demonstrations; methods vary by entry and were not qualified as primary experiments.",
+      "sample": "Unverified/not applicable to index.",
+      "controls": "Unverified by entry.",
+      "limits": "Discovery source only; site notes individual variability and flags some flicker.",
+      "conflicting_evidence": "Not reviewed per individual phenomenon.",
+      "rights": "Rights for demonstrations and imagery not verified; do not copy demonstrations or images."
+    },
+    {
+      "id": "P-0004",
+      "source_id": "SRC-002",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869036/",
+      "access": "Full primary text and methods accessible in PMC.",
+      "methods_apparatus": "Three experiments tested complex Huggins-pitch residue matching and pitch-discrimination interference with monaural/diotic interferers.",
+      "sample": "Separate small samples reported; exact counts not restated in this review.",
+      "controls": "Loudness-matched diotic complex tones and noise comparison; exact all-condition inventory not extracted.",
+      "limits": "Supports defined complex Huggins-pitch conditions; small samples and no broad generalization.",
+      "conflicting_evidence": "Not reviewed.",
+      "rights": "No separate reuse permission verified; do not reuse figures, stimulus material, or tables."
     }
   ]
 }

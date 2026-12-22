@@ -20,8 +20,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "Culling et al. (1998) abstract reports Huggins pitch from a 360-degree interaural phase transition in broadband noise. Primary full text remained inaccessible through the publisher route; bandwidths and complete protocol details are unverified here.",
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "P-0002",
@@ -40,8 +40,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "Culling et al. (1998) abstract reports binaural edge pitch from a 180-degree phase transition. Publisher full text was blocked during this review; do not infer unobserved method details.",
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "P-0003",
@@ -60,8 +60,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "Culling et al. (1998) abstract reports vowel-identification responses to paired narrow 180-degree transitions at formant frequencies. Publisher full text was blocked; this does not show speech or words are heard.",
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "P-0004",
@@ -80,8 +80,7 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Gockel et al. (2009) full text reviewed. Complex Huggins-pitch residue matches and pitch-discrimination interference were tested in separate small samples. It supports this defined stimulus under the reported conditions; it does not establish broad generalization.",
-      "last_reviewed": "2026-12-13"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "P-0005",
@@ -530,8 +529,7 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Published-version full text reviewed. In sentence-in-noise tasks, combined resynthesized monaural-intensity and binaural-correlation cues improved intelligibility over either isolated cue, but remained below the original NoS condition. This does not establish speech restoration or a LIMEN effect.",
-      "last_reviewed": "2026-12-14"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "P-0029",
@@ -622,8 +620,7 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "The cited abstract reports paired simultaneous narrow 180-degree transitions at vowel-formant frequencies, perceived as intended vowels; a moving-cue mechanism is not established.",
-      "last_reviewed": "2026-12-13"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "P-0034",
@@ -662,8 +659,7 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Banica & Schwarzkopf (2016) full text reviewed: visible contours supported orientation discrimination; their masked condition was near chance under the tested method. A second experiment used five trained observers. Masking and awareness limits, plus conflicting literature, prevent a universal claim.",
-      "last_reviewed": "2026-12-13"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "P-0036",
@@ -1519,8 +1515,7 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Körding et al. (2007) full text reviewed for spatial audiovisual localization and common-versus-independent-cause model fits; experiment 2 reused prior observations. SRC-006 concerns audiovisual localization integration. This evidence does not establish universal causal inference across tasks.",
-      "last_reviewed": "2026-12-13"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "P-0083",

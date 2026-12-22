@@ -35,6 +35,12 @@ Every record has:
 
 **Important:** `abstract_checked` does not mean the phenomenon is universally replicated or that the demo implements the original procedure. Evidence validity and implementation validity are separate.
 
+### Candidate review queue
+
+`atlas/bibliography.json` may hold a `candidate_review_queue` for screened leads. Each entry records a candidate ID, source URL, access level, methods/apparatus, sample, controls, limits, conflicting-evidence status and rights. Mark unavailable details explicitly as `unverified`, `not reviewed` or `not applicable`; do not infer them from an abstract.
+
+`access` distinguishes metadata/abstract, full-text methods, and blocked or failed retrieval, including the route and error when known. Access does not grant reuse rights; state the source license only when verified and otherwise mark rights unverified. Queue entries are triage notes, not bibliography source allocations or evidence promotion. They do not change an atlas phenomenon's `evidence_status`.
+
 ## Research workflow (M1)
 
 1. Discover term + original literature using PubMed, Crossref, Semantic Scholar, journal sites and trustworthy reviews.
