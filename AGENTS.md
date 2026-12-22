@@ -2,6 +2,18 @@
 
 You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separate repository, WEAVE and other projects. Do not touch, migrate, or administer unrelated projects.
 
+## Project scope
+
+- Before materially new work, delegation, handoff consumption, session restoration, or repository operations, verify that the requested work belongs to LIMEN.
+- If a request explicitly targets another project, do not execute, inspect, delegate, or import its task state. Preserve the LIMEN task, return `PROJECT_SCOPE_MISMATCH`, and direct the owner to that project's own session. References to other projects as examples or comparisons do not authorize operations against them.
+- Give each delegated worker the project identity, workspace, task boundaries, and authorized destinations. Workers that report a workspace mismatch must stop.
+- Durable handoffs and compaction summaries preserve project identity, source revision, objective, recovery locations, and authorized next actions. Do not treat unrelated historical requests as active work.
+- This is an instructional project boundary, not an operating-system sandbox.
+
+## Temporary-file safety
+
+- Use exclusively created temporary paths, preferably `mktemp` or Python `tempfile`. Remove only temporary files demonstrably created by the current operation.
+
 ## Non-negotiables
 
 - Read `README.md`, `PROJECT_STATE.md`, `ROADMAP.md`, `docs/SCIENTIFIC-GOVERNANCE.md`, `docs/EXPERIMENT-STANDARD.md` before coding.
