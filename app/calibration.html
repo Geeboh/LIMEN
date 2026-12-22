@@ -6,17 +6,145 @@
 <title>Calibration — LIMEN</title>
 <link rel="stylesheet" href="assets/identity.css"><link rel="stylesheet" href="assets/scenes.css">
 <link rel="icon" href="assets/limen-impossible-threshold.svg" type="image/svg+xml">
+<style>.route-controls,.route-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:.8rem 0}.route-controls button,.route-actions button{min-height:44px;padding:.55rem .9rem;font:inherit}.route-diagnostics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.35rem 1rem}.route-diagnostics dt{font-weight:700}.route-diagnostics dd{min-width:0;margin:0;overflow-wrap:anywhere}</style>
 </head>
 <body class="scene-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header><a class="brand" href="index.html">LIMEN</a><nav aria-label="Facility navigation"><a href="index.html">Reception</a><a href="research.html">Research</a><a href="experiments.html">Experiments</a><a href="archives.html">Archives</a></nav></header>
 <main id="main-content">
-<section class="department-hero" data-department="calibration" aria-labelledby="page-title"><img class="department-hero__image" src="assets/limen-calibration.webp" alt="An acoustic measurement stand centered in a faceted calibration room" width="2400" height="1350" loading="eager" fetchpriority="high" decoding="async"><div class="department-hero__scrim" aria-hidden="true"></div><div class="department-hero__content"><p class="eyebrow">Methods · Equipment status</p><h1 id="page-title">Calibration</h1><p class="lede">No calibration protocol or calibrated apparatus is represented in this site.</p></div></section>
+<section class="department-hero" data-department="calibration" aria-labelledby="page-title"><img class="department-hero__image" src="assets/limen-calibration.webp" alt="An acoustic measurement stand centered in a faceted calibration room" width="2400" height="1350" loading="eager" fetchpriority="high" decoding="async"><div class="department-hero__scrim" aria-hidden="true"></div><div class="department-hero__content"><p class="eyebrow">Methods · Equipment status</p><h1 id="page-title">Calibration</h1><p class="lede">No physical calibration protocol or calibrated apparatus is represented in this site. The software check below is not physical calibration.</p></div></section>
 <p>The local demonstrations expose software-controlled stimuli. This page makes no claim that their output has been measured against calibrated equipment, or that a participant setup has been calibrated.</p>
 <h2>Before interpreting a demonstration</h2>
-<p>Consider output-device behavior, room conditions, listening level, and individual differences. A software setting alone does not establish physical output or a validated perceptual result.</p>
+<p>Output-device behavior, room conditions, and individual differences matter. Software settings or browser diagnostics do not establish actual output, channel routing, SPL, calibrated output, hearing safety, or a validated perceptual result.</p>
+<section class="panel" aria-labelledby="routeCheckTitle">
+<h2 id="routeCheckTitle">Stereo channel-routing check</h2>
+<p>Click one short 440 Hz tone at a time. Set device volume low before starting; raise it only to a comfortable level. This is not a hearing-safety test. Press STOP to cut any active tone.</p>
+<p>The controls request left, right, or centered software panning. Browser diagnostics show software context and destination settings only; they cannot prove sound reached the intended physical channel. No microphone, recording, response storage, or network is used.</p>
+<fieldset><legend>Play a route tone only when you choose</legend><div class="route-controls"><button id="playLeft" type="button">Play left route</button><button id="playRight" type="button">Play right route</button><button id="playCenter" type="button">Play centered reference</button></div></fieldset>
+<div class="route-actions"><button id="stopRoute" type="button" disabled>STOP</button><button id="resetRoute" type="button">Reset</button></div>
+<p id="routeStatus" role="status" aria-live="polite">Idle. Audio has not started.</p>
+<dl class="route-diagnostics" aria-label="Audio software diagnostics"><dt>Lifecycle</dt><dd id="routeLifecycle">idle</dd><dt>AudioContext</dt><dd id="audioContextState">Not created</dd><dt>Sample rate</dt><dd id="sampleRate">Not available</dd><dt>Destination channels</dt><dd id="destinationChannels">Not queried</dd><dt>Stereo panner</dt><dd id="pannerSupport">Not checked</dd><dt>Requested software pan</dt><dd id="requestedPan">None</dd></dl>
+<p><strong>Physical calibration remains unverified.</strong> Establishing calibrated output requires a declared target device and a suitable meter/coupler measurement method. This page makes no SPL, calibrated-output, actual-routing, hearing-safety, or hardware claim.</p>
+</section>
 <div class="links"><a href="experiments.html">Review the experiment demonstrations</a><a href="research.html">Research scope and caveats</a><a href="observations/OBS-0010.html">Latest Research dispatch · OBS-0010</a><a href="observations/OBS-0009.html">Previous Research dispatch · OBS-0009</a></div>
 </main>
 <footer><a href="index.html">Return to Reception</a> · <a href="archives.html">Departmental archives</a></footer>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const routeButtons = [byId('playLeft'), byId('playRight'), byId('playCenter')];
+  let context = null, oscillator = null, gain = null, stereoPanner = null, generation = 0, active = false;
+  function setState(state, message) {
+    document.documentElement.dataset.calibrationState = state;
+    byId('routeLifecycle').textContent = state;
+    byId('routeStatus').textContent = message;
+  }
+  function setControls(isActive) {
+    active = isActive;
+    routeButtons.forEach(button => { button.disabled = isActive; });
+    byId('stopRoute').disabled = !isActive;
+  }
+  function updateDiagnostics(requested = 'None') {
+    byId('audioContextState').textContent = context ? context.state : 'Not created';
+    byId('sampleRate').textContent = context ? `${context.sampleRate} Hz` : 'Not available';
+    byId('destinationChannels').textContent = context
+      ? `${context.destination.channelCount} reported (maximum ${context.destination.maxChannelCount})`
+      : 'Not queried';
+    byId('pannerSupport').textContent = context
+      ? (typeof context.createStereoPanner === 'function' ? 'Available' : 'Unavailable')
+      : 'Not checked';
+    byId('requestedPan').textContent = requested;
+  }
+  function disconnectActive() {
+    const source = oscillator, amp = gain, pan = stereoPanner;
+    oscillator = gain = stereoPanner = null;
+    if (amp) {
+      try {
+        const now = context ? context.currentTime : 0;
+        amp.gain.cancelScheduledValues(now);
+        amp.gain.setValueAtTime(0, now);
+        amp.disconnect();
+      } catch (_) {}
+    }
+    if (source) {
+      source.onended = null;
+      try { source.stop(); } catch (_) {}
+      try { source.disconnect(); } catch (_) {}
+    }
+    if (pan) {
+      try { pan.disconnect(); } catch (_) {}
+    }
+  }
+  function finish(run, state, message, requested) {
+    if (run !== generation) return;
+    disconnectActive();
+    setControls(false);
+    setState(state, message);
+    updateDiagnostics(requested);
+  }
+  async function playRoute(pan, label) {
+    if (active) return;
+    const run = ++generation;
+    setControls(true);
+    setState('starting', `Starting ${label} software route check. No response is recorded.`);
+    updateDiagnostics(label);
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) {
+        finish(run, 'unsupported', 'Web Audio is unavailable; this browser cannot run the route check. No tone played.', label);
+        return;
+      }
+      context = context || new Audio();
+      updateDiagnostics(label);
+      if (typeof context.createStereoPanner !== 'function') {
+        finish(run, 'unsupported', 'Stereo panning is unavailable; route check cannot run. No tone played.', label);
+        return;
+      }
+      if (context.state !== 'running') await context.resume();
+      if (run !== generation) return;
+      if (context.state !== 'running') throw new Error('AudioContext did not enter the running state.');
+      const source = context.createOscillator(), amp = context.createGain(), panner = context.createStereoPanner();
+      const now = context.currentTime, end = now + 0.65;
+      oscillator = source; gain = amp; stereoPanner = panner;
+      source.type = 'sine';
+      source.frequency.value = 440;
+      panner.pan.value = pan;
+      amp.gain.setValueAtTime(0, now);
+      amp.gain.linearRampToValueAtTime(0.035, now + 0.02);
+      amp.gain.setValueAtTime(0.035, now + 0.55);
+      amp.gain.linearRampToValueAtTime(0, end);
+      source.connect(amp); amp.connect(panner); panner.connect(context.destination);
+      source.onended = () => finish(run, 'ready', `${label} tone ended. Software pan was requested; verify physical routing independently.`, label);
+      source.start(now); source.stop(end);
+      setState('presenting', `Playing ${label} tone. Press STOP to cut it immediately.`);
+      updateDiagnostics(label);
+    } catch (error) {
+      if (run !== generation) return;
+      finish(run, 'error', `Audio check failed: ${error.message || 'Web Audio error'}. No calibration result recorded.`, label);
+    }
+  }
+  byId('playLeft').addEventListener('click', () => playRoute(-1, 'Left'));
+  byId('playRight').addEventListener('click', () => playRoute(1, 'Right'));
+  byId('playCenter').addEventListener('click', () => playRoute(0, 'Centered reference'));
+  byId('stopRoute').addEventListener('click', () => {
+    if (!active) return;
+    generation++;
+    disconnectActive();
+    setControls(false);
+    setState('cancelled', 'STOP: active tone cancelled. No response or result was saved.');
+    updateDiagnostics('Cancelled');
+  });
+  byId('resetRoute').addEventListener('click', () => {
+    generation++;
+    disconnectActive();
+    setControls(false);
+    setState('idle', 'Reset. Audio remains off until you choose a route.');
+    updateDiagnostics('None');
+  });
+  setState('idle', 'Idle. Audio has not started.');
+  updateDiagnostics();
+})();
+</script>
 </body>
 </html>

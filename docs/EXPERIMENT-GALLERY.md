@@ -2,11 +2,12 @@
 
 | ID | Department | Apparatus | Included file | Current confidence |
 | --- | --- | --- | --- | --- |
-| AUD-001 | PHONOMA | Binaural Voice Lab | `app/experiments/phonoma-lab.html` | Computational prototype inherited; new browser verification needed |
-| BDY-001 | Boundary Division | Cue Disagreement | `app/experiments/boundary-lab.html` | Working conceptual demonstration; no validated percept claim |
+| AUD-001 | PHONOMA | Binaural Voice Lab | `app/experiments/phonoma-lab.html` | Headless file/loopback flow checked; no perceptual or physical-output qualification |
+| BDY-001 | Boundary Division | Cue Disagreement | `app/experiments/boundary-lab.html` | Headless file/loopback flow checked; no physical-routing or perceptual qualification |
 | COM-001 | Experience Composition | The Absent Experience | None yet | Speculative future flagship |
-| VIS-001 | Office of Missing Objects | Completion/contour laboratory | None yet | Planned after source qualification |
+| VIS-001 | Office of Missing Objects | Visual Completion Lab | `app/experiments/visual-lab.html` | Headless smoke only; not perceptually validated; screen-reader/physical qualification unverified |
 | ACT-001 | Feedback Mismanagement | Delayed feedback (voluntary) | None yet | Planned; strict consent and device-delay measurement required |
+| FC-003 | Functional Calibration | Software stereo route check | `app/calibration.html` | Browser/software pan check only; physical routing and calibration unverified |
 
 ## Experience-card contract
 

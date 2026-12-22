@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>PHONOMA · Binaural Voice Lab</title>
+<title>PHONOMA · Binaural Phase Lab</title>
 <style>
 :root{--bg:#101419;--panel:#191f26;--panel2:#202831;--line:#35414d;--text:#edf1ed;--muted:#a9b5bd;--mint:#b9edcb;--violet:#b9aff4;--gold:#edca96;--danger:#ffb7b0;--radius:20px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}a{color:var(--mint)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}main{max-width:1140px;margin:auto;padding:30px 28px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:35px}.brand{display:flex;align-items:center;gap:13px}.brand svg{width:38px;height:38px}.brand strong{font-size:19px;letter-spacing:.19em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em}.version{font-size:11px;letter-spacing:.08em;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--muted)}.eyebrow{color:var(--mint);text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.18em}h1{font-size:clamp(30px,4.2vw,49px);font-weight:600;letter-spacing:-.045em;line-height:1.13;margin:10px 0 14px}h2{font-size:23px;letter-spacing:-.025em;margin:3px 0 9px}h3{font-size:15px;margin:0 0 9px}.intro{max-width:780px;color:var(--muted);margin:0}.setup{display:flex;gap:11px;flex-wrap:wrap;margin:23px 0 27px}.setup span{font-size:12px;padding:5px 10px;background:#1c2624;color:var(--mint);border-radius:6px}.mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.mode-tab{border:1px solid var(--line);border-radius:13px;padding:13px 16px;background:transparent;color:var(--muted);text-align:left}.mode-tab strong{display:block;color:var(--text);font-size:14px}.mode-tab small{display:block;font-size:11px;margin-top:3px}.mode-tab[aria-selected=true]{background:#26382f;border-color:#a3d7b5}.mode-tab[aria-selected=true] strong{color:var(--mint)}.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}.settings{padding:27px 29px;border-right:1px solid var(--line)}.listen{padding:27px 29px;display:flex;flex-direction:column}.description{color:var(--muted);font-size:13px;min-height:65px;margin:0 0 20px}.control{margin:18px 0}.control label,.label-row{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:8px}.control output,.label-row output{color:var(--text);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--mint);cursor:pointer;height:22px}select,textarea{background:#12171d;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 11px;max-width:100%}select{width:100%}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}.hidden,[hidden]{display:none!important}.preset-row,.button-row{display:flex;gap:8px;flex-wrap:wrap}.preset-row button,.quiet-button,.route-button,.response-button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 12px;font-size:12px}.preset-row button.active{border-color:var(--violet);color:var(--violet)}.hint{font-size:12px;color:var(--muted);padding:12px 14px;border-left:2px solid var(--violet);background:#201f2a;margin-top:16px;border-radius:0 7px 7px 0}.check{display:flex;gap:8px;font-size:12px;color:var(--muted);margin:12px 0}.check input{accent-color:var(--mint)}.plot-wrap{border:1px solid var(--line);border-radius:12px;padding:13px;background:#12171d;margin:10px 0 14px}.plot-title{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.06em}.plot-title span:last-child{color:var(--violet)}#phasePlot{width:100%;height:auto;display:block}#landmarks{font-size:11px;color:var(--muted);margin-top:6px;min-height:18px}.transport{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary{background:var(--mint);color:#14251b;border:1px solid var(--mint);border-radius:10px;font-size:14px;font-weight:700;padding:12px 20px}.stop{border:1px solid #80514d;background:#332326;color:var(--danger);border-radius:10px;padding:12px 18px;font-size:14px}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:12px}.status{font-size:12px;min-height:41px;padding:12px 0 4px;color:var(--muted)}.status.error{color:var(--danger)}.status.playing{color:var(--mint)}.progress{height:3px;background:#28313a;border-radius:4px;overflow:hidden;margin:7px 0 18px}.progress>div{height:100%;width:0;background:var(--mint)}.routes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.route-button{padding:9px 9px;text-align:left;line-height:1.35}.route-button small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.route-button[aria-pressed=true]{border-color:var(--mint);background:#25392f}.route-button:first-child{grid-column:1/-1}.route-note{min-height:35px;font-size:11px;color:var(--muted);margin:9px 0 4px}.level{margin-top:auto;padding-top:15px}.bottom-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px 25px}.card p{font-size:13px;color:var(--muted);margin:5px 0 12px}.steps{padding-left:19px;font-size:13px;color:var(--muted);margin-bottom:0}.steps li{margin:7px 0}.steps strong{color:var(--text);font-weight:500}.response-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.response-button:hover,.quiet-button:hover,.secondary:hover{border-color:var(--mint)}textarea{width:100%;resize:vertical;min-height:57px;margin-top:10px;font-size:12px}.response-status{font-size:11px;color:var(--muted);min-height:18px;margin-top:7px}.notes{margin-top:19px;border:1px solid var(--line);border-radius:14px;overflow:hidden}details+details{border-top:1px solid var(--line)}summary{padding:17px 22px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text)}.details-body{padding:0 23px 20px;color:var(--muted);font-size:12px}.details-body p{margin:7px 0 12px}.details-body li{margin:7px 0}.details-body code{color:var(--violet)}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--text)}footer{display:flex;gap:16px;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:22px}kbd{border:1px solid var(--line);border-radius:4px;font-size:10px;padding:1px 5px}.numeric{font-variant-numeric:tabular-nums}.sronly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -20,15 +20,18 @@
   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="12" fill="none" stroke="#b9edcb" stroke-width="1.5"/><circle cx="25" cy="20" r="12" fill="none" stroke="#b9aff4" stroke-width="1.5"/><path d="M20 8v24" stroke="#edf1ed" stroke-width="1" opacity=".5"/></svg><div><strong>PHONOMA</strong><small>BINAURAL VOICE LAB</small></div></div>
   <span class="version">STANDALONE EXPERIMENT · 0.1</span>
 </header>
-<div class="eyebrow">Phantom speech starts here</div>
-<h1>A voice between the ears.</h1>
-<p class="intro">Explore pitches and vowel-like qualities created by the relationship between two noise signals. Start with a phantom note, then try the building blocks of a phantom voice.</p>
+<div class="eyebrow">Two-channel auditory comparison</div>
+<h1>Noise, compared at the ears.</h1>
+<p class="intro">Compare two seeded noise channels with fixed interaural phase patterns. The apparatus records settings and reports; it does not judge a correct perception.</p>
 <div class="setup"><span>Headphones required</span><span>Stereo output</span><span>Start quietly</span><span>Works offline</span></div>
+<p class="first-listen"><strong>First listen.</strong> Leave the initial controls as set, choose the Binaural pair, and press Listen once. Listen for the full five seconds, then report any change—or none. Noise only, no sound, no difference, and unclear are valid. Compare the same-left BYPASS only after this first report.</p>
+<p class="tiny muted">Keep the initial control values for the first trial. Each slider help text gives its units and range; change one control at a time after the first report.</p>
 
+<div class="control prompt-mode"><label for="promptMode">Instruction mode</label><select id="promptMode" aria-describedby="promptModeHelp"><option value="neutral" selected>Neutral (default)</option><option value="guided">Guided demonstration</option></select><p id="promptModeHelp" class="tiny muted">Neutral hides expected-effect hints and labels. Guided demonstration shows optional examples and is stored with each response.</p></div>
 <div class="mode-tabs" role="tablist" aria-label="Choose experiment">
-  <button class="mode-tab" role="tab" id="tab-huggins" data-mode="huggins" aria-selected="true" aria-controls="experiment"><strong>01 · Phantom note</strong><small>Find the pitch within the noise</small></button>
-  <button class="mode-tab" role="tab" id="tab-vowel" data-mode="vowel" aria-selected="false" aria-controls="experiment" tabindex="-1"><strong>02 · Vowel colours</strong><small>Explore two binaural phase edges</small></button>
-  <button class="mode-tab" role="tab" id="tab-complex" data-mode="complex" aria-selected="false" aria-controls="experiment" tabindex="-1"><strong>03 · Phantom harmonics</strong><small>Listen for a missing fundamental</small></button>
+ <button class="mode-tab" role="tab" id="tab-huggins" data-mode="huggins" aria-selected="true" aria-controls="experiment"><strong>01 · One phase band</strong><small>Single selected centre</small></button>
+ <button class="mode-tab" role="tab" id="tab-vowel" data-mode="vowel" aria-selected="false" aria-controls="experiment" tabindex="-1"><strong>02 · Two phase bands</strong><small>Two selected centres</small></button>
+ <button class="mode-tab" role="tab" id="tab-complex" data-mode="complex" aria-selected="false" aria-controls="experiment" tabindex="-1"><strong>03 · Four phase bands</strong><small>Harmonics 2–5; no band at F0</small></button>
 </div>
 
 <section class="lab" id="experiment" role="tabpanel" aria-labelledby="tab-huggins">
@@ -38,23 +41,23 @@
   <p class="description" id="modeDescription">A narrow phase transition can create a faint pitch when the two channels reach separate ears. Neither channel contains an added sine tone.</p>
 
   <div id="hugginsControls">
-   <div class="control"><label for="pitch">Phantom pitch centre <output id="pitchValue">600 Hz</output></label><input id="pitch" type="range" min="200" max="1000" step="5" value="600"></div>
+<div class="control"><label for="pitch">Phase-band centre <output id="pitchValue">600 Hz</output></label><input id="pitch" type="range" min="200" max="1000" step="5" value="600" aria-describedby="pitchHelp"><p class="tiny muted" id="pitchHelp">Centre frequency of one right-channel phase transition, in Hz (200–1000).</p></div>
    <div class="preset-row" aria-label="Pitch presets"><button data-pitch="300">300 Hz</button><button data-pitch="600" class="active">600 Hz</button><button data-pitch="900">900 Hz</button></div>
   </div>
   <div id="vowelControls" hidden>
    <div class="preset-row" aria-label="Illustrative formant presets"><button data-vowel="A" class="active">Pattern A</button><button data-vowel="B">Pattern B</button><button data-vowel="C">Pattern C</button><button data-vowel="D">Pattern D</button></div>
-   <label class="check"><input type="checkbox" id="showLabels"> Show suggested vowel labels after listening</label>
-   <div class="control"><label for="f1">First phase edge · F1 <output id="f1Value">250 Hz</output></label><input id="f1" type="range" min="200" max="1000" step="10" value="250"></div>
-   <div class="control"><label for="f2">Second phase edge · F2 <output id="f2Value">850 Hz</output></label><input id="f2" type="range" min="600" max="2600" step="10" value="850"></div>
+   <label class="check" id="guidedLabelsControl" hidden><input type="checkbox" id="showLabels"> Show suggested vowel labels after listening</label>
+<div class="control"><label for="f1">First phase edge · F1 <output id="f1Value">250 Hz</output></label><input id="f1" type="range" min="200" max="1000" step="10" value="250" aria-describedby="f1Help"><p class="tiny muted" id="f1Help">First transition centre, in Hz (200–1000).</p></div>
+<div class="control"><label for="f2">Second phase edge · F2 <output id="f2Value">850 Hz</output></label><input id="f2" type="range" min="600" max="2600" step="10" value="850" aria-describedby="f2Help"><p class="tiny muted" id="f2Help">Second transition centre, in Hz (600–2600); must stay above F1.</p></div>
    <p class="tiny muted">Exploratory formant pairs, not a reproduction of the 1998 vowel-identification test. Different listeners may hear different qualities.</p>
   </div>
   <div id="complexControls" hidden>
-   <div class="control"><label for="f0">Implied fundamental · F0 <output id="f0Value">200 Hz</output></label><input id="f0" type="range" min="120" max="240" step="5" value="200"></div>
+   <div class="control"><label for="f0">Implied fundamental · F0 <output id="f0Value">200 Hz</output></label><input id="f0" type="range" min="120" max="240" step="5" value="200" aria-describedby="f0Help"><p class="tiny muted" id="f0Help">F0 in Hz sets spacing of phase bands 2–5; no band is placed at F0.</p></div>
    <p class="small muted" id="harmonicText">Phase bands at 400, 600, 800 and 1000 Hz. There is no phase band marking 200 Hz.</p>
    <button class="quiet-button" id="complexReset">Use the published 200 Hz example</button>
   </div>
 
-  <div class="control"><label for="width">Total phase-transition width <output id="widthValue">6%</output></label><input id="width" type="range" min="0.5" max="12" step="0.5" value="6"></div>
+<div class="control"><label for="width">Total phase-transition width <output id="widthValue">6%</output></label><input id="width" type="range" min="0.5" max="12" step="0.5" value="6" aria-describedby="widthHelp"><p class="tiny muted" id="widthHelp">Total width as a percentage of each transition centre; vowel mode starts at 0.5%.</p></div>
   <div class="control"><label for="background">Background phase relation</label><select id="background"><option value="normal">No global inversion</option><option value="inverted">Invert right channel globally</option></select></div>
   <div class="hint" id="modeHint">Listen for a faint pitch within the hiss. Compare it with “Same left signal in both ears.” Hearing only noise is a valid observation.</div>
   <p class="tiny muted">Changing the stimulus stops playback. Press Listen again to hear the new setting.</p>
@@ -67,37 +70,44 @@
    <div id="landmarks">Phase transition centred on 600 Hz</div>
   </div>
 
-  <div class="transport"><button class="primary" id="playButton">▶ Listen · 8 seconds</button><button class="stop" id="stopButton" disabled>■ Stop</button><button class="secondary" id="compareButton">Compare control → binaural</button></div>
+  <div class="transport"><button class="primary" id="playButton">▶ Listen · 5 seconds</button><button class="stop" id="stopButton" disabled>■ Stop</button><button class="secondary" id="compareButton">Compare control → binaural</button></div>
   <div id="status" class="status" role="status" aria-live="polite">Ready. Put on headphones and keep the system volume low.</div>
+  <div id="lifecycleStatus" class="tiny muted" role="status" aria-live="polite">State: idle</div>
   <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
 
   <h3>What reaches each ear?</h3>
   <div class="routes" aria-label="Listening configuration">
    <button class="route-button" data-route="binaural" aria-pressed="true">Binaural pair <small>Original left → left ear · phase-modified right → right ear</small></button>
-   <button class="route-button" data-route="ll" aria-pressed="false">Same left in both ears <small>Control · no interaural difference</small></button>
+<button class="route-button" data-route="ll" aria-pressed="false">BYPASS · Same left in both ears <small>Control · no interaural difference</small></button>
    <button class="route-button" data-route="rr" aria-pressed="false">Same right in both ears <small>Control · no interaural difference</small></button>
    <button class="route-button" data-route="left" aria-pressed="false">Left ear only <small>Right ear silent</small></button>
    <button class="route-button" data-route="right" aria-pressed="false">Right ear only <small>Left ear silent</small></button>
   </div>
   <div class="route-note" id="routeNote">The intended binaural relationship is present. A phantom pitch may be faint or lateralized.</div>
-  <div class="level"><div class="label-row"><label for="volume">Output level</label><output id="volumeValue">18%</output></div><input id="volume" type="range" min="0" max="60" step="1" value="18"><p class="tiny muted" style="margin:2px 0 0">Digital gain, not a measurement of headphone loudness. Keep a comfortable level.</p></div>
-  <div class="bottom-actions"><button class="quiet-button" id="referenceButton">Hear ordinary reference tone</button><button class="quiet-button" id="newNoiseButton">New noise realization</button></div>
+  <div class="level"><div class="label-row"><label for="volume">Output level <output id="volumeValue">18%</output></label></div><input id="volume" type="range" min="0" max="60" step="1" value="18" aria-describedby="volumeHelp"><p class="tiny muted" id="volumeHelp">Digital gain, 0–60%; not headphone loudness or SPL. Start with device volume low and raise only to a comfortable level.</p></div>
+ <p id="processingSafety" role="note" class="tiny muted">Mono, spatial/virtual surround, crossfeed, EQ, enhancement, and other processing can alter stereo cues. Keep medically necessary hearing aids and processing active and note them; change only optional settings you can safely change. Never raise playback level to force an effect.</p>
+  <div class="bottom-actions"><button class="quiet-button" id="referenceButton">Hear ordinary reference tone</button><button class="quiet-button" id="newNoiseButton">New noise realization</button><button class="quiet-button" id="resetButton">Reset settings</button></div>
+  <details id="controlHelp"><summary>Control help</summary><div class="details-body"><ul><li>The three tabs select one phase edge, two phase edges, or four phase bands. The one-edge centre is 200–1000 Hz (5 Hz steps; presets 300, 600, and 900 Hz).</li><li>Two-edge mode uses F1 200–1000 Hz and F2 600–2600 Hz (10 Hz steps; F2 stays above F1). Patterns A–D set F1/F2 pairs: 250/850, 650/950, 450/1250, and 250/2250 Hz.</li><li>Four-band mode places bands at 2×, 3×, 4×, and 5× F0. F0 ranges 120–240 Hz (5 Hz steps) and sets their spacing. Total transition width is 0.5–12% of each centre (0.5% steps). Background is normal (no global inversion) or inverted (right-channel phase flipped globally).</li><li>Software routes are binaural pair, same-left or same-right signal to both ears, or left/right ear only. Output gain is digital 0–60%, not calibrated loudness. Reset restores starting settings and keeps saved observations. No change, none, or unclear remains valid.</li></ul></div></details>
+<p class="tiny muted">The <strong>Use published 200 Hz example</strong> control resets F0, width, and background relation; it does not play audio.</p>
  </div>
 </section>
 
 <div class="info-grid">
- <section class="card"><h3>A good first listen</h3><ol class="steps"><li>Start with <strong>Phantom note · 600 Hz</strong> and press Listen.</li><li>Switch between <strong>Binaural pair</strong> and <strong>Same left in both ears</strong>. Listen after the short switching fade.</li><li>Try <strong>Vowel colours</strong> and compare the patterns at the same level.</li><li>Try <strong>Phantom harmonics</strong>. The ordinary reference button plays its implied fundamental separately.</li></ol><p class="tiny" style="margin-top:12px">If the effect is elusive, check that device mono audio and spatial enhancement are off. Try another pitch or background relation; increasing volume is not the goal.</p></section>
- <section class="card"><h3>What did you hear?</h3><p>Record an observation after listening. These are personal notes, not a hearing test or a score of brain activity.</p><textarea id="observation" maxlength="500" aria-label="Listening observation" placeholder="Optional: describe the sound, location, vowel, or difference you noticed."></textarea><div class="response-row"><button class="response-button" data-response="Only noise" disabled>Only noise</button><button class="response-button" data-response="A pitch" disabled>A pitch</button><button class="response-button" data-response="Vowel-like" disabled>Vowel-like</button><button class="response-button" data-response="Unsure" disabled>Unsure</button></div><div id="responseStatus" class="response-status" aria-live="polite">Listen first, then save an observation.</div><div class="bottom-actions"><button class="quiet-button" id="exportButton">Export observations</button><button class="quiet-button" id="clearButton">Clear observations</button></div></section>
+<section class="card"><h3>A good first listen</h3><ol class="steps"><li>Start with <strong>Phantom note · 600 Hz</strong> and press Listen.</li><li>Switch between <strong>Binaural pair</strong> and <strong>Same left in both ears</strong>. Listen after the short switching fade.</li><li>Try <strong>Vowel colours</strong> and compare the patterns at the same level.</li><li>Try <strong>Phantom harmonics</strong>. The ordinary reference button plays its implied fundamental separately.</li></ol></section>
+<section class="card"><h3>What did you hear?</h3><p>Save a response only after listening. Responses describe your report, not a hearing test or a score of brain activity.</p><textarea id="observation" maxlength="500" aria-label="Listening observation" placeholder="Optional: describe sound, location, vowel, or difference you noticed."></textarea><div class="response-row" role="group" aria-label="Listening response"><button class="response-button" data-response="no-sound" disabled>No sound</button><button class="response-button" data-response="noise-only" disabled>Noise only</button><button class="response-button" data-response="no-difference" disabled>No difference</button><button class="response-button" data-response="pitch" disabled>Pitch</button><button class="response-button" data-response="vowel-like" disabled>Vowel-like</button><button class="response-button" data-response="other" disabled>Other</button><button class="response-button" data-response="unclear" disabled>Unclear</button></div><div id="responseStatus" class="response-status" aria-live="polite">Listen first, then save a response.</div><div class="bottom-actions"><button class="quiet-button" id="exportButton">Export observations</button><button class="quiet-button" id="clearButton">Clear observations</button></div></section>
 </div>
+<p class="tiny muted">Turn on vowel labels only after listening if you want guided comparison. Saved responses label these as guided-after-listening; leave labels off for unprompted reports.</p>
+<section class="card" aria-labelledby="reportDimensions"><h3 id="reportDimensions">Separate perceptual reports</h3><p>These optional fields distinguish pitch, voice-like quality, and any speech or word impression. “Not assessed”, “none”, and “unclear” are separate reports. No speech target is presented, and reported recognition is not scored for correctness.</p><div class="control"><label for="pitchReport">Perceived pitch</label><select id="pitchReport"><option value="not-assessed">Not assessed</option><option value="reported">Reported</option><option value="none">None</option><option value="unclear">Unclear</option></select></div><div class="control"><label for="voiceReport">Voice-like impression</label><select id="voiceReport"><option value="not-assessed">Not assessed</option><option value="reported">Reported</option><option value="none">None</option><option value="unclear">Unclear</option></select></div><div class="control"><label for="recognitionReport">Speech or word recognition</label><select id="recognitionReport"><option value="not-assessed">Not assessed</option><option value="reported-unverified">Reported, unverified</option><option value="none">None</option><option value="unclear">Unclear</option></select></div></section>
 
-<section class="notes" aria-label="Methods and project notes">
+<section id="researchNotes" class="notes" aria-label="Methods and project notes">
  <details><summary>What this demonstrates—and what it does not</summary><div class="details-body"><p>This is an educational implementation of published stimulus principles, using newly generated audio. It is not the authors’ recording or a replication of their apparatus, sound-pressure levels, trial durations or listener results. It does not synthesize intelligible words.</p><table><thead><tr><th>Mode</th><th>Construction</th><th>Connection to the research</th></tr></thead><tbody><tr><td>Phantom note</td><td>One linear 360° phase transition in one noise channel. Default: 600 Hz, ±3%.</td><td>Huggins-pitch mechanism. The selected centre and extended listening duration are demonstration choices.</td></tr><tr><td>Vowel colours</td><td>Two cumulative 180° phase transitions at F1 and F2. Default total transition width: 0.5%.</td><td>Paired-edge mechanism in Culling, Summerfield &amp; Marshall (1998). Their abstract verifies 0.5% width for edge-pitch experiments 1–2; this demo does not claim to reproduce experiment 3’s exact parameters.</td></tr><tr><td>Phantom harmonics</td><td>360° transitions around harmonics 2–5 of F0. Default F0 = 200 Hz; centres 400, 600, 800, 1000 Hz; ±3% per transition.</td><td>Core complex-Huggins construction in Gockel, Carlyon &amp; Plack (2009), adapted to browser playback. They used 1-second stimuli with 40-ms ramps and laboratory level calibration.</td></tr></tbody></table><p>Vowel presets A–D borrow F1/F2 values from conventional vowels in Culling &amp; Darwin (1993), Table I: A 250/850; B 650/950; C 450/1250; D 250/2250 Hz. Applying these positions to this binaural explorer is an adaptation; their suggested labels are not guaranteed percepts.</p><p>The supporting noise remains audible. A perceived fundamental is not a physical tone secretly mixed into the stimulus. The reference button deliberately plays a conventional sine tone as a separate, clearly labelled comparison.</p></div></details>
  <details><summary>Signal construction and listening controls</summary><div class="details-body"><p>A seeded Gaussian-noise realization is constructed in the Fourier domain. Right-channel phase is modified while the left/right Fourier magnitudes are kept equal. Hermitian symmetry produces real waveforms. The common spectrum is broadly flat from 100 Hz to 6.8 kHz, with smooth transitions to zero below 50 Hz and above 8 kHz. These spectral tapers are demonstration choices.</p><p>Static periodic buffers are about 5–6 seconds at common sample rates and repeat if needed during an 8-second audition. A common scalar sets nominal RMS to 0.15 before the user gain; a shared peak limit reduces both channels together if necessary. No limiter, crossfeed, compressor, reverb or speech recording is inserted. Playback has short onset, offset and route-switching fades.</p><p>The stable, ungated buffers have matching magnitude spectra to numerical precision. That property alone does not prove that a listener cannot use some monaural cue. Left-only, right-only and same-channel-to-both-ear controls let you compare the actual experience. Route transitions themselves are not part of the test stimulus.</p><p>The app never sums left and right for its control conditions: summation can turn phase differences into ordinary spectral cancellations. Stop playback before changing stimulus parameters. Background inversion adds 180° to the right channel globally.</p><p>Observations stay in this browser when local storage is available; otherwise they remain in the current session. Export creates a JSON file. No microphone, account, network service, telemetry or upload is used.</p><p id="technicalStatus" class="numeric">Audio has not been generated yet.</p></div></details>
  <details><summary>Sources and the PHONOMA project</summary><div class="details-body"><p><strong>PHONOMA</strong> is a standalone phantom-voice experiment spun out of the Aurora discussion. Its focus is recognizable vocal structure carried by relationships between the ears. The first milestone is a clear, controllable vowel instrument; syllables and words remain research milestones.</p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/9637035/" target="_blank" rel="noopener noreferrer">Culling, Summerfield &amp; Marshall (1998): Dichotic pitches as illusions of binaural unmasking, I</a> · DOI 10.1121/1.423059.</li><li><a href="https://users.sussex.ac.uk/~cjd/papers/1993CullingDarwinJASA.pdf" target="_blank" rel="noopener noreferrer">Culling &amp; Darwin (1993): Perceptual separation of simultaneous vowels</a> · Table I supplies the illustrative conventional-vowel formant positions.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2869036/" target="_blank" rel="noopener noreferrer">Gockel, Carlyon &amp; Plack (2009): Pitch discrimination interference between binaural and monaural or diotic pitches</a> · DOI 10.1121/1.3132527.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/16454309/" target="_blank" rel="noopener noreferrer">Culling, Edmonds &amp; Hodder (2006): Speech perception from monaural and binaural information</a> · DOI 10.1121/1.2140806. Correlation-only sentence resynthesis had very low intelligibility in their tested conditions.</li></ul><p>Next experiments: repeatable vowel identification, slow vowel transitions, guided matching, then unfamiliar-word tests. Guided recognition and unprompted recognition will be recorded separately. This prototype demonstrates sound construction; personal audibility and speech recognition require listening.</p></div></details>
 </section>
-<footer><span>PHONOMA 0.1 · Original synthesis code · No external assets</span><span><kbd>Esc</kbd> stops audio · Playback stops when the page is hidden</span></footer>
+<footer><span>PHONOMA 0.2 · Original synthesis code · No external assets</span><span><kbd>Esc</kbd> stops audio · Playback stops when the page is hidden</span></footer>
 <noscript><p>This experiment requires JavaScript and Web Audio. Download the file and open it in a current desktop browser.</p></noscript>
 </main>
+<script src="apparatus-kernel.js"></script>
 <script id="dsp-core">
 /*
  * Phantom speech laboratory — static binaural stimulus generator.
@@ -353,6 +363,7 @@
     for (let i = 0; i < n; i++) {
       left[i] = realL[i] * gain;
       right[i] = realR[i] * gain;
+      if (!Number.isFinite(left[i]) || !Number.isFinite(right[i])) throw new Error('Non-finite synthesized sample at index ' + i + '.');
       rmsSumL += left[i] * left[i]; rmsSumR += right[i] * right[i];
       crossSum += left[i] * right[i];
       peakL = Math.max(peakL, Math.abs(left[i]));
@@ -366,11 +377,17 @@
     if (transitions.some(t => t.lower < c.lowHz || t.upper > c.highHz * 0.85)) {
       warnings.push('A transition overlaps the noise taper; its perceptual prominence may be reduced.');
     }
+    const rmsL = Math.sqrt(rmsSumL / n), rmsR = Math.sqrt(rmsSumR / n);
+    const peak = Math.max(peakL, peakR);
+    const signalDiagnostics = {
+      finite: true, sampleCount: n, channelCount: 2, sampleRate: c.sampleRate,
+      durationSeconds: n / c.sampleRate, peak,
+      rms: Math.sqrt((rmsSumL + rmsSumR) / (2 * n)), rmsPerChannel: [rmsL, rmsR]
+    };
     const meta = {
       version: VERSION, mode: c.mode, seed: c.seed,
       sampleRate: c.sampleRate, size: n, duration: n / c.sampleRate, binHz,
-      rmsL: Math.sqrt(rmsSumL / n), rmsR: Math.sqrt(rmsSumR / n),
-      peak: Math.max(peakL, peakR), peakL, peakR, gain,
+      rmsL, rmsR, peak, peakL, peakR, gain,
       requestedRms: c.targetRms, peakLimited: gain < targetGain,
       correlation: crossSum / Math.sqrt(rmsSumL * rmsSumR),
       centers: c.centers.slice(), widthPercent: c.widthPercent,
@@ -379,6 +396,7 @@
       lowHz: c.lowHz, highHz: c.highHz,
       spectralTiltDbPerOctave: c.spectralTiltDbPerOctave,
       imaginaryResidual, warnings,
+      signalDiagnostics,
       config: c
     };
     return { left, right, sampleRate: c.sampleRate, size: n, meta };
@@ -393,21 +411,28 @@
 <script>
 (() => {
  'use strict';
- const $ = id => document.getElementById(id);
+ const $ = id => document.getElementById(id), Kernel = window.LimenApparatusKernel;
  const KEY = 'phonoma-observations-v1';
  const presets = {A:{f1:250,f2:850,label:'OO'},B:{f1:650,f2:950,label:'AR'},C:{f1:450,f2:1250,label:'ER'},D:{f1:250,f2:2250,label:'EE'}};
+const neutralModeInfo={
+  huggins:{kicker:'PHYSICAL PATTERN · ONE PHASE BAND',title:'Same noise, one phase change',description:'Two seeded noise channels carry the same frequency magnitudes. The right channel has one narrow phase change at the selected centre.',hint:'Neutral: no particular sound or change is expected. Noise, no sound, no difference, and uncertainty are valid reports.'},
+  vowel:{kicker:'PHYSICAL PATTERN · TWO PHASE BANDS',title:'Two selected phase changes',description:'Two cumulative phase bands use the selected F1 and F2 centres. No speech recording or target word is played.',hint:'Neutral: describe only what you actually notice; no particular quality is expected.'},
+  complex:{kicker:'PHYSICAL PATTERN · FOUR PHASE BANDS',title:'Four selected bands',description:'Phase bands occupy harmonic numbers 2–5 of the selected F0; no band marks F0.',hint:'Neutral: report what you notice, including no sound, no change, or uncertainty.'}
+};
  const modeInfo = {
   huggins:{kicker:'Huggins pitch',title:'A note made from noise',description:'A narrow phase transition can create a faint pitch when the two channels reach separate ears. Neither channel contains an added sine tone.',hint:'Listen for a faint pitch within the hiss. Compare it with “Same left signal in both ears.” Hearing only noise is a valid observation.'},
   vowel:{kicker:'Culling · Summerfield · Marshall · mechanism explorer',title:'Two edges, a vowel-like colour',description:'Two narrow phase boundaries can give the noise a vowel-like quality. Compare static patterns before revealing their suggested vowel labels.',hint:'The patterns may sound subtly different, voice-like, or simply noisy. Listen first; the suggested labels are illustrative, not a correct-answer key.'},
   complex:{kicker:'Gockel · Carlyon · Plack · 2009',title:'Harmonics without a tonal fundamental',description:'Four binaural phase bands form a harmonic pattern. A lower pitch may emerge even though no phase transition marks that fundamental.',hint:'At the published default, the phase bands are at 400, 600, 800 and 1000 Hz. Listen for a pitch near 200 Hz; use the separately played ordinary reference if helpful.'}
  };
- const routeInfo = {binaural:'The intended binaural relationship is present. A phantom pitch may be faint or lateralized.',ll:'Control: the unmodified left signal reaches both ears. There is no interaural phase difference.',rr:'Control: the phase-modified right signal reaches both ears. There is no interaural phase difference.',left:'Only the left ear receives noise. Level is not increased to compensate.',right:'Only the right ear receives noise. Level is not increased to compensate.'};
+ const routeInfo = {binaural:'Binaural route: original noise reaches the left channel; phase-modified noise reaches the right.',ll:'BYPASS control: the unmodified left signal reaches both ears.',rr:'BYPASS control: the phase-modified right signal reaches both ears.',left:'Left ear only; no level compensation.',right:'Right ear only; no level compensation.'};
  const matrices = {binaural:[1,0,0,1],ll:[1,1,0,0],rr:[0,0,1,1],left:[1,0,0,0],right:[0,0,0,1]};
- let mode='huggins', route='binaural', seed=(globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] ?? Date.now())>>>0;
+ let mode='huggins',route='binaural',promptMode='neutral',hasListened=false,seed=(globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] ?? Date.now())>>>0;
+ const lifecycle=Kernel.createLifecycle();
  let audio=null, master=null, splitter=null, merger=null, gains=[], current=null, cache=null, job=null, ticket=0, comparisonTimer=null, animation=0, lastAudition=null;
  let observations=[]; let persistent=true;
  try {const stored=JSON.parse(localStorage.getItem(KEY)||'[]'); if(Array.isArray(stored)) observations=stored.slice(-200);} catch {persistent=false;}
  function setStatus(message,kind=''){ $('status').textContent=message; $('status').className='status '+kind; }
+ function setLifecycle(state){lifecycle.set(state);$('lifecycleStatus').textContent='State: '+state}
  function outputGain(){return Number($('volume').value)/100;}
  function options(){return {mode,pitch:+$('pitch').value,f1:+$('f1').value,f2:+$('f2').value,f0:+$('f0').value,widthPercent:+$('width').value,invertRight:$('background').value==='inverted',harmonics:[2,3,4,5],seed,lowHz:100,highHz:8000};}
  function setBusy(busy){$('playButton').disabled=busy; $('compareButton').disabled=busy; $('referenceButton').disabled=busy||mode==='vowel'; $('stopButton').disabled=!busy&&!current;}
@@ -416,10 +441,12 @@
  function fadeNode(param,value,seconds=.06){if(!audio)return; const now=audio.currentTime;if(param.cancelAndHoldAtTime)param.cancelAndHoldAtTime(now);else{const v=param.value;param.cancelScheduledValues(now);param.setValueAtTime(v,now);}param.linearRampToValueAtTime(value,now+seconds);}
  function finishVisual(){cancelAnimationFrame(animation);$('progressFill').style.width='0%';setBusy(false);}
  function stop(message='Stopped.'){
+  const wasActive=!!current||!!job||['configured','ready','presenting','response'].includes(lifecycle.state);
   ++ticket;cancelJob();cancelComparison();
   const old=current;current=null;
   if(old){const now=audio.currentTime;old.envelope.gain.cancelScheduledValues(now);old.envelope.gain.setValueAtTime(old.envelope.gain.value,now);old.envelope.gain.linearRampToValueAtTime(0,now+.035);try{old.source.stop(now+.045);}catch{} }
-  finishVisual(); if(message)setStatus(message);
+  document.querySelectorAll('[data-response]').forEach(b=>b.disabled=true);lastAudition=null;finishVisual();if(message)setStatus(message);
+  if(wasActive)setLifecycle('cancelled');
  }
  function setRoute(value,manual=true){
   if(!matrices[value])return;if(manual)cancelComparison();route=value;
@@ -460,38 +487,57 @@
   const begin=audio.currentTime+.025;const end=begin+duration;
   envelope.gain.setValueAtTime(0,begin);envelope.gain.linearRampToValueAtTime(1,begin+.045);envelope.gain.setValueAtTime(1,end-.06);envelope.gain.linearRampToValueAtTime(0,end);
   const active={source,envelope,begin,end,duration,kind};current=active;
+  setLifecycle('presenting');
   source.onended=()=>{source.disconnect();envelope.disconnect();if(current===active){current=null;cancelComparison();finishVisual();setStatus(kind==='reference'?'Reference finished. The main experiment contains no added tone.':'Finished. Compare a control or record what you heard.');}};
+  if(kind==='reference'){const onended=source.onended;source.onended=()=>{onended();if(lifecycle.state==='presenting')setLifecycle('ready')};}
+  const finishSource=source.onended;source.onended=()=>{const completed=current===active;finishSource();if(completed&&kind==='stimulus'){hasListened=true;update();}};
   source.start(begin);source.stop(end+.01);setBusy(false);$('stopButton').disabled=false;
   function frame(){if(current!==active)return;const fraction=Math.max(0,Math.min(1,(audio.currentTime-begin)/duration));$('progressFill').style.width=(fraction*100)+'%';animation=requestAnimationFrame(frame);}frame();
  }
  async function start(compare=false){
+  hasListened=false;update();
   stop(null);const myTicket=++ticket;setBusy(true);setStatus('Preparing a new noise sample…');
+  setLifecycle('configured');
   try{
    await ensureAudio();if(myTicket!==ticket)return;
+   setLifecycle('ready');
    const cfg={...options(),sampleRate:audio.sampleRate,size:Math.min(1048576,2**Math.ceil(Math.log2(audio.sampleRate*5.45)))};
+   setLifecycle('presenting');
    const result=await generate(cfg);if(myTicket!==ticket)return;
+   setLifecycle('ready');
    const buffer=audio.createBuffer(2,result.size,result.sampleRate);buffer.copyToChannel(result.left,0);buffer.copyToChannel(result.right,1);
    if(compare)setRoute('ll',false);
-   lastAudition={config:result.meta.config,route,volume:outputGain(),kind:'stimulus',metadata:{duration:result.meta.duration,binHz:result.meta.binHz,rmsL:result.meta.rmsL,rmsR:result.meta.rmsR,peak:result.meta.peak}};
+   lastAudition={config:result.meta.config,route,volume:outputGain(),kind:'stimulus',metadata:{duration:result.meta.duration,binHz:result.meta.binHz,rmsL:result.meta.rmsL,rmsR:result.meta.rmsR,peak:result.meta.peak,signalDiagnostics:result.meta.signalDiagnostics}};
    document.querySelectorAll('[data-response]').forEach(b=>b.disabled=false);
    $('technicalStatus').textContent='Sample rate '+result.sampleRate.toLocaleString()+' Hz · '+result.size.toLocaleString()+' samples · noise period '+result.meta.duration.toFixed(3)+' s · bin spacing '+result.meta.binHz.toFixed(4)+' Hz · seed '+seed+' · RMS before volume '+result.meta.rmsL.toFixed(5)+' / '+result.meta.rmsR.toFixed(5)+' · shared peak '+result.meta.peak.toFixed(4)+(result.meta.warnings.length?' · '+result.meta.warnings.join(' '):'');
-   playBuffer(buffer,8,'stimulus');
-   setStatus(compare?'First 3 seconds: same left signal in both ears. Then the binaural pair.':'Playing · '+document.querySelector('[data-route="'+route+'"]').firstChild.textContent.trim(),'playing');
-   if(compare)comparisonTimer=setTimeout(()=>{comparisonTimer=null;if(current?.source){setRoute('binaural',false);setStatus('Now: binaural pair. Listen for a change in pitch or quality.','playing');}},3050);
+   playBuffer(buffer,5,'stimulus');
+   setLifecycle('response');
+   setStatus(compare?'First 2 seconds: same left signal in both ears. Then the binaural pair.':'Playing · '+document.querySelector('[data-route="'+route+'"]').firstChild.textContent.trim(),'playing');
+   if(compare)comparisonTimer=setTimeout(()=>{comparisonTimer=null;if(current?.source){setRoute('binaural',false);setStatus('Now: binaural pair. Listen for a change in pitch or quality.','playing');}},2050);
   }catch(error){if(myTicket!==ticket)return;stop(null);setStatus(error.message,'error');}
  }
  async function reference(){
   if(mode==='vowel')return;stop(null);const myTicket=++ticket;setBusy(true);
   try{await ensureAudio();if(myTicket!==ticket)return;setRoute('binaural',false);const f=mode==='complex'?+$('f0').value:+$('pitch').value;const buffer=audio.createBuffer(2,Math.ceil(audio.sampleRate*1.5),audio.sampleRate);const data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=.065*Math.sin(2*Math.PI*f*i/audio.sampleRate);buffer.copyToChannel(data,1);lastAudition=null;document.querySelectorAll('[data-response]').forEach(b=>b.disabled=true);playBuffer(buffer,1.4,'reference');setStatus('Ordinary '+f+' Hz reference tone · this is NOT the binaural illusion.','playing');}catch(error){if(myTicket!==ticket)return;stop(null);setStatus(error.message,'error');}
  }
- function invalidate(){stop('Setting changed. Press Listen to hear the new stimulus.');cache=null;lastAudition=null;document.querySelectorAll('[data-response]').forEach(b=>b.disabled=true);update();}
+ function invalidate(){stop('Setting changed. Press Listen to hear the new stimulus.');cache=null;lastAudition=null;hasListened=false;document.querySelectorAll('[data-response]').forEach(b=>b.disabled=true);$('showLabels').checked=false;update();setConfigured();}
+ function setConfigured(){setLifecycle('configured');setLifecycle('ready')}
  function update(){
   ['pitch','f1','f2','f0'].forEach(id=>$(id+'Value').textContent=$(id).value+' Hz');$('widthValue').textContent=Number($('width').value)+'%';$('volumeValue').textContent=$('volume').value+'%';
-  const info=modeInfo[mode];$('modeKicker').textContent=info.kicker;$('modeTitle').textContent=info.title;$('modeDescription').textContent=info.description;$('modeHint').textContent=info.hint;
+  const info=promptMode==='guided'?modeInfo[mode]:neutralModeInfo[mode];$('promptMode').value=promptMode;$('modeKicker').textContent=info.kicker;$('modeTitle').textContent=info.title;$('modeDescription').textContent=info.description;$('modeHint').textContent=info.hint;
+  const prompted=promptMode==='guided'||hasListened;
+  const cards=document.querySelectorAll('.info-grid section.card');
+  if(cards[0])cards[0].hidden=promptMode==='neutral';
+  $('guidedLabelsControl').hidden=promptMode!=='guided';
+  $('showLabels').disabled=promptMode!=='guided';
+  $('reportDimensions').parentElement.hidden=!prompted;
+  $('referenceButton').hidden=promptMode==='neutral'&&!observations.some(item=>item.instruction_mode==='neutral');
+  $('researchNotes').hidden=promptMode!=='guided';
+  document.querySelectorAll('[data-response]').forEach(button=>{if(button.dataset.response==='pitch'||button.dataset.response==='vowel-like')button.hidden=!prompted});
   ['huggins','vowel','complex'].forEach(m=>$(m+'Controls').hidden=m!==mode);
   document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.mode===mode));b.tabIndex=b.dataset.mode===mode?0:-1;});$('experiment').setAttribute('aria-labelledby','tab-'+mode);
   document.querySelectorAll('[data-pitch]').forEach(b=>b.classList.toggle('active',+b.dataset.pitch===+$('pitch').value));
-  document.querySelectorAll('[data-vowel]').forEach(b=>{const p=presets[b.dataset.vowel];b.classList.toggle('active',p.f1===+$('f1').value&&p.f2===+$('f2').value);b.textContent='Pattern '+b.dataset.vowel+($('showLabels').checked?' · '+p.label:'');});
+  document.querySelectorAll('[data-vowel]').forEach(b=>{const p=presets[b.dataset.vowel];b.classList.toggle('active',p.f1===+$('f1').value&&p.f2===+$('f2').value);b.textContent='Pattern '+b.dataset.vowel+(promptMode==='guided'&&hasListened&&$('showLabels').checked?' · '+p.label:'');});
   const f0=+$('f0').value;$('harmonicText').textContent='Phase bands at '+[2,3,4,5].map(h=>h*f0).join(', ')+' Hz. There is no phase band marking '+f0+' Hz.';
   $('referenceButton').disabled=!!job||mode==='vowel';drawPhase();
  }
@@ -506,11 +552,14 @@
   svg+='<path d="'+d+'" fill="none" stroke="#b9edcb" stroke-width="2.2"/><text x="429" y="141" text-anchor="end" fill="#7d8b95" font-size="9">frequency · Hz · logarithmic scale</text>';
   $('phasePlot').innerHTML=svg;$('phaseRange').textContent='0–'+Math.round(upper*180/Math.PI)+'° · unwrapped';$('landmarks').textContent=c.centers.map((f,i)=>(mode==='vowel'?'F'+(i+1)+': ':'')+f+' Hz').join('  ·  ');
  }
- function saveObservation(label){
+ function saveObservation(response){
   if(!lastAudition||lastAudition.kind!=='stimulus')return;
-  const entry={at:new Date().toISOString(),version:'0.1',heard:label,note:$('observation').value.trim(),...JSON.parse(JSON.stringify(lastAudition))};observations.push(entry);observations=observations.slice(-200);
+  const heard={ 'no-sound':'No sound', 'noise-only':'Noise only', 'no-difference':'No difference', pitch:'Pitch', 'vowel-like':'Vowel-like', other:'Other', unclear:'Unclear' }[response];if(!heard)return;
+  const entry={at:new Date().toISOString(),version:'0.2.0',response,heard,note:$('observation').value.trim(),...JSON.parse(JSON.stringify(lastAudition))};observations.push(entry);observations=observations.slice(-200);
+  Object.assign(entry,{perceived_pitch:$('pitchReport').value,voice_like_impression:$('voiceReport').value,speech_word_recognition:$('recognitionReport').value,instruction_mode:promptMode,guided_labels_shown:promptMode==='guided'&&hasListened&&$('showLabels').checked});
+  setLifecycle('recorded');
   try{localStorage.setItem(KEY,JSON.stringify(observations));}catch{persistent=false;}
-  $('observation').value='';$('responseStatus').textContent='Saved: '+label+' · '+observations.length+' observations'+(persistent?' in this browser.':' in this session.');
+  $('observation').value='';$('responseStatus').textContent='Saved: '+heard+' · '+observations.length+' observations'+(persistent?' in this browser.':' in this session.');update();
  }
  $('playButton').addEventListener('click',()=>start(false));$('compareButton').addEventListener('click',()=>start(true));$('stopButton').addEventListener('click',()=>stop());$('referenceButton').addEventListener('click',reference);
  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;$('width').value=mode==='vowel' ? 0.5 : 6;$('background').value='normal';invalidate();}));
@@ -518,19 +567,21 @@
  document.querySelectorAll('[data-pitch]').forEach(b=>b.addEventListener('click',()=>{$('pitch').value=b.dataset.pitch;invalidate();}));
  document.querySelectorAll('[data-vowel]').forEach(b=>b.addEventListener('click',()=>{const p=presets[b.dataset.vowel];$('f1').value=p.f1;$('f2').value=p.f2;invalidate();}));
  ['pitch','f1','f2','f0','width'].forEach(id=>$(id).addEventListener('input',()=>{if(+$('f2').value<=+$('f1').value){if(id==='f1')$('f2').value=+$('f1').value+100;else $('f1').value=+$('f2').value-100;}invalidate();}));
- $('background').addEventListener('change',invalidate);$('showLabels').addEventListener('change',update);
+ $('background').addEventListener('change',invalidate);$('showLabels').addEventListener('change',update);$('promptMode').addEventListener('change',()=>{promptMode=$('promptMode').value;invalidate();});$('resetButton').addEventListener('click',()=>{promptMode='neutral';$('promptMode').value='neutral';update();});
  $('complexReset').addEventListener('click',()=>{$('f0').value=200;$('width').value=6;$('background').value='normal';invalidate();});
+ $('resetButton').addEventListener('click',()=>{$('pitch').value=600;$('f1').value=250;$('f2').value=850;$('f0').value=200;$('width').value=6;$('background').value='normal';$('volume').value=18;$('showLabels').checked=false;seed=1;$('tab-huggins').click();setRoute('binaural');if(master)fadeNode(master.gain,outputGain(),.035);});
+ setConfigured();
  $('volume').addEventListener('input',()=>{$('volumeValue').textContent=$('volume').value+'%';if(master)fadeNode(master.gain,outputGain(),.035);if(lastAudition&&current?.kind==='stimulus')lastAudition.volume=outputGain();});
  $('newNoiseButton').addEventListener('click',()=>{seed=(seed+0x9e3779b9)>>>0;invalidate();setStatus('New noise realization selected. Press Listen.');});
  document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>setRoute(b.dataset.route)));
  document.querySelectorAll('[data-response]').forEach(b=>b.addEventListener('click',()=>saveObservation(b.dataset.response)));
- $('exportButton').addEventListener('click',()=>{const payload={project:'PHONOMA',version:'0.1',exportedAt:new Date().toISOString(),observations};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Phonoma_Observations.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);$('responseStatus').textContent='Exported '+observations.length+' observations.';});
+ $('exportButton').addEventListener('click',()=>{const manifest=Kernel.createManifest({schema:'limen.phonoma-observations/2',apparatus:'AUD-001',version:'0.2.0',exportedAt:new Date().toISOString(),generator:{name:'PhantomDSP',version:PhantomDSP.VERSION},seed:null,settings:{mode,route,output_gain:outputGain()},diagnostics:{observation_count:observations.length,verified_signal_count:observations.filter(item=>item.metadata?.signalDiagnostics?.finite===true).length}}),payload={project:'PHONOMA',manifest,observations};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Phonoma_Observations.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);$('responseStatus').textContent='Exported '+observations.length+' observations.';});
  $('clearButton').addEventListener('click',()=>{observations=[];try{localStorage.removeItem(KEY);}catch{}$('responseStatus').textContent='Observations cleared.';});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')stop();});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Paused because the page is hidden.');});window.addEventListener('pagehide',()=>{stop(null);if(audio)audio.close().catch(()=>{});});
  if(observations.length)$('responseStatus').textContent=observations.length+' previous observations are available for export.';
  update();
  // Minimal read-only state for diagnostics; not a substitute for listening tests.
- window.PhonomaLab={getState:()=>({mode,route,seed,playing:!!current,generating:!!job,audioState:audio?.state||'not-created',observations:observations.length,lastAudition:!!lastAudition})};
+ window.PhonomaLab={getState:()=>({mode,route,seed,lifecycle:lifecycle.state,playing:!!current,generating:!!job,audioState:audio?.state||'not-created',observations:observations.length,lastAudition:!!lastAudition})};
 })();
 </script>
 </body>

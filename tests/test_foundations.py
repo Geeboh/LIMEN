@@ -41,7 +41,7 @@ class TestFoundations(unittest.TestCase):
             self.assertNotRegex(html,r'<script\s[^>]*src=["\']https?://',p.name)
     def test_links_in_index(self):
         html=(ROOT/'app/index.html').read_text()
-        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
+        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','experiments/visual-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
             self.assertIn('href="'+path+'"',html)
             self.assertTrue((ROOT/'app'/path).is_file(),path)
         self.assertIn('href="observations/OBS-0010.html"',html)
@@ -51,12 +51,26 @@ class TestFoundations(unittest.TestCase):
         archives=(ROOT/'app/archives.html').read_text()
         self.assertIn('href="observations/OBS-0008.html"',archives)
         self.assertTrue((ROOT/'app/observations/OBS-0008.html').is_file())
+    def test_visual_lab_is_local_and_registered_as_unvalidated(self):
+        page=(ROOT/'app/experiments/visual-lab.html').read_text(encoding='utf-8')
+        self.assertIn('Banica &amp; Schwarzkopf (2016)',page)
+        self.assertIn('CC BY 4.0',page)
+        self.assertIn('this page uses no masking or flicker.',page)
+        self.assertNotIn('src="https://',page)
+        self.assertNotIn('src="http://',page)
+        self.assertIn('href="experiments/visual-lab.html"',(ROOT/'app/index.html').read_text(encoding='utf-8'))
+        record=next(row for row in self.experiments if row['id']=='VIS-001')
+        self.assertEqual(record['source_ids'],['SRC-019'])
+        self.assertEqual(record['status'],'prototype_not_perceptually_validated')
+        self.assertIn('explicit_start',record['safety'])
+        self.assertIn('stop_control',record['safety'])
     def test_department_scenes_are_offline_and_linked(self):
         scenes={
             'research.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0010.html','observations/OBS-0009.html'),
-            'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0010.html','observations/OBS-0009.html'),
+            'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','experiments/visual-lab.html','observations/OBS-0010.html','observations/OBS-0009.html'),
             'calibration.html':('index.html','experiments.html','research.html','observations/OBS-0010.html','observations/OBS-0009.html'),
             'archives.html':('index.html','observations/OBS-0001.html','observations/OBS-0010.html','observations/OBS-0009.html','reassurance/PR-0001.html'),
+            'induction.html':('index.html','experiments.html','calibration.html','research.html','experiments/phonoma-lab.html','experiments/boundary-lab.html'),
         }
         portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
         for name in scenes:
@@ -68,19 +82,32 @@ class TestFoundations(unittest.TestCase):
             self.assertIn('<a class="skip-link" href="#main-content">',html)
             self.assertIn('<main id="main-content">',html)
             self.assertTrue((ROOT/'app/assets/scenes.css').is_file())
-            self.assertNotRegex(html,r'<script\b',name)
+            if name == 'calibration.html':
+                self.assertEqual(html.count('<script>'),1)
+                self.assertEqual(html.count('</script>'),1)
+            else:
+                self.assertNotRegex(html,r'<script\b',name)
             for target in targets:
                 self.assertIn(f'href="{target}"',html)
             for target in re.findall(r'(?:href|src)="([^"]+)"',html):
                 if not target.startswith(('http:','https:','#','mailto:')):
                     self.assertTrue((page.parent/target.split('#',1)[0]).is_file(),f'{name}: {target}')
-        self.assertIn('No calibration protocol or calibrated apparatus is represented', (ROOT/'app/calibration.html').read_text())
+        self.assertIn('No physical calibration protocol or calibrated apparatus is represented',(ROOT/'app/calibration.html').read_text())
+        calibration=(ROOT/'app/calibration.html').read_text(encoding='utf-8')
+        self.assertIn('Physical calibration remains unverified.',calibration)
+        self.assertIn('No microphone, recording, response storage, or network is used.',calibration)
+        self.assertIn('do not establish actual output, channel routing, SPL, calibrated output, hearing safety',calibration)
         self.assertIn('href="external-reference.html"',portal)
         self.assertIn('aria-label="Service access B-00"',portal)
         css=(ROOT/'app/assets/scenes.css').read_text(encoding='utf-8')
         self.assertIn('font-family: var(--brand-font)',css)
         self.assertIn('min-height: 44px',css)
         self.assertNotRegex(css,r'@import\b|https?://')
+    def test_induction_is_offline_and_explains_the_safe_path(self):
+        page=(ROOT/'app/induction.html').read_text(encoding='utf-8')
+        self.assertNotRegex(page,r'<script\b')
+        for phrase in ('no-audio path','18% digital gain','not SPL','Left ear only','Right ear only','external EQ','spatial audio','STOP','Reset settings','Skip response','downloads a local JSON file','Clear observations','Unclear'):
+            self.assertIn(phrase.casefold(),page.casefold())
     def test_custodial_access_stays_discreet_and_preserves_notes(self):
         portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
         navigation=portal.split('</nav>',1)[0]

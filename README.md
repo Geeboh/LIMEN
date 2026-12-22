@@ -17,6 +17,7 @@ The facility and its departments are fictional. LIMEN Research and the Departmen
 ### Enter the facility now
 
 **Zero install:** open [`app/index.html`](app/index.html) in a modern browser. The Reception portal works with no network. Select either:
+Optional local [Visitor Induction](app/induction.html) offers a no-audio first trial, apparatus limits, controls, and safe-use guidance.
 
 - **PHONOMA / Auditory Fabrication** — experimental Huggins pitch, paired-edge vowel patterns, complex Huggins pitch; headphones and comfortable volume advised. This is an educational adaptation, not a replicated study.
 - **Boundary Division / Cue Disagreement** — a genuine interactive audio/visual cue interface with response logging and local JSON export. Not a validated ventriloquism protocol.

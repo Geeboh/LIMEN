@@ -33,6 +33,8 @@ for rel in ('index.html','research.html','experiments.html','calibration.html','
     check((app/rel).is_file(),f'Site asset {rel}')
 check((app/'observations/OBS-0009.html').is_file(),'Site asset observations/OBS-0009.html')
 check((app/'observations/OBS-0010.html').is_file(),'Site asset observations/OBS-0010.html')
+check((app/'induction.html').is_file(),'Site asset induction.html')
+check((app/'experiments/visual-lab.html').is_file(),'Site asset experiments/visual-lab.html')
 obs_page=app/'observations/OBS-0010.html'
 obs_html=obs_page.read_text(encoding='utf-8')
 check(r'href=\"' not in obs_html and r'src=\"' not in obs_html,'OBS-0010 href/src attributes use valid quotes')
@@ -52,13 +54,17 @@ scene_edges={
     'experiments.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0010.html'),
     'calibration.html':('index.html','experiments.html','research.html','observations/OBS-0010.html'),
     'archives.html':('index.html','observations/OBS-0001.html','observations/OBS-0010.html','reassurance/PR-0001.html'),
+    'induction.html':('index.html','experiments.html','calibration.html','research.html','experiments/phonoma-lab.html','experiments/boundary-lab.html'),
 }
 for name, targets in scene_edges.items():
     page=(app/name).read_text(encoding='utf-8')
     for target in targets:
         check(f'href="{target}"' in page,f'{name} links to {target}')
     check('href="assets/scenes.css"' in page and (app/'assets/scenes.css').is_file(),f'{name} uses shared local scene CSS')
-    check(not re.search(r'<script\b',page,re.I),f'{name} remains static HTML')
+    if name == 'calibration.html':
+        check(page.count('<script>') == 1 and page.count('</script>') == 1, f'{name} has one local inline script')
+    else:
+        check(not re.search(r'<script\b', page, re.I), f'{name} remains static HTML')
     for target in re.findall(r'(?:href|src)="([^"]+)"',page):
         if not target.startswith(('http:','https:','#','mailto:')):
             check((app/target.split('#',1)[0]).is_file(),f'{name} local target exists: {target}')

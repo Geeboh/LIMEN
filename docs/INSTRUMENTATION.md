@@ -6,10 +6,13 @@ The department has a strict policy against assuming processes are healthy becaus
 
 - Timestamp and trial/run IDs, parameters and deterministic seeds.
 - Start, stop, pause, cancellation, teardown and state transitions.
-- Audio context state, sample rate, actual channel routing, digital gain, peak/RMS and source duration.
+- AudioContext state, sample rate, destination channel count and requested software pan; never label these as actual routing, measured output or SPL.
 - Visual refresh characteristics, frame drops, focus changes and precision limits if relevant.
 - Record unexpected browser exceptions, unsupported APIs, memory/CPU warnings and permission failures.
 - Explicitly distinguish **software passed tests** from **participant perceived effect**.
+## FC-003 software route check
+
+The calibration page plays a short 440 Hz sine only after a route button is pressed. Left/right/center values configure a software `StereoPannerNode`; they do not verify a physical speaker, headphone, channel path, calibrated output, or hearing safety. STOP invalidates any pending resume and silences an active source; Reset returns the UI to idle. If Web Audio or stereo panning is unsupported, fail visibly without fallback. The check has no microphone, recording, storage, or network behavior.
 
 ## Failed deployment or hanging process
 

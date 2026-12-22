@@ -26,6 +26,18 @@
       "validations": ["static_lint_pending", "actual_browser_qualification_pending"]
     },
     {
+      "id": "VIS-001",
+      "title": "Visual Completion Lab",
+      "department": "Office of Missing Objects",
+      "type": "educational_adaptation",
+      "status": "prototype_not_perceptually_validated",
+      "entry": "app/experiments/visual-lab.html",
+      "source_ids": ["SRC-019"],
+      "equipment": ["steady_display"],
+      "safety": ["comfortable_viewing", "explicit_start", "stop_control", "no_hidden_capture", "no_masking_or_flicker"],
+      "validations": ["seeded_order_stop_export_tests_passed", "file_and_loopback_browser_smoke_passed", "perceptual_validation_unperformed"]
+    },
+    {
       "id": "COM-001",
       "title": "The Absent Experience",
       "department": "Experience Composition",

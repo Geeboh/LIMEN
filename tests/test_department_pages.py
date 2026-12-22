@@ -48,7 +48,11 @@ class DepartmentPageTests(unittest.TestCase):
             self.assertEqual(attribute(tile_img.group(), "alt"), "")
             self.assertEqual(attribute(tile_img.group(), "loading"), "lazy")
             self.assertEqual(attribute(tile_img.group(), "decoding"), "async")
-            self.assertNotRegex(page, r"<script\b")
+            if page_name == "calibration.html":
+                self.assertEqual(page.count("<script>"), 1)
+                self.assertEqual(page.count("</script>"), 1)
+            else:
+                self.assertNotRegex(page, r"<script\b")
 
     def test_custodial_routes_preserve_notes_and_clear_exits(self):
         closet_path = ROOT / "app/custodial/closet.html"
