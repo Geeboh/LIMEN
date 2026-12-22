@@ -3,6 +3,74 @@
 This is the shared technical version history. Research Dispatches and Public Reassurance notices remain separate publications and link to their own records.
 
 ## [Unreleased]
+### FC-003 · Functional Calibration (2026-12-22)
+- Added an explicit, user-triggered left/right/center 440 Hz software route check to `app/calibration.html`, with low-device-volume guidance, STOP/Reset, visible AudioContext and destination diagnostics, and clear unsupported/error states.
+- STOP invalidates a pending resume and silences the active oscillator. No microphone, recording, autosave, or network. Software pan/destination values do not demonstrate physical routing, measured output, SPL, calibrated output, or hearing safety; physical calibration remains unverified.
+- **LIMEN Research:** Excited to offer visitors a clear route check before interpreting audio. No device measurement or participant result was collected.
+- **Public Reassurance:** Browser audio settings do not verify physical channel routing, calibration, output level, or hearing safety.
+- **Janitor:** Check the plug at both ends before blaming left.
+- Validation: validator reported 0 problems; full unittest passed 48; runtime suite passed 16; kernel and extracted page script syntax checks and both diff checks passed. Headless Chromium 159 checked `file://` and allowlisted loopback at five viewports, keyboard and touch STOP, and zero external requests/errors. No physical measurement/calibration result is claimed; no stage, commit, or publication.
+### AUD-001 / BDY-001 · Foundation verification (2026-12-22)
+- Rechecked existing apparatus controls in managed headless Chromium on `file://` and an allowlisted loopback copy at 320×844, 390×844, 844×390, 768×1024, and 1280×900. Both pages had no horizontal overflow or external requests.
+- PHONOMA: no autoplay; binaural/same-left/same-right/left-only/right-only routes; compare and reference; STOP/resume/reset; labels/help; local response, export download, and clear. Fixed the observed STOP defect: it silenced playback but left stale “Playing” status and Stop enabled. STOP now resets the visible progress/status and permits replay.
+- BDY: manual and seeded neutral/guided trials; all four cue conditions; none/unclear/skip/confidence; aligned/offset guard; active STOP and stale-response rejection; reset, export download, and clear. Keyboard/touch controls worked.
+- **LIMEN Research:** Glad the route and response controls can be checked before any claims are made. No participant result was collected.
+- **Public Reassurance:** Browser checks validate UI flow only; they do not establish physical sound routing, audibility, or perceptual effects.
+- **Janitor:** Keep the plugs labelled; the speaker does not read the screen.
+- Verification: `python3 tools/validate.py` exited 0; full unittest passed 48; runtime tests passed 16; kernel and extracted PHONOMA/BDY/calibration scripts passed `node --check`; both diff checks passed. No stage, commit, or publication.
+### VIS-001 · Visual Completion Lab (2026-12-21)
+- Added `app/experiments/visual-lab.html`, linked from Reception and Experiments. Seeded shuffle presents aligned-inducer contour hypothesis, 180° rotated-inducer control, and real-contour control under a selected neutral or guided prompt. Explicit Start/STOP/Reset, none/unclear/skip/confidence responses, and versioned user-triggered JSON export; no auto-save, masking, or flicker.
+- Added registry entry using only `SRC-019`, with `prototype_not_perceptually_validated`. Page states the owner-supplied source limits, CSS-pixel/timing limits, and that this is not a replication; no figures or data reused.
+- **LIMEN Research:** Excited that a first-time visitor can compare the three conditions without a hidden start. No participant result was collected.
+- **Public Reassurance:** Headless browser checks confirm route and controls, not visitor comprehension, perception, accessibility, or physical qualification.
+- **Janitor:** Wipe fingerprints from the screen; smudges are not a control condition.
+- Managed Chromium 159 checked standalone `file://` and allowlisted loopback at 320×844, 390×844, 844×390, 768×1024, and 1280×900; keyboard, simulated touch, STOP, and zero external requests/errors. No human, screen-reader, or physical-display result is claimed.
+- Validation: `python3 tools/validate.py` exited 0; full unittest passed 48; runtime suite passed 13; kernel and inline-JS syntax checks and both diff checks exited 0. No staged changes or publication.
+
+
+### Optional offline Visitor Induction (2026-12-21)
+- Added `app/induction.html`, linked from Reception and Experiments. The optional static guide is hosted in-world by Public Reassurance, supplies Research facts and a short Janitor equipment note, and covers a no-audio first trial, safe audio setup, controls, reports, recovery, local data, export, and delete.
+- Added touch-sized Reception guide navigation and accessible inline PHONOMA/BDY control help. Headless browser review covered file:// and loopback layouts/navigation; no hardware, screen-reader, human, or SPL qualification is claimed. Work remains unpublished and uncommitted.
+### LIMEN Research dispatch · OBS-0012 — A record with its limits in view (2026-12-22)
+- Added the unpublished PX-T05 Research docket and in-world digest. This dispatch record does not represent the full PX-T01–04 implementation. Wider changes include `atlas/bibliography.json`, `atlas/phenomena.json`, generated `app/assets/atlas-seed.js`, `app/experiments/phonoma-lab.html`, and `tests/experiment-runtime.test.js`. Existing kernel and Boundary candidates were reused for qualification, not edited by this dispatch update.
+- **PASS:** `python3 tools/validate.py` status 0; `python3 -m unittest discover -s tests -v` 48; `node --test tests/experiment-runtime.test.js` 18; kernel `node --check`; two PHONOMA and one Boundary inline scripts parsed.
+- **PASS:** Headless Chromium file:// and allowlisted loopback checked both apparatuses at 320×720, 390×844, 844×390, 768×1024, and 1280×800. No overflow or page errors; help, keyboard, touch, STOP, and Reset passed. Focused capture: 43 requests (PHONOMA 14/17; Boundary 6/6), zero off-origin.
+- **PASS:** Private-temp activity smoke: 62 snapshot/visitor entries, 35 scientific, three-voice order, bounded fields, and existing record links. Synthetic PX-T02/PX-T03/AUD-001/PX-T04/BDY-001 entries each had all three voices; no feed commit generated.
+- **PASS:** All 25 protected OBS-0010 hashes matched; `AGENTS.md` and `.gitignore` unchanged.
+- **SKIP:** `git diff --check`, `git diff --cached --check`, and separate `rev-list` count not run.
+- **Resolved initial failures:** two runtime-test fixture mistakes, initial public source-revision rejection, and browser harness API/predicate errors were corrected before final passes.
+- M1 remains partial. Some primary methods, sample details, controls, conflicts, and rights remain unverified. No participant results; hardware/physical routing/SPL, human listening, and actual 200% zoom remain unverified. No staging, commit, deployment, or publication.
+- **LIMEN Research:** EIGHTEEN runtime tests and five viewports! Interfaces pass; the atlas still has unanswered source questions.
+- **Public Reassurance (checkpoint reaction, not a PR notice):** These checks establish interface behavior, not participant outcomes, physical audio qualification, or complete source review.
+- **Janitor:** Forty-three requests. Still not a hearing test.
+- **Reassurance status:** Awaiting Public Reassurance; no independent PR publication.
+[Research draft]: reports/observations/OBS-0012.md · [In-world digest draft]: app/observations/OBS-0012.html
+
+
+
+### LIMEN Research dispatch · OBS-0012 follow-up checkpoint (2026-12-22)
+- **Research — PARTIAL:** Source routes and findings, unchanged identifiers/counts, blocked methods, and unresolved rights are recorded in the OBS-0012 docket. No evidence promotion; M1 remains partial.
+- **Engineering/software — PASS:** validator status 0; Python suite 48; runtime suite 28; kernel check and three inline scripts passed. Headless Chromium passed 20 cases across both apparatuses, `file://` and `/LIMEN/`, and five viewports; no overflow, page errors, or off-origin requests. PHONOMA neutral/guided tags and help checked.
+- **Safety measurements — MEASURED, LIMITED:** static 25×25 Boundary cue, max 350 ms, at least 1000 ms cooldown, one presentation per activation, no animation; luminance 0.280383/0.036334, ratio 3.8268:1, 625 changed pixels (0.27127% of 320×720). Compare with WCAG 2.3.1/2.3.3 only; no full-conformity claim.
+- **Physical/human — PENDING:** actual browser page-hidden event, hardware/device, physical routing/SPL, 200% zoom, and human outcomes remain untested. Synthetic page-hidden runtime test passed.
+- **Publication — PENDING:** candidate/unpublished; Awaiting Public Reassurance. No staging, commit, deployment, or publication. Git diff/status commands skipped under host policy.
+- **LIMEN Research:** TWENTY CASES AND A STOP CONTROL! Interface checks are not perceptual evidence; M1 still needs source work.
+- **Public Reassurance (checkpoint reaction, not a PR notice):** Static-cue and contrast measurements do not establish full WCAG conformity or hearing safety.
+- **Janitor:** The dots went quiet. Keep the tape measure handy.
+- Owner guide: `docs/PARALLAX-OWNER-QUALIFICATION.md`; detailed route record: `reports/observations/OBS-0012.md`.
+
+### LIMEN Research dispatch · OBS-0011 — the ledger keeps its bounds (2026-12-21)
+- Added unpublished Research report and in-world app digest. Apparatus version `0.2.0`; source revision remains `9c5f17118d70ca95d661df7ec61b765e8f78c4c9`.
+- Added the local shared native script `app/experiments/apparatus-kernel.js`, used by both PHONOMA and BDY. It provides seeded deterministic shuffle, versioned manifest validation, finite/peak/RMS/sample/channel diagnostics, and lifecycle state tracking. Existing PHONOMA DSP remains inline and is not duplicated.
+- **LIMEN Research:** We are pleased a visitor can find a cautious first path before pressing Play. No participant result was collected.
+- **Public Reassurance:** Headless checks confirm layout and navigation, not visitor comprehension or physical qualification.
+- **Janitor:** Check L/R labels before plugging in; a percentage slider still is not a sound meter.
+- Updated `app/experiments/phonoma-lab.html` with shorter stimulus/comparison timing, reset, categorized responses, stop invalidation, and versioned local export. Updated `app/experiments/boundary-lab.html` with an eight-arm seeded schedule, aligned/offset guard, STOP and response handling, and manifest-based export. Updated `tests/experiment-runtime.test.js` for kernel edge cases and experiment lifecycle/response coverage. No atlas or generated feed changed.
+- Post-kernel/post-doc checks passed: `python3 tools/validate.py` — 0 problems; `python3 -m unittest discover -s tests -v` — 46 passed; `node --test tests/experiment-runtime.test.js` — 11 passed; `git diff --check` and `git diff --cached --check` — exit 0.
+- M2 remains incomplete. Browser/file://, hardware, and human qualification were not tested. PX-T01 remains blocked by unavailable source evidence. All work is unpublished and uncommitted; no participant results or scientific approval are claimed.
+- Next action: browser/file:// review if available; resume only after foundation consolidation review.
+**Department Public Reassurance:** Awaiting Public Reassurance.
+[Research draft]: reports/observations/OBS-0011.md · [In-world digest draft]: app/observations/OBS-0011.html
 
 ### Reception and Activity Board correction (2026-12-20)
 - Removed Evidence Docket and GitHub workflow details from in-character pages; External Reference / 00 remains the sole public technical reference.

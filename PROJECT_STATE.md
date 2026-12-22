@@ -1,6 +1,7 @@
 # Project State — Administrative Ledger
 
 - As of: **2026-12-20**
+- Current registry (2026-12-23): 4 entries (AUD-001, BDY-001, VIS-001, COM-001); no record was removed. OBS-0011's three-entry count is a historical 2026-12-21 checkpoint, not current state.
 - Department: **LIMEN — Department of Perceptual Discrepancies**
 - Current work: **PR #3 reconciled the bounded Activity Board, in-character copy and Reception card corrections into `main` at `9e1844378b877645638a5c59305c92f15db8a290`; hosted verification passed.**
 - Product source release: **PR #3 reached `main` at `9e1844378b877645638a5c59305c92f15db8a290`; documentation-only PR #4 added the deployment record at `d6db2cfc3ab7ecde7929fd1213cd5fc448c8b5aa`. Pages run `50554918803` succeeded.**
