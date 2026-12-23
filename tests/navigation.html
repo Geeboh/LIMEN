@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Compare each rendered header with Reception at the same viewport</title>
+<output>Pending</output>
+<!-- pages -->
+<script>
+window.addEventListener('load', () => {
+  const output = document.querySelector('output');
+  const pages = Array.from(document.querySelectorAll('iframe'));
+  try {
+    for (const [width, height] of [[320, 720], [390, 844], [844, 390], [768, 1024], [1024, 768], [1280, 900], [1920, 1080]]) {
+      let reception;
+      for (const frame of pages) {
+        frame.width = width;
+        frame.height = height;
+        const doc = frame.contentDocument;
+        const header = doc.querySelector('.facility-header');
+        const where = frame.src + ' at ' + width;
+        if (doc.documentElement.scrollWidth > width) throw Error('Overflow on ' + where);
+        if (doc.documentElement.clientWidth !== width) throw Error('Unexpected viewport on ' + where);
+        const signature = [header, ...header.querySelectorAll('a, small, nav')].map(el => {
+          const rect = el.getBoundingClientRect();
+          const css = frame.contentWindow.getComputedStyle(el);
+          if (!rect.height || rect.left < 0 || rect.right > width) throw Error('Clipped on ' + where);
+          return [rect.x, rect.y, rect.width, rect.height, css.font, css.letterSpacing,
+                  css.color, css.textDecorationLine, css.gap, css.backgroundColor];
+        });
+        const rendered = JSON.stringify(signature);
+        reception ??= rendered;
+        if (rendered !== reception) throw Error('Header mismatch on ' + where);
+        if (frame.src.endsWith('/induction.html')) {
+          const image = doc.querySelector('.department-hero__image');
+          if (!image.naturalWidth || image.offsetWidth !== width ||
+              image.getBoundingClientRect().top !== header.getBoundingClientRect().bottom) {
+            throw Error('Banner missing or displaced on ' + where);
+          }
+        }
+      }
+    }
+    output.textContent = 'PASS ' + pages.length + ' pages';
+  } catch (error) {
+    output.textContent = String(error);
+  }
+});
+</script>

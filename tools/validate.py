@@ -86,6 +86,8 @@ for name, targets in scene_edges.items():
             check((app/target.split('#',1)[0]).is_file(),f'{name} local target exists: {target}')
 scene_css=(app/'assets/scenes.css').read_text(encoding='utf-8')
 check(not re.search(r'@import\b|https?://',scene_css,re.I),'Shared scene CSS has no remote imports or URLs')
+proc=subprocess.run([sys.executable,str(ROOT/'tools/sync_navigation.py'),'--check'],capture_output=True,text=True)
+check(proc.returncode==0,'Static facility navigation matches Reception '+proc.stderr.strip())
 proc=subprocess.run([sys.executable,str(ROOT/'tools/sync_atlas.py'),'--check'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 check(proc.returncode==0,proc.stdout.strip())
 proc=subprocess.run([sys.executable,str(ROOT/'tools/build_brand_variants.py'),'--check'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)

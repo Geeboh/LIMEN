@@ -4,12 +4,6 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(
 a { color: var(--mint); }
 a:hover { color: var(--gold); }
 a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px max(20px, calc((100vw - 1080px)/2)); border-bottom: 1px solid #718f8144; background: #0a1313; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 20px; font-weight: var(--brand-weight); letter-spacing: var(--brand-tracking); text-decoration: none; }
-.brand::before { width: 36px; height: 36px; background: url("limen-impossible-threshold.svg") center/contain no-repeat; content: ""; }
-.brand small { color: var(--muted); font-size: 9px; letter-spacing: .16em; }
-nav { display: flex; flex-wrap: wrap; gap: 18px; }
-nav a { display: inline-flex; min-height: 44px; align-items: center; }
 main { max-width: 1080px; margin: auto; padding: 42px 22px; }
 .intro { max-width: 760px; margin-bottom: 30px; }
 .eyebrow { color: var(--mint); font-size: 11px; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
@@ -30,4 +24,4 @@ h1 { margin: 8px 0 16px; font: 500 clamp(32px, 6vw, 62px)/1.08 Georgia, "Times N
 .records { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px; }
 .records a, footer a { display: inline-flex; min-height: 44px; align-items: center; }
 footer { padding: 24px; border-top: 1px solid #334a43; color: var(--muted); font-size: 12px; text-align: center; }
-@media (max-width: 560px) { header { align-items: flex-start; flex-direction: column; } .entry { padding: 16px; } }
+@media (max-width: 560px) { .entry { padding: 16px; } }

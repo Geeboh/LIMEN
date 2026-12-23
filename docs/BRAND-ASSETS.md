@@ -40,7 +40,11 @@ Run `python3 tools/build_brand_variants.py` to regenerate variants and `python3 
 
 Use `app/assets/identity.css` for the LIMEN wordmark font, weight and tracking. The font is the system stack used by the Reception navigation. Do not add or substitute a font file.
 
-The four existing 2400×1350 local department WebPs are used as both their page heroes and Reception tiles. Their responsive image crops live in shared `app/assets/scenes.css`. The shared navigation fade and reduced-motion fallback live in `app/assets/identity.css`.
+The four existing 2400×1350 local department WebPs are used as both their page heroes and Reception tiles. Their responsive image crops live in shared `app/assets/scenes.css`. The Visitor Guide uses a separate, generated orientation hall scene in `app/assets/limen-induction.webp` (1942 × 809). The image contains no signage. Its heading and guidance remain selectable HTML.
+
+## Facility navigation
+
+Edit the facility header in `app/index.html` and its scoped styles in `app/assets/identity.css`. Run `python3 tools/sync_navigation.py` after changing the markup. Each page ships with working relative links even when opened locally with scripts disabled. To add a facility page, include the identity stylesheet and an empty `<header class="facility-header"></header>` before running the sync tool. Include the route in the layout test in `tests/test_navigation.py`. The validator checks for drift without writing files.
 
 All active app HTML pages use the canonical SVG favicon at `assets/limen-impossible-threshold.svg` or its relative equivalent.
 

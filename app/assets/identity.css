@@ -4,3 +4,65 @@
   --brand-tracking: .26em;
 }
 
+/* Reception is the source for all static facility headers. */
+.facility-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 13px max(20px, (100% - 1160px) / 2);
+  border-bottom: 1px solid #718f8144;
+  background: #0a1313ef;
+  backdrop-filter: blur(16px);
+  font: 15px/1.6 var(--brand-font);
+}
+.facility-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #eef2e9;
+  font-size: 20px;
+  font-weight: var(--brand-weight);
+  letter-spacing: var(--brand-tracking);
+  text-decoration: none;
+}
+.facility-header .brand::before {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  background: url("limen-impossible-threshold.svg") center/contain no-repeat;
+  content: "";
+}
+.facility-header .brand small {
+  color: #abb9b6;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .16em;
+}
+.facility-header nav { display: flex; flex-wrap: wrap; gap: 19px; }
+.facility-header nav a {
+  color: #d7e6df;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.facility-header a:hover { color: #b4e8dd; }
+.facility-header a:focus-visible { outline: 3px solid #e9d9ab; outline-offset: 3px; }
+html:has(.facility-header) { scroll-padding-top: 88px; }
+
+@media (max-width: 1024px) {
+  .facility-header nav { gap: 8px; }
+  .facility-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  html:has(.facility-header) { scroll-padding-top: 130px; }
+}
+@media (max-width: 900px) {
+  .facility-header { align-items: flex-start; flex-direction: column; }
+}
+/* Let wrapped links scroll away on small or short screens, clear of controls. */
+@media (max-width: 620px), (max-height: 500px) {
+  .facility-header { position: relative; }
+  html:has(.facility-header) { scroll-padding-top: 0; }
+}
