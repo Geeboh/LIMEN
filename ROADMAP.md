@@ -44,3 +44,4 @@ The project is a research programme. The status **planned** must not be promoted
 - Updated atlas records and experiment registry where affected.
 - Observation Report and technical changelog.
 - No silent modification of previously published trial methods or data.
+- At each tranche boundary, follow the [publication cycle](docs/RELEASE-OBSERVATORY.md#publication-workflow). Carry visitor feedback and deferred work into planning for the next tranche.

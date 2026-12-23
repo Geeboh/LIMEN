@@ -28,6 +28,8 @@ LIMEN studies and composes differences among physical stimulus, expectation, rep
 
 ### Work in small, gated tasks
 
+For an existing facility, start from the latest verified Pages revision and the active tranche. Apply the publication cycle in `docs/RELEASE-OBSERVATORY.md` at the end of every tranche. Check for any outstanding publication first. Treat earlier commissioning tasks and run IDs as historical context.
+
 **T1 — Facility stabilization:** ensure no missing static assets, all navigation works under file:// and Pages base path, correct signage, offline operation and accessible keyboard navigation; do not re-design away the approved atmosphere. Fix observable defects and add tests.
 
 **T2 — Research inventory governance:** verify source links and classifications; review all P0 phenomena individually with primary literature. Expand `atlas/bibliography.json` and update evidence status only when justified. No fabricated effects or DOI values. Entries with source gaps remain in review queue. Focus on M1, not everything at once.
@@ -36,7 +38,7 @@ LIMEN studies and composes differences among physical stimulus, expectation, rep
 
 **T4 — Release Observatory:** write or amend one accurate Observation Report and `CHANGELOG.md` describing actual changes, tests, limitations and outstanding anomalies. Two INDEPENDENT publication desks: LIMEN Research writes excitable, ethically serious `OBS-####` dispatches, and the Department of Public Reassurance publishes its own later `PR-####` clarification notices. The Changelog preserves accurate details and links both accounts, or says `Awaiting Public Reassurance` until the reply exists. No genre-label headings; never fabricate outcomes, tests, participants or claims of background work.
 
-**T5 — Public entrance qualification:** Pages configuration was completed and [run 48974958003](https://github.com/Geeboh/LIMEN/actions/runs/48974958003) succeeded on attempt 2; the owner reports the site opens. Verify actual links, assets, keyboard access, README banner, privacy/security, licensing and static-only footprint in supported browsers. Do not confuse deployment success with browser/headphone qualification. Report exact revision and checked evidence.
+**T5 — Public entrance qualification:** Use `prompts/03-RELEASE-OBSERVATION.md` for the current tranche. Verify links, assets, keyboard access, README banner, privacy, licensing and the static site in supported browsers. Return the release receipt with the actual public revision, or the reason publication is pending.
 
 ### Engineering operating rules
 
