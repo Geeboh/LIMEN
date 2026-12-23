@@ -4,15 +4,15 @@
 
 ## Mandatory identity text (exact wording)
 
-> **LIMEN**  
-> DEPARTMENT OF PERCEPTUAL DISCREPANCIES  
-> **WE BUILD THE PLACES BETWEEN PLACES.**  
+> **LIMEN**\
+> DEPARTMENT OF PERCEPTUAL DISCREPANCIES\
+> **WE BUILD THE PLACES BETWEEN PLACES.**\
 > *Reality is not the medium. The discrepancy is.*
 
 At reception:
 
-> **WELCOME TO LIMEN.**  
-> *You are here.*  
+> **WELCOME TO LIMEN.**\
+> *You are here.*\
 > *We are still determining where that is.*
 
 Do not paraphrase these in banner art or UI labels. The user selected this exact identity. The approved illustration has the wall and signage; text in HTML must remain selectable, readable and accessible.

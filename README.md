@@ -1,7 +1,7 @@
 # LIMEN
 
-**DEPARTMENT OF PERCEPTUAL DISCREPANCIES**  
-**WE BUILD THE PLACES BETWEEN PLACES.**  
+**DEPARTMENT OF PERCEPTUAL DISCREPANCIES**\
+**WE BUILD THE PLACES BETWEEN PLACES.**\
 *Reality is not the medium. The discrepancy is.*
 
 ![LIMEN reception — an empty institutional waiting room](app/assets/limen-reception.webp)
