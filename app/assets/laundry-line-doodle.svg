@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-labelledby="title description" focusable="false">
+  <title id="title">Laundry line and three socks</title>
+  <desc id="description">A simple clothesline holds three socks. The sock on the right is the smallest.</desc>
+  <path d="M18 23 Q120 10 222 23" fill="none" stroke="#45574d" stroke-width="2" stroke-linecap="round"/>
+  <path d="M48 20v12m68-16v12m67-6v12" fill="none" stroke="#8a6e4c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M39 31v44c0 8 6 14 14 14h24V77H57V31Z" fill="#c8b28e" stroke="#45574d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M105 29v38c0 7 5 12 12 12h19V68h-17V29Z" fill="#a8c5b5" stroke="#45574d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M171 33v27c0 5 4 9 9 9h14v-8h-13V33Z" fill="#d8aa8a" stroke="#45574d" stroke-width="2" stroke-linejoin="round"/>
+</svg>

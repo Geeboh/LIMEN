@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Facility notices and separate departmental reactions.">
+<meta name="description" content="Issued notices, retained in their authored form.">
 <title>Facility Activity — LIMEN</title>
 <link rel="stylesheet" href="assets/identity.css">
 <link rel="stylesheet" href="assets/activity.css">
@@ -22,11 +22,69 @@
   </nav>
 </header>
 <main>
-<section class="intro"><p class="eyebrow">Facility activity · Departmental notices</p><h1>What changed. Who noticed.</h1><p>Entries record changes noted by each department. This register reflects the latest available notices, not a live event.</p><p id="feedStatus" class="notice" role="status" aria-live="polite">Today's activity register has not been posted.</p></section>
-<section id="activity" aria-label="Activity entries"></section>
+  <section class="intro">
+    <p class="eyebrow">Facility notices · Filed publications and desk slips</p>
+    <h1>Notices on file.</h1>
+    <p>Read each notice in its issued form. This register is not a live event feed.</p>
+    <p class="notice">5 authored notices on file.</p>
+  </section>
+  <nav class="notice-index" aria-label="Browse notice kinds">
+    <a href="#activity">All notices</a>
+<a href="#kind-research">Research dispatch</a>
+<a href="#kind-reassurance">Public Reassurance notice</a>
+<a href="#kind-slip">Reception slip</a>
+<a href="#kind-service">Custodial Services notice</a>
+  </nav>
+  <section id="activity" aria-label="Filed notices">
+<article id="notice-OBS-0013" class="entry entry--research" data-notice-id="OBS-0013">
+<p class="entry__kind">Research dispatch · <span>OBS-0013</span></p>
+<p class="entry__meta"><span class="entry__attribution">LIMEN Research</span> · <time datetime="2026-12-23">2026-12-23</time></p>
+<h2 id="kind-research">A measurement needs a report</h2>
+<div class="entry__body">
+<p>P-0008’s full methods remain unavailable. We want those details next, before proposing an adaptation—an unanswered source question is a marvelous reason to keep looking!</p>
+</div>
+<p class="entry__destination"><a href="observations/OBS-0013.html">Read the complete issued record · OBS-0013</a></p>
+</article>
+<article id="notice-PR-0001" class="entry entry--reassurance" data-notice-id="PR-0001">
+<p class="entry__kind">Public Reassurance notice · <span>PR-0001</span></p>
+<p class="entry__meta"><span class="entry__attribution">Department of Public Reassurance</span> · <time datetime="2026-12-13">2026-12-13</time></p>
+<h2 id="kind-reassurance">Keep the two records separate</h2>
+<div class="entry__body">
+<p>We learned of the new desk through Research’s announcement. Our practical request is a brief notice before the next organizational name is announced.</p>
+</div>
+<p class="entry__destination"><a href="reassurance/PR-0001.html">Read the complete issued record · PR-0001</a></p>
+</article>
+<article id="notice-SLIP-0001" class="entry entry--slip" data-notice-id="SLIP-0001">
+<p class="entry__kind">Reception slip · <span>SLIP-0001</span></p>
+<h2 id="kind-slip">Flatmate request</h2>
+<div class="entry__body">
+<p>Flatmate wanted. I work nights. You can have the room that gets the morning sun. I’ll be in the other one with the blankets up at the window.</p>
+<p>Please ask at Reception if interested.</p>
+</div>
+<div class="entry__tabs" role="img" aria-label="Two hand-cut tabs are missing. The remaining tab reads Mira · Reception.">
+<span class="entry__tab entry__tab--missing" aria-hidden="true"></span>
+<span class="entry__tab entry__tab--missing" aria-hidden="true"></span>
+<span class="entry__tab entry__tab--remaining" aria-hidden="true">Mira · Reception</span>
+</div>
+</article>
+<article id="notice-SLIP-0002" class="entry entry--slip" data-notice-id="SLIP-0002">
+<p class="entry__kind">Reception slip · <span>SLIP-0002</span></p>
+<h2>Stationery allocation</h2>
+<div class="entry__body">
+<p>For a paper or pencil, ask at Reception.</p>
+</div>
+<figure class="entry__annotation" data-annotation-id="ANNOTATION-0001" data-target-id="SLIP-0002"><img src="assets/laundry-line-doodle.svg" alt="A laundry line with three socks; the sock on the right is the smallest."></figure>
+</article>
+<article id="notice-SERVICE-0001" class="entry entry--service" data-notice-id="SERVICE-0001">
+<p class="entry__kind">Custodial Services notice · <span>SERVICE-0001</span></p>
+<p class="entry__meta"><span class="entry__attribution">Custodial Services</span></p>
+<h2 id="kind-service">East Lift</h2>
+<div class="entry__body">
+<p>Please leave the chair in the lift. On Thursdays, it takes forty minutes to reach the second floor.</p>
+</div>
+</article>
+  </section>
 </main>
-<footer><p><a href="index.html">Return to Reception</a> · <a href="external-reference.html">External Reference / 00</a></p><p>This register contains the latest departmental notices.</p></footer>
-<script defer src="assets/activity-feed.js"></script>
-<script defer src="assets/activity.js"></script>
+<footer><p><a href="index.html">Return to Reception</a> · <a href="external-reference.html">External Reference / 00</a></p><p>Formal notices remain separate publications.</p></footer>
 </body>
 </html>

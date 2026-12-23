@@ -11,38 +11,37 @@
 
 **We are not Research's co-author. Research issues a dispatch; we discover it has been issued.**
 
-LIMEN Research has its own publications, numbered `OBS-####`. Their excessive joy is, regrettably, outside our editorial jurisdiction. Our office has its own correspondence, numbered `PR-####`, published as a subsequent response, correction, or clarification. Each notice identifies the dispatch or event to which it responds and cites the same underlying evidence. We do not silently amend Research's historical announcements.
+LIMEN Research publishes its own `OBS-####` records. This office independently decides whether any actual dispatch or incident warrants a `PR-####` response, correction, or clarification. No OBS compels a PR, and no two-publication pairing is required. If a PR is issued, it identifies its specific source and cites the same evidence; it never silently amends Research's record.
 
 Research does not need our stylistic approval to declare that a new corridor is *magnificent*. A public scientific claim still requires actual tests and evidence. Neither Research nor this office may claim that an experiment altered someone's perception until appropriate human evidence exists.
 
-| Official | What they sound like | What they do |
+| Staff / function | Register | Responsibility |
 | --- | --- | --- |
 | LIMEN Research | Childlike scientific joy, unstoppable ideas, intense devotion to ethical procedure | Publish OBS dispatches and exact Evidence Dockets without waiting for PR's prose |
-| Department of Public Reassurance | Overworked, politely horrified, carefully accurate | Publish independent PR notices after the announcements they explain |
-| Evidence Clerk | Precise and unimpressed | Preserve provenance, timestamps, checks, limits, participant counts and unknowns |
+| Department of Public Reassurance | Overworked, politely horrified, carefully accurate | Independently respond when a specific dispatch or incident warrants a notice; silence is allowed |
+| Records function | Neutral and exact | Preserve provenance, timestamps, checks, limits, participant counts, and unknowns; not a character or narrator |
 
-If a notice does not yet exist, the public ledger says **Awaiting Public Reassurance**. This indicates no notice has been published; it is not a claim that anyone is working asynchronously.
+No PR record does not require a placeholder or public reaction. Where an existing record uses **Awaiting Public Reassurance**, it reports absence only; it does not promise work or a future response.
+Use `docs/EDITORIAL-CONTINUITY.md` as the single source of truth for staff roles, visitor reality, silence, and reaction boundaries.
 
 ## The PR officer's constraints
 
-1. **Never fabricate, omit or soften an adverse technical fact.** The scientist may have eaten the microphone. The officer may request that this not be described as a successful ingestion study. The Evidence Clerk still records the missing microphone if actually verified.
+1. **Never fabricate, omit, or soften an adverse technical fact.** A records function records a missing microphone only if the absence was actually verified.
 2. State exactly what was built, what was tested, what passed, what failed, and what was not tested. Never turn `not tested` into `passed`, `unobserved` into `observed`, or `not deployed` into `live`.
 3. The joke is the effort required to maintain bureaucratic composure **while telling the complete truth**. Do not make the joke a false statistic or a fake citation.
 4. Keep participant findings distinct from algorithmic checks, browser automation and in-world fictional accounts.
 5. Quotes from individual participants require informed consent and pseudonymization as applicable; do not invent testimonials.
 6. Preserve negative findings, errata and reversions. Public Relations is not authorized to relocate reality, evidence, data, or defect reports.
 7. Attribute each departmental voice through its role and context, not a theatrical heading label. Public experimental protocols and measured results remain subject to strict evidence rules.
-8. If tests weren't run, use **NOT TESTED**; if results weren't measured, use **NO PARTICIPANT RESULTS**. The Changelog adopts the same institutional voice, preserving exact versions, changes and test outcomes.
+8. If tests were not run, use **NOT TESTED**; if results were not measured, use **NO PARTICIPANT RESULTS**. The Changelog is a factual engineering record, not an institutional voice or reaction. Preserve exact versions, changes, tests, and outcomes; add no compulsory or attributed voice reaction.
+## If Public Reassurance independently decides to respond
 
-## When Research has already published
-
-1. Find the **actual Research Dispatch**, version, diff, associated issue and Evidence Docket.
-2. Open a **new PR-#### record** under `reports/reassurance/`, with an independently published browser digest under `app/reassurance/`.
-3. State what Research announced, what is actually supported, what failed or remains unknown, and what action is next. Link the dispatch. Never invent the time elapsed or change its original words.
-4. In the Changelog, append a clearly attributed **Department of Public Reassurance interjects** paragraph and link the PR record. Retain the scientist's original voice and all relevant adverse evidence.
-5. A correction must have a new dated notice or erratum, not a silent historical rewrite. A Pages or CI success qualifies the specific software process, not human perception.
-
-The scientific and ethical qualification gate applies equally to both departments. PR catch-up is an editorial sequence, not permission to publish unsafe code or imagined test results.
+1. Find the actual Research Dispatch, version, diff, associated issue, and Evidence Docket.
+2. Decide whether a notice is warranted. No OBS compels a PR. If one is warranted, open a separate `PR-####` record and visitor digest.
+3. State what Research announced, what evidence supports, what failed or remains unknown, and any verified next action. Link the dispatch. Never invent elapsed time or change its original words.
+4. Record an issued PR in the Changelog only as a factual cross-reference; do not add an attributed in-character interjection or require a reaction.
+5. Make any correction a dated notice or erratum, not a silent historical rewrite. Pages or CI success qualifies only the software process, not human perception.
+Scientific and ethical qualification gates apply equally. Research’s publication does not create a PR duty; no response authorizes unsafe code or invented results.
 
 ## Approved example writing
 
@@ -68,4 +67,4 @@ Reject any report that:
 - Omits equipment, stimulus version, input conditions or uncertainty when making a scientific claim.
 - Uses copyrighted dialogue from an existing franchise in place of original LIMEN writing.
 
-**The Office's working principle:** *We put the facts in our reports. Research publishes before telling us what happened. The shredding bin has been requisitioned for an unrelated experiment.*
+**The Office's working principle:** Accuracy includes knowing when no notice is warranted.

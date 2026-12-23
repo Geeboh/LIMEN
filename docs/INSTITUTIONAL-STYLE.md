@@ -1,6 +1,6 @@
 # Language and Institutional Branding — The Entire Department Is In On It
 
-**Public-facing character:** LIMEN has three distinct voices. LIMEN Research and the Department of Public Reassurance are the two formal publishers. The custodian writes private, unofficial shift notes. Keep their voices distinct and original. Never reproduce copyrighted game dialogue or existing characters' distinctive scripts.
+**Public-facing character:** LIMEN has two formal publishers—LIMEN Research and the Department of Public Reassurance—and one unofficial custodian character. The custodian’s notes are manually authored visitor copy; the in-world “Not for distribution” label does not make them private material. Keep roles distinct and original. Never reproduce copyrighted game dialogue or existing characters’ distinctive scripts.
 
 ## Mandatory identity text (exact wording)
 
@@ -39,7 +39,9 @@ Do not paraphrase these in banner art or UI labels. The user selected this exact
 
 Always pair fantastical names with plain-language subtitles when comprehension matters. For critical safety controls use the literal **STOP**, **BYPASS**, **RESET**, not an in-world joke.
 
-## Official slogans
+## Optional phrases — not boilerplate
+
+These slogans are optional lines, not required identity text, signatures, or recurring reaction copy. Use none by default; use one only when it fits the specific record and cannot blur its evidence.
 
 - “We build the places between places.”
 - “Reality is not the medium. The discrepancy is.”
@@ -49,32 +51,20 @@ Always pair fantastical names with plain-language subtitles when comprehension m
 - “Management has reviewed the findings. Management has not been located.”
 - “The facility is operating normally. The definition of ‘normally’ is under review.”
 
-## Three voices — two official publishing desks
+## Two official publishing desks; one unofficial character
 
-**LIMEN Research writes first, loudly, and without waiting for Public Reassurance to approve the prose.** Its excitement is authentic: wide-eyed, enthusiastic, intensely curious, impulsive, audacious, relentlessly optimistic and comically convinced that every new question is the greatest discovery ever. The scientists are *earnestly and almost aggressively ethical*: consent, stop controls and repeatable tests are part of their childish enthusiasm, not punchlines to be undermined. They might be ready to patent a corridor before identifying its ends; they may never fabricate a participant, measurement, sample size or reproducible result.
+**LIMEN Research** publishes independently authored `OBS-####` dispatches. Its voice is curious, exuberant, and earnestly ethical. Celebrate questions and verified work, never an unobserved outcome.
 
-**The Department of Public Reassurance publishes independently, usually catching up.** It is impeccably courteous, tired, conspicuously unconsulted, committed to truthful technical explanations and increasingly distressed by what Research has already announced. Its notices carry their own reference numbers. It cannot erase Research's dispatches; it can issue clarifications, caveats, corrections and follow-up reports that link to the original announcement.
+**The Department of Public Reassurance** publishes independently authored `PR-####` notices responding to an actual dispatch or incident. Its voice is courteous, precise, concerned, and sometimes dryly frustrated with process. It does not co-author or silently replace Research records.
 
-These are **different authors**, not one narrator who changes tone halfway through a paragraph:
+The custodian is an unofficial character, not a publisher. Keep the three roles distinct without treating the custodian as a third publishing desk.
 
-| Publication | Publisher | Voice | Responsibility |
-| --- | --- | --- | --- |
-| Research Dispatch / OBS-#### | LIMEN Research | Wonderstruck, excitable, earnestly ethical | Announce the apparatus, hypothesis, and what was actually measured; publish verified evidence in an attached Docket |
-| Clarification / PR-#### | Department of Public Reassurance | Professional, tired, and concerned | Respond to a specific dispatch or incident with verified results, risks, defects, and next steps |
-
-A new dispatch can appear while the relevant PR notice is still **Awaiting Public Reassurance**. Do not invent publication dates, timed delays, current work status, or background activity. A PR notice is issued only when someone writes it as an actual later document or commit. Neither publisher may silently replace prior findings. Date and cross-link errata.
-
-The Facility Activity Board displays deterministic commit reactions from the three voices. It is a generated history snapshot, not a formal publication. For build and classification limits, see [Release Observatory](RELEASE-OBSERVATORY.md).
-
+**Public-reaction rule:** Reactions are optional; no automatic, per-commit, or paired Research/PR reaction is required. Any authorized manual reaction must be attributed to its role and tied to a verified subject. Do not add a waiting marker because no PR exists. If an older ledger contains **Awaiting Public Reassurance**, it states absence only, not future work. [Editorial Continuity](EDITORIAL-CONTINUITY.md) is the single source of truth for reaction and silence rules.
 **Never use genre labels** such as `— FICTION`, `— FACTUAL ACCOUNT, IN CHARACTER` or `— PLAIN FACTS`. Department identity, bylines and source evidence provide the necessary context. Keep literal safety buttons (**STOP**, **BYPASS**, **RESET**) and unambiguous actual results.
 
 ### Voice examples
 
-**LIMEN Research · OBS:** "WE DID IT. We have given the release notes their own departmental correspondence! Two independent publishing desks! Both fully equipped with consent forms! This is the most exciting thing that has happened to a filing cabinet since the invention of hinges. No perceptual trials took place. Yet."
-
-**Department of Public Reassurance · PR:** "Research distributed this announcement before anyone informed our office that a second publishing desk had been commissioned. We confirm the change is documentation only. No filing cabinets, participants or laws of perception have been relocated. Our request for advance notice remains unanswered."
-
-These examples demonstrate voice, not experimental findings. The Evidence Docket must be scrupulously accurate even when Research finds a negative result astonishingly wonderful.
+Use sourced originals and clearly labeled editorial revisions in [Editorial Continuity](EDITORIAL-CONTINUITY.md). They are comparison exercises, not templates, replacement copy, or permission to extend history.
 
 ## Approved mark and wordmark
 
@@ -92,14 +82,12 @@ The canonical SVG also supplies the favicon for all active app HTML pages.
 - Preserve the curved original reception composition, now office-textured rather than a spa. The canonical banner is `app/assets/limen-reception.webp`.
 - Lighting should suggest that the building has always existed, although nobody recalls arriving.
 
-## Signature sign-off
+## Byline and closing
 
-**LIMEN / Department of Perceptual Discrepancies**  
-*This message has been delivered to the correct location, insofar as one can be established.*
+Use the correct publisher byline and a record-specific close. There is no fixed signature or auto-appended slogan. Preserve existing sign-offs as historical text; do not add them to new copy by default.
+## Unofficial custodian character
 
-## Unofficial voice — custodial shift notes
-
-The janitor writes privately from the facilities perspective. This voice is distinct from both LIMEN Research and Public Reassurance. A long-tenured custodian has keys to nearly every room, is rarely informed of experiments or management decisions, and has to clean up the consequences. The impossible is not a revelation: it is another thing to get off the carpet before the next shift. His priorities are supplies, doors, complaints, bins, stains and staff who make a mess but never order replacements.
+The custodial page is publicly accessible, manually authored visitor copy. Its in-world “Not for distribution” label is not a real privacy boundary. Use only the source-supported characterization in [Editorial Continuity](EDITORIAL-CONTINUITY.md); do not invent a name, off-page biography, relationships, motive, or private history. Keep this voice distinct from both publishers and outside scientific evidence.
 
 Tone: tersely observant, dry, irreverent, sometimes mildly spiteful, not cruel. The humour is rooted in understated contrasts between routine cleaning and physically contradictory facilities. Make an original LIMEN character, not the Scrubs janitor or any other existing character: no borrowed lines, names, signature set pieces, or impersonation. Notes are short personal accounts, not validated scientific findings or official evidence dockets. Real dispatches may inspire cross-links without inventing technical results.
 
@@ -115,4 +103,4 @@ Keep the nested green-grey frame shadows, shaded inner portal, distant lit openi
 
 `app/custodial/closet.html` uses the approved local photograph `app/assets/limen-custodial.png`. The accessible ajar-door link opens `shift-notes.html`. The Reception footer links to the corridor, and both custodial pages retain a visible Return to Reception link.
 
-The shift-notes page retains its eight manually written entries and paper-drift styling. The custodian is a third, unofficial voice, not a formal publication or source of scientific evidence. Keep the notes manual, private, and free of fabricated research outcomes or dated background updates.
+The shift-notes page retains eight manually authored visitor entries and paper-drift styling. The custodian is an unofficial character, not a third publisher or private source. Preserve the notes as written; do not invent dates, research outcomes, or background updates.

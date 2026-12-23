@@ -1,456 +1,485 @@
+import copy
 import json
+import runpy
+import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-GENERATOR = ROOT / "tools/build_activity.py"
-
-
-import runpy
-ACTIVITY_BUILDER = runpy.run_path(str(GENERATOR))
-class ActivitySnapshotTests(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.repo = Path(self.temp.name)
-        self.git("init", "-q")
-        self.git("config", "user.name", "Activity Test")
-        self.git("config", "user.email", "activity@example.invalid")
-
-    def tearDown(self):
-        self.temp.cleanup()
-
-    def git(self, *args):
-        return subprocess.check_output(["git", "-C", str(self.repo), *args], stderr=subprocess.PIPE)
-
-    def commit(self, subject, files, body=None):
-        for name, content in files.items():
-            path = self.repo / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content, encoding="utf-8")
-        self.git("add", "--all")
-        args = ["commit", "-m", subject]
-        if body is not None:
-            args.extend(["-m", body])
-        self.git(*args)
-        return self.git("rev-parse", "HEAD").decode().strip()
-
-    def output_path(self):
-        return self.repo / "app/assets/activity-feed.js"
-
-    def run_generator(self):
-        return subprocess.run(
-            [sys.executable, str(GENERATOR), "--repo", str(self.repo), "--output", str(self.output_path())],
-            capture_output=True,
-            text=True,
-        )
-
-    def generate(self):
-        result = self.run_generator()
-        if result.returncode:
-            raise AssertionError(result.stderr)
-        return self.output_path().read_text(encoding="utf-8")
-
-    def entries(self):
-        return ACTIVITY_BUILDER["snapshot"](self.repo)["entries"]
-
-    def test_explicit_classification_voice_rules_and_existing_record_links(self):
-        ids = []
-        ids.append(self.commit("Tune the apparatus", {"app/experiments/tone.html": "tone"}))
-        ids.append(self.commit("Clarify consent and stop procedure", {"docs/safety.md": "safety"}))
-        ids.append(self.commit("Fix typo in sign", {"docs/sign.txt": "fixed"}))
-        ids.append(self.commit("Update reception copy", {"app/index.html": "copy"}))
-        ids.append(self.commit("Launch the new department", {"app/department.html": "new"}))
-        ids.append(self.commit("Change possibly scientific stimulus", {"misc/notes.txt": "uncertain"}))
-        ids.append(self.commit("Adjust validator", {"tools/check.py": "check"}))
-        self.commit("Publish OBS-0001 and PR-0001", {
-            "app/observations/OBS-0001.html": "record",
-            "app/reassurance/PR-0001.html": "response",
-            "app/index.html": "record link",
-        })
-        entries = {entry["sha"]: entry for entry in self.entries()}
-        expected = {
-            ids[0]: ("scientific", "SCI-PATH", ["research", "reassurance", "janitor"]),
-            ids[1]: ("safety", "SAFE-ONLY", ["research", "reassurance"]),
-            ids[2]: ("housekeeping", "HOUSE-TINY", ["janitor"]),
-            ids[3]: ("moderate", "MOD-CHANGE", ["research", "reassurance"]),
-            ids[4]: ("major", "MAJOR-CHANGE", ["research", "reassurance", "janitor"]),
-            ids[5]: ("scientific", "SCI-UNCERTAIN", ["research", "reassurance", "janitor"]),
-            ids[6]: ("moderate", "MOD-ENGINEERING", ["research", "reassurance"]),
-        }
-        for sha, (category, rule, voices) in expected.items():
-            entry = entries[sha]
-            self.assertEqual((entry["classification"], entry["ruleIds"], [r["voice"] for r in entry["reactions"]]), (category, [rule], voices))
-            self.assertNotIn("timestamp", entry)
-        reactions = entries[ids[0]]["reactions"]
-        self.assertEqual([item["voice"] for item in reactions], ["research", "reassurance", "janitor"])
-        self.assertEqual(len({item["text"] for item in reactions}), 3)
-        linked = entries[self.git("rev-parse", "HEAD").decode().strip()]["records"]
-        self.assertEqual(linked, [
-            {"id": "OBS-0001", "href": "observations/OBS-0001.html"},
-            {"id": "PR-0001", "href": "reassurance/PR-0001.html"},
-        ])
-        unlinked = self.commit("Mention OBS-0002 and PR-0002 without records", {"app/index.html": "unpublished references"})
-        entry = next(item for item in self.entries() if item["sha"] == unlinked)
-        self.assertEqual(entry["records"], [])
-
-    def test_public_feed_excludes_git_metadata_and_external_links(self):
-        self.commit("Publish OBS-0001 and PR-0001", {
-            "app/observations/OBS-0001.html": "record",
-            "app/reassurance/PR-0001.html": "response",
-        })
-        subject = "Publish OBS-0001 and PR-0001 with private release details"
-        path = "reports/private-release-note.txt"
-        body = "Timestamp 2026-12-19T12:34:56Z; private workflow id 123456."
-        sha = self.commit(subject, {path: "private"}, body=body)
-        script = self.generate()
-        feed = json.loads(script.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))
-        self.assertEqual(set(feed), {"entries"})
-        entry = feed["entries"][-1]
-        self.assertEqual(set(entry), {"title", "reactions", "records"})
-        self.assertEqual(entry["records"], [
-            {"id": "OBS-0001", "href": "observations/OBS-0001.html"},
-            {"id": "PR-0001", "href": "reassurance/PR-0001.html"},
-        ])
-        for internal in (sha, subject, path, body, "github.com", "timestamp", "workflow", "ruleIds", "classificationOverride"):
-            self.assertNotIn(internal, script)
-        self.assertNotRegex(script, r"\b[0-9a-f]{40}\b")
-        self.assertTrue(all(not record["href"].startswith(("http:", "https:")) for record in entry["records"]))
-
-    def test_reactions_are_departmental_and_consequence_specific(self):
-        shas = {
-            "scientific": self.commit("Tune method", {"app/experiments/method.html": "method"}),
-            "safety": self.commit("Clarify consent", {"docs/safety.md": "safety"}),
-            "major": self.commit("Launch department", {"app/department.html": "department"}),
-        }
-        entries = {entry["sha"]: entry for entry in self.entries()}
-        expected = {
-            "scientific": {
-                "research": "delighted to investigate",
-                "reassurance": "Our office appreciates",
-                "janitor": "No egress inspection",
-            },
-            "safety": {
-                "research": "cannot resolve it",
-                "reassurance": "not a resolution",
-            },
-            "major": {
-                "research": "excited to trace",
-                "reassurance": "would welcome a visitor outcome",
-                "janitor": "Egress and service conditions",
-            },
-        }
-        for category, markers in expected.items():
-            reactions = {item["voice"]: item["text"] for item in entries[shas[category]]["reactions"]}
-            self.assertEqual(set(reactions), set(markers))
-            self.assertEqual(len(set(reactions.values())), len(markers))
-            for voice, marker in markers.items():
-                self.assertIn(marker, reactions[voice])
-                text = reactions[voice].lower()
-                if voice == "research":
-                    self.assertIn("!", text)
-                    self.assertTrue(any(cue in text for cue in ("delighted", "eager", "excited")))
-                    self.assertTrue(any(cue in text for cue in ("consent", "evidence", "cannot resolve", "not declare")))
-                elif voice == "reassurance":
-                    self.assertIn("office", text)
-                    self.assertTrue(any(cue in text for cue in ("neither", "not a resolution", "none is verified")))
-                else:
-                    self.assertIn("egress", text)
-
-    def test_art_bundle_and_department_launch_reactions(self):
-        art_files = (
-            "app/assets/limen-reception.webp",
-            "app/assets/limen-research.webp",
-            "app/assets/limen-experiments.webp",
-            "app/assets/limen-calibration.webp",
-            "app/assets/limen-archives.webp",
-        )
-        launch_files = (
-            "app/index.html",
-            "app/research.html",
-            "app/experiments.html",
-            "app/calibration.html",
-            "app/archives.html",
-        )
-        art_sha = self.commit(
-            "art(limen): add four department scenes and replace the Reception pyramid",
-            {path: "image" for path in art_files},
-            body="Experiment and evidence review for this image-only bundle.",
-        )
-        art_extra_changes = {path: "retouched image" for path in art_files}
-        art_extra_changes["docs/changelog.md"] = "note"
-        art_variant_sha = self.commit(
-            "Refresh Reception photographs",
-            art_extra_changes,
-            body="An experiment in evidence cataloguing for image files.",
-        )
-        launch_changes = {path: "page" for path in launch_files}
-        launch_changes["docs/integration-note.txt"] = "context"
-        launch_sha = self.commit("Open the four department pages", launch_changes)
-        reception_sha = self.commit("Update Reception image", {"app/assets/limen-reception.webp": "updated"})
-        entries = {entry["sha"]: entry for entry in self.entries()}
-
-        art = entries[art_sha]
-        self.assertEqual((art["classification"], art["ruleIds"]), ("major", ["MAJOR-CHANGE"]))
-        self.assertEqual(set(art["paths"]), set(art_files))
-        self.assertEqual([(item["voice"], item["text"]) for item in art["reactions"]], [
-            ("research", "Four department photographs and Reception's embedded threshold insignia arrive together! Oh, imagine the floor space those pictured rooms might need! We are bursting to explore the images with consent and controls; no room dimensions or visitor outcomes were measured."),
-            ("reassurance", "Our office records four department photographs and the Reception image with its embedded threshold insignia. These files do not document new physical rooms or establish a visitor response."),
-            ("janitor", "Four department pictures and the Reception picture with its mark. Pictures need no keys; the real B-00 corridor has its own Return-to-Reception route."),
-        ])
-        art_variant = entries[art_variant_sha]
-        self.assertEqual((art_variant["classification"], art_variant["ruleIds"]), ("major", ["MAJOR-CHANGE"]))
-        self.assertEqual(set(art_variant["paths"]), set(art_files) | {"docs/changelog.md"})
-        self.assertEqual(art_variant["reactions"], art["reactions"])
-
-        launch = entries[launch_sha]
-        self.assertEqual((launch["classification"], launch["ruleIds"]), ("scientific", ["SCI-PATH"]))
-        self.assertEqual(set(launch["paths"]), set(launch_files) | {"docs/integration-note.txt"})
-        self.assertEqual([(item["voice"], item["text"]) for item in launch["reactions"]], [
-            ("research", "Four department pages now link from Reception! Oh, what a thrilling set of new doors! We are eager to explore the pages with consent and controls; these route changes record no measured visitor responses or research results."),
-            ("reassurance", "Our office records Reception links to four image-backed pages. Page links are not physical access or visitor evidence."),
-            ("janitor", "A picture door is no exit. Keep B-00 clear, and use the actual return link."),
-        ])
-
-        reception = entries[reception_sha]
-        self.assertEqual((reception["classification"], reception["ruleIds"]), ("moderate", ["MOD-CHANGE"]))
-        self.assertEqual([item["voice"] for item in reception["reactions"]], ["research", "reassurance"])
-
-    def test_atlas_seed_and_formal_records_are_scientific(self):
-        paths = (
-            "app/assets/atlas-seed.js",
-            "app/observations/OBS-0001.html",
-            "app/reassurance/PR-0001.html",
-        )
-        shas = [self.commit("Update a record", {path: "record"}) for path in paths]
-        entries = {entry["sha"]: entry for entry in self.entries()}
-        for sha in shas:
-            self.assertEqual(entries[sha]["classification"], "scientific")
-            self.assertEqual(entries[sha]["ruleIds"], ["SCI-PATH"])
-            self.assertEqual([item["voice"] for item in entries[sha]["reactions"]], ["research", "reassurance", "janitor"])
-
-    def test_safety_with_custodial_impact_adds_janitor(self):
-        sha = self.commit("Improve exit safety", {"app/custodial/exit.html": "exit"})
-        entry = next(item for item in self.entries() if item["sha"] == sha)
-        self.assertEqual(entry["ruleIds"], ["SAFE-CUSTODIAL"])
-        self.assertEqual([item["voice"] for item in entry["reactions"]], ["research", "reassurance", "janitor"])
-
-
-    def test_flat_department_pages_and_phonoma_boundary_tests_are_scientific(self):
-        shas = [
-            self.commit("Update department text", {path: "page"})
-            for path in ("app/research.html", "app/experiments.html", "app/archives.html")
-        ]
-        shas.extend([
-            self.commit("Update a fixture", {"tests/test_phonoma_audio.py": "test"}),
-            self.commit("Update a fixture", {"tests/test_boundary_cue.py": "test"}),
-        ])
-        entries = {entry["sha"]: entry for entry in self.entries()}
-        for sha in shas:
-            self.assertEqual(entries[sha]["classification"], "scientific")
-            self.assertEqual(entries[sha]["ruleIds"], ["SCI-PATH"])
-            self.assertEqual([item["voice"] for item in entries[sha]["reactions"]], ["research", "reassurance", "janitor"])
-
-    def test_exit_paths_incidents_and_moderate_custodial_changes(self):
-        incident = self.commit("Major operational incident", {"app/services/queue.js": "queue"})
-        exit_path = self.commit("Refresh directory artwork", {"app/signage/exit-sign.svg": "sign"})
-        incident_exit = self.commit("Emergency outage near exit", {"app/signage/exit-route.svg": "route"})
-        custodial = self.commit("Update custodial page styles", {"app/custodial/closet.css": "style"})
-        major_safety = self.commit("Redesign safety intake", {"app/safety/intake.html": "intake"})
-        entries = {entry["sha"]: entry for entry in self.entries()}
-
-        self.assertEqual(entries[incident]["ruleIds"], ["SAFE-INCIDENT"])
-        self.assertEqual([item["voice"] for item in entries[incident]["reactions"]], ["research", "reassurance"])
-        self.assertEqual((entries[exit_path]["classification"], entries[exit_path]["ruleIds"]), ("safety", ["SAFE-EXIT"]))
-        self.assertEqual(entries[incident_exit]["ruleIds"], ["SAFE-INCIDENT-IMPACT"])
-        self.assertEqual([item["voice"] for item in entries[incident_exit]["reactions"]], ["research", "reassurance", "janitor"])
-        self.assertEqual((entries[custodial]["classification"], entries[custodial]["ruleIds"]), ("moderate", ["MOD-CUSTODIAL"]))
-        self.assertEqual([item["voice"] for item in entries[custodial]["reactions"]], ["research", "reassurance", "janitor"])
-        self.assertEqual((entries[major_safety]["classification"], entries[major_safety]["ruleIds"]), ("major", ["MAJOR-CHANGE"]))
-        self.assertEqual([item["voice"] for item in entries[major_safety]["reactions"]], ["research", "reassurance", "janitor"])
-
-    def test_reactions_do_not_echo_commit_or_path_metadata(self):
-        foyer = self.commit("Update the foyer guide", {"app/index.html": "foyer"})
-        calibration = self.commit("Tune calibration method", {"app/calibration-methods.html": "method"})
-        calibration_test = self.commit("Test calibration method", {"tests/test_calibration_methods.py": "test"})
-        entries = {entry["sha"]: entry for entry in self.entries()}
-
-        for sha, subject, path, category in (
-            (foyer, "Update the foyer guide", "app/index.html", "moderate"),
-            (calibration, "Tune calibration method", "app/calibration-methods.html", "scientific"),
-            (calibration_test, "Test calibration method", "tests/test_calibration_methods.py", "scientific"),
-        ):
-            entry = entries[sha]
-            self.assertEqual(entry["classification"], category)
-            self.assertEqual(len({item["text"] for item in entry["reactions"]}), len(entry["reactions"]))
-            for reaction in entry["reactions"]:
-                self.assertNotIn(subject, reaction["text"])
-                self.assertNotIn(path, reaction["text"])
-                self.assertNotEqual(reaction["text"], reaction["voice"])
-
-    def test_minor_maintenance_is_janitor_only_when_small_and_not_science_or_safety(self):
-        small = self.commit("Minor maintenance", {"notes/door.txt": "note"})
-        small_site = self.commit("Minor site maintenance", {"site/a.txt": "a", "site/b.txt": "b"})
-        broad = self.commit("Minor site maintenance", {f"site/{n}.txt": str(n) for n in range(4)})
-        scientific = self.commit("Minor maintenance for experiment protocol", {"notes/protocol.txt": "protocol"})
-        safety = self.commit("Minor site maintenance for exit safety", {"app/custodial/door.html": "door"})
-        entries = {entry["sha"]: entry for entry in self.entries()}
-
-        for sha in (small, small_site):
-            self.assertEqual(entries[sha]["ruleIds"], ["HOUSE-TINY"])
-            self.assertEqual([item["voice"] for item in entries[sha]["reactions"]], ["janitor"])
-        self.assertEqual(entries[broad]["classification"], "moderate")
-        self.assertEqual(entries[scientific]["classification"], "scientific")
-        self.assertEqual(entries[safety]["ruleIds"], ["SAFE-CUSTODIAL"])
-
-    def test_valid_classification_override_records_reason_and_changes_voices(self):
-        sha = self.commit(
-            "Update a note",
-            {"notes/sign.txt": "new"},
-            body=(
-                "One text-only note changed.\n\n"
-                "LIMEN-Classification: housekeeping\n"
-                "LIMEN-Classification-Reason: This is a one-file wording correction for a visitor sign."
-            ),
-        )
-        entry = next(item for item in self.entries() if item["sha"] == sha)
-        self.assertEqual(entry["classification"], "housekeeping")
-        self.assertEqual(entry["ruleIds"], ["COMMIT-FOOTER-OVERRIDE"])
-        self.assertEqual([item["voice"] for item in entry["reactions"]], ["janitor"])
-        self.assertEqual(entry["classificationOverride"], {
-            "requestedClassification": "housekeeping",
-            "reason": "This is a one-file wording correction for a visitor sign.",
-            "defaultClassification": "moderate",
-            "defaultRuleIds": ["MOD-CHANGE"],
-        })
-
-    def test_scientific_path_override_keeps_all_department_voices(self):
-        sha = self.commit(
-            "Update method notes",
-            {"app/experiments/protocol.md": "method"},
-            body=(
-                "One note changed.\n\n"
-                "LIMEN-Classification: housekeeping\n"
-                "LIMEN-Classification-Reason: This is a one-file wording correction."
-            ),
-        )
-        entry = next(item for item in self.entries() if item["sha"] == sha)
-        self.assertEqual(entry["classification"], "housekeeping")
-        self.assertEqual(entry["classificationOverride"]["defaultClassification"], "scientific")
-        self.assertEqual([item["voice"] for item in entry["reactions"]], ["research", "reassurance", "janitor"])
-
-    def assert_override_fails(self, body, diagnostic):
-        self.commit("Update a note", {"notes/sign.txt": "new"}, body=body)
-        result = self.run_generator()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn(diagnostic, result.stderr)
-        self.assertFalse(self.output_path().exists())
-
-    def test_override_missing_reason_fails_generation(self):
-        self.assert_override_fails("LIMEN-Classification: major", "missing LIMEN-Classification-Reason")
-
-    def test_override_empty_reason_fails_generation(self):
-        self.assert_override_fails(
-            "LIMEN-Classification: safety\nLIMEN-Classification-Reason:   ",
-            "Reason must be non-empty",
-        )
-
-    def test_override_invalid_category_fails_generation(self):
-        self.assert_override_fails(
-            "LIMEN-Classification: science\nLIMEN-Classification-Reason: This label is unsupported.",
-            "invalid LIMEN-Classification value",
-        )
-
-    def test_override_malformed_or_duplicate_footer_fails_generation(self):
-        self.assert_override_fails(
-            "LIMEN-Classification major\nLIMEN-Classification-Reason: Missing colon.",
-            "malformed LIMEN-Classification footer",
-        )
-
-    def test_override_duplicate_footer_fails_generation(self):
-        self.assert_override_fails(
-            "LIMEN-Classification: major\nLIMEN-Classification: safety\n"
-            "LIMEN-Classification-Reason: Two requested categories.",
-            "duplicate LIMEN-Classification footer",
-        )
-
-    def test_every_reachable_commit_is_in_snapshot_and_merge_uses_first_parent_diff(self):
-        self.commit("Base", {"base.txt": "base"})
-        first = self.commit("First parent change", {"first.txt": "first"})
-        self.git("branch", "first-parent")
-        self.git("checkout", "-q", "-b", "side")
-        self.commit("Second parent change", {"second.txt": "second"})
-        self.git("checkout", "-q", "first-parent")
-        self.git("merge", "--no-ff", "side", "-m", "Merge side work")
-        before = self.git("rev-list", "--count", "HEAD").decode().strip()
-        entries = self.entries()
-        self.assertEqual(len(entries), int(before))
-        merge = entries[-1]
-        self.assertEqual(len(merge["parents"]), 2)
-        self.assertEqual(merge["paths"], ["second.txt"])
-        self.assertIn(first, [entry["sha"] for entry in entries])
-
-    def test_force_update_drops_unreachable_commits_and_repeated_build_is_identical(self):
-        base = self.commit("Base", {"base.txt": "base"})
-        removed = self.commit("Temporary change", {"gone.txt": "gone"})
-        self.assertIn(removed, [item["sha"] for item in self.entries()])
-        self.git("reset", "--hard", base)
-        count = self.git("rev-list", "--count", "HEAD").decode().strip()
-        first = self.generate()
-        second = self.generate()
-        self.assertEqual(first, second)
-        snapshot_entries = self.entries()
-        feed_entries = json.loads(first.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))["entries"]
-        self.assertNotIn(removed, [entry["sha"] for entry in snapshot_entries])
-        self.assertEqual(len(snapshot_entries), int(count))
-        self.assertEqual(len(feed_entries), int(count))
-        self.assertNotIn(removed, first)
-
-    def test_hostile_commit_and_path_text_never_reaches_public_feed(self):
-        hostile = "</script><img src=x>"
-        sha = self.commit("Record " + hostile, {"paths/" + hostile + ".txt": hostile}, body="Details " + hostile)
-        script = self.generate()
-        self.assertNotIn(hostile, script)
-        self.assertNotIn(sha, script)
-        feed = json.loads(script.removeprefix("window.LIMEN_ACTIVITY = ").removesuffix(";\n"))
-        self.assertEqual(set(feed), {"entries"})
-        self.assertEqual(set(feed["entries"][0]), {"title", "reactions", "records"})
-
-
-class LocalAttributeCollector(HTMLParser):
+APP = ROOT / "app"
+SOURCE = ROOT / "data/activity-board.json"
+SCRIPT = ROOT / "tools/build_activity.py"
+BUILDER = runpy.run_path(str(SCRIPT), run_name="activity_board_test")
+BoardError = BUILDER["BoardError"]
+class BoardParagraphCollector(HTMLParser):
     def __init__(self):
-        super().__init__()
-        self.values = []
+        super().__init__(convert_charrefs=True)
+        self.paragraphs = {}
+        self.ids = []
+        self.fragments = []
+        self.notice_id = None
+        self.in_body = False
+        self.in_paragraph = False
+        self.parts = []
 
     def handle_starttag(self, tag, attrs):
-        self.values.extend(value for key, value in attrs if key in ("href", "src") and value)
+        values = dict(attrs)
+        if values.get("id"):
+            self.ids.append(values["id"])
+        href = values.get("href", "")
+        if href.startswith("#") and len(href) > 1:
+            self.fragments.append(href[1:])
+        if tag == "article" and "data-notice-id" in values:
+            self.notice_id = values["data-notice-id"]
+            self.paragraphs[self.notice_id] = []
+        elif tag == "div" and self.notice_id and "entry__body" in values.get("class", "").split():
+            self.in_body = True
+        elif tag == "p" and self.in_body:
+            self.parts = []
+            self.in_paragraph = True
+
+    def handle_data(self, data):
+        if self.in_paragraph:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.in_paragraph:
+            self.paragraphs[self.notice_id].append("".join(self.parts))
+            self.in_paragraph = False
+        elif tag == "div" and self.in_body:
+            self.in_body = False
+        elif tag == "article":
+            self.notice_id = None
 
 
-class ActivityPageTests(unittest.TestCase):
-    def test_reception_link_and_activity_page_local_assets(self):
-        app = ROOT / "app"
-        portal = LocalAttributeCollector()
-        portal.feed((app / "index.html").read_text(encoding="utf-8"))
-        self.assertIn("activity.html", portal.values)
+class ActivityBoardTests(unittest.TestCase):
+    def setUp(self):
+        self.document = json.loads(SOURCE.read_text(encoding="utf-8"))
+        self.manifest = BUILDER["load_manifest"]()
+        self.template = (ROOT / "tools/activity-board-template.html").read_text(encoding="utf-8")
 
-        page = (app / "activity.html").read_text(encoding="utf-8")
-        board = LocalAttributeCollector()
-        board.feed(page)
-        self.assertIn("assets/activity.js", board.values)
-        self.assertIn("external-reference.html", board.values)
-        for value in board.values:
-            path = urlsplit(value).path
-            if not path:
-                continue
-            target = app / path
-            if path == "assets/activity-feed.js" and not target.exists():
-                self.assertIn("Today's activity register has not been posted.", page)
-                continue
-            self.assertTrue(target.is_file(), f"activity page asset is missing: {path}")
+    def render(self, document):
+        return BUILDER["render_page"](document, self.template, ROOT, APP, self.manifest)
+
+    def assert_invalid(self, document):
+        with self.assertRaises(BoardError):
+            self.render(document)
+
+    def test_static_board_displays_authored_full_notices_without_javascript(self):
+        page = (APP / "activity.html").read_text(encoding="utf-8")
+        self.assertNotIn("<script", page.lower())
+        self.assertIn("A measurement needs a report", page)
+        self.assertIn("Keep the two records separate", page)
+        self.assertNotIn("Four bounded primitives, no perceptual promise", page)
+        self.assertNotIn("Regarding the Alleged Invention of a Second Department", page)
+        self.assertIn("Flatmate wanted. I work nights. You can have the room that gets the morning sun. I’ll be in the other one with the blankets up at the window.", page)
+        self.assertIn("Please ask at Reception if interested.", page)
+        self.assertIn("East Lift", page)
+        self.assertIn("Please leave the chair in the lift. On Thursdays, it takes forty minutes to reach the second floor.", page)
+        service_start = page.index('data-notice-id="SERVICE-0001"')
+        service_entry = page[service_start:page.index("</article>", service_start)]
+        self.assertIn('class="entry__attribution">Custodial Services</span>', service_entry)
+        self.assertNotIn("<a ", service_entry)
+        self.assertNotIn("<time ", service_entry)
+        slip_start = page.index('data-notice-id="SLIP-0001"')
+        slip_entry = page[slip_start:page.index("</article>", slip_start)]
+        self.assertNotIn("<a ", slip_entry)
+        self.assertNotIn("<time ", slip_entry)
+        self.assertNotIn("entry__meta", slip_entry)
+        self.assertNotIn("data-annotation-id", slip_entry)
+        self.assertNotIn("laundry-line-doodle.svg", slip_entry)
+        stationery_start = page.index('data-notice-id="SLIP-0002"')
+        stationery_entry = page[stationery_start:page.index("</article>", stationery_start)]
+        self.assertIn("Stationery allocation", stationery_entry)
+        self.assertIn("For a paper or pencil, ask at Reception.", stationery_entry)
+        self.assertIn('data-annotation-id="ANNOTATION-0001" data-target-id="SLIP-0002"', stationery_entry)
+        self.assertIn('src="assets/laundry-line-doodle.svg"', stationery_entry)
+        self.assertIn('alt="A laundry line with three socks; the sock on the right is the smallest."', stationery_entry)
+        self.assertEqual(slip_entry.count('class="entry__tab entry__tab--missing"'), 2)
+        self.assertEqual(slip_entry.count('class="entry__tab entry__tab--remaining"'), 1)
+        first_missing = slip_entry.index("entry__tab--missing")
+        second_missing = slip_entry.index("entry__tab--missing", first_missing + 1)
+        remaining = slip_entry.index("entry__tab--remaining")
+        self.assertLess(first_missing, second_missing)
+        self.assertLess(second_missing, remaining)
+        self.assertIn("The remaining tab reads Mira · Reception.", slip_entry)
+        self.assertNotIn('data-notice-id="MARK-0001"', page)
+        self.assertIn('href="observations/OBS-0013.html"', page)
+        self.assertIn('href="reassurance/PR-0001.html"', page)
+        self.assertNotIn("Janitor", page)
+        self.assertNotIn("reactions", page.lower())
+
+    def test_published_paragraphs_render_exactly_from_source(self):
+        flatmate = next(item for item in self.document["notices"] if item["id"] == "SLIP-0001")
+        service = next(item for item in self.document["notices"] if item["id"] == "SERVICE-0001")
+        self.assertEqual(
+            flatmate["paragraphs"][0],
+            "Flatmate wanted. I work nights. You can have the room that gets the morning sun. I’ll be in the other one with the blankets up at the window.",
+        )
+        self.assertEqual(
+            service["paragraphs"][0],
+            "Please leave the chair in the lift. On Thursdays, it takes forty minutes to reach the second floor.",
+        )
+        rendered = BoardParagraphCollector()
+        rendered.feed((APP / "activity.html").read_text(encoding="utf-8"))
+        expected = {item["id"]: item["paragraphs"] for item in self.document["notices"] if item["state"] == "published"}
+        self.assertEqual(rendered.paragraphs, expected)
+
+    def test_equal_dates_keep_authored_order_and_long_copy_round_trips(self):
+        long_copy = (
+            'Mira & “the night shift” — café Δ; literal markup <aside data-note="A & B">'
+            'not a nested notice</aside>. '
+        ) * 100
+        notices = [
+            {
+                "id": "SLIP-0192",
+                "kind": "slip",
+                "state": "published",
+                "provenance": "synthetic Board test copy",
+                "heading": "First authored slip",
+                "paragraphs": [long_copy],
+                "date": "2026-12-24",
+            },
+            {
+                "id": "SLIP-0191",
+                "kind": "slip",
+                "state": "published",
+                "provenance": "synthetic Board test copy",
+                "heading": "Second authored slip",
+                "paragraphs": ["Second text stays second."],
+                "date": "2026-12-24",
+            },
+        ]
+        page = self.render({"schema_version": 1, "notices": notices})
+        rendered = BoardParagraphCollector()
+        rendered.feed(page)
+        self.assertGreater(len(long_copy), 5000)
+        self.assertEqual(list(rendered.paragraphs), ["SLIP-0192", "SLIP-0191"])
+        self.assertEqual(rendered.paragraphs["SLIP-0192"], [long_copy])
+        self.assertEqual(rendered.paragraphs["SLIP-0191"], ["Second text stays second."])
+    def test_static_kind_anchors_keep_the_full_list_and_deep_links(self):
+        page = (APP / "activity.html").read_text(encoding="utf-8")
+        self.assertNotIn("<script", page.lower())
+        kinds = tuple(dict.fromkeys(item["kind"] for item in self.document["notices"] if item["state"] == "published"))
+        self.assertIn('href="#activity"', page)
+        for kind in kinds:
+            self.assertIn(f'href="#kind-{kind}"', page)
+        parsed = BoardParagraphCollector()
+        parsed.feed(page)
+        self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
+        expected_fragments = {"activity"} | {f"kind-{kind}" for kind in kinds}
+        self.assertEqual(set(parsed.fragments), expected_fragments)
+        self.assertTrue(expected_fragments <= set(parsed.ids))
+        for item in self.document["notices"]:
+            self.assertIn(f'notice-{item["id"]}', parsed.ids)
+        self.assertEqual(len(parsed.paragraphs), sum(item["state"] == "published" for item in self.document["notices"]))
+        BUILDER["check_local_links"](APP, self.manifest)
+
+    def test_empty_collection_has_a_readable_static_empty_state(self):
+        page = self.render({"schema_version": 1, "notices": []})
+        self.assertIn("No notices are currently posted.", page)
+        self.assertNotIn('<article class="entry', page)
+
+    def test_annotation_is_a_validated_child_and_disappears_with_its_parent(self):
+        bad_target = copy.deepcopy(self.document)
+        slip = next(item for item in bad_target["notices"] if item["id"] == "SLIP-0002")
+        slip["annotation"]["target_id"] = "SERVICE-0001"
+        self.assert_invalid(bad_target)
+
+        document = copy.deepcopy(self.document)
+        document["notices"] = [item for item in document["notices"] if item["id"] != "SLIP-0002"]
+        page = self.render(document)
+        self.assertNotIn("ANNOTATION-0001", page)
+        self.assertNotIn("laundry-line-doodle.svg", page)
+        self.assertIn('data-notice-id="SLIP-0001"', page)
+        self.assertIn("entry__tabs", page)
+    def test_public_projection_omits_internal_provenance_state_and_annotations(self):
+        document = copy.deepcopy(self.document)
+        slip = next(item for item in document["notices"] if item["kind"] == "slip")
+        slip["annotations"] = ["PRIVATE-EDITORIAL-ANNOTATION"]
+        page = self.render(document)
+        self.assertIn("Flatmate wanted. I work nights.", page)
+        self.assertNotIn("PRIVATE-EDITORIAL-ANNOTATION", page)
+        self.assertNotIn("reports/observations/OBS-0013.md", page)
+        self.assertNotIn("authorized fictional staff copy", page)
+        self.assertNotIn("published", page.lower())
+
+    def test_draft_service_notice_is_valid_but_never_rendered(self):
+        service = {
+            "id": "SERVICE-0001",
+            "kind": "service",
+            "state": "draft",
+            "provenance": "unissued service desk draft",
+            "attribution": "Custodial Services",
+            "heading": "DRAFT-SERVICE-HEADING",
+            "paragraphs": ["DRAFT-SERVICE-BODY"],
+            "annotations": ["Awaiting review."],
+        }
+        page = self.render({"schema_version": 1, "notices": [service]})
+        self.assertIn("No notices are currently posted.", page)
+        self.assertNotIn("DRAFT-SERVICE", page)
+
+    def test_supported_service_notice_has_its_own_issuer_and_kind(self):
+        service = {
+            "id": "SERVICE-0002",
+            "kind": "service",
+            "state": "published",
+            "provenance": "approved service-desk copy",
+            "attribution": "Custodial Services",
+            "heading": "Service desk note",
+            "paragraphs": ["Please return the empty trolley to its marked bay."],
+        }
+        page = self.render({"schema_version": 1, "notices": [service]})
+        self.assertIn("Custodial Services notice", page)
+        self.assertIn("Custodial Services", page)
+        self.assertIn("Please return the empty trolley to its marked bay.", page)
+
+    def test_markup_is_rendered_as_text_and_bad_fields_dates_and_issuers_fail(self):
+        document = copy.deepcopy(self.document)
+        slip = next(item for item in document["notices"] if item["kind"] == "slip")
+        slip["paragraphs"] = ["<script>alert('x')</script>"]
+        page = self.render(document)
+        self.assertIn("&lt;script&gt;alert(&#x27;x&#x27;)&lt;/script&gt;", page)
+        self.assertNotIn("<script>alert", page)
+
+        cases = []
+        bad_issuer = copy.deepcopy(self.document)
+        bad_issuer["notices"][1]["attribution"] = "Private Person"
+        cases.append(bad_issuer)
+        bad_staff_byline = copy.deepcopy(self.document)
+        next(item for item in bad_staff_byline["notices"] if item["kind"] == "slip")["attribution"] = "Private Person"
+        cases.append(bad_staff_byline)
+        bad_contact = copy.deepcopy(self.document)
+        next(item for item in bad_contact["notices"] if item["kind"] == "slip")["paragraphs"].append("Call 555-0100.")
+        cases.append(bad_contact)
+        bad_slip_link = copy.deepcopy(self.document)
+        next(item for item in bad_slip_link["notices"] if item["kind"] == "slip")["destination"] = "custodial/closet.html"
+        cases.append(bad_slip_link)
+        bad_service_byline = copy.deepcopy(self.document)
+        next(item for item in bad_service_byline["notices"] if item["kind"] == "service")["attribution"] = "Private Person"
+        cases.append(bad_service_byline)
+        bad_date = copy.deepcopy(self.document)
+        bad_date["notices"][0]["date"] = "2026-02-30"
+        cases.append(bad_date)
+        bad_field = copy.deepcopy(self.document)
+        bad_field["notices"][0]["private_link"] = "https://example.invalid/"
+        cases.append(bad_field)
+        bad_markup_field = copy.deepcopy(self.document)
+        bad_markup_field["notices"][0]["paragraphs"] = [""]
+        cases.append(bad_markup_field)
+        bad_kind = copy.deepcopy(self.document)
+        bad_kind["notices"][0]["kind"] = []
+        cases.append(bad_kind)
+        bad_state = copy.deepcopy(self.document)
+        bad_state["notices"][0]["state"] = []
+        cases.append(bad_state)
+        bad_version = copy.deepcopy(self.document)
+        bad_version["schema_version"] = True
+        cases.append(bad_version)
+        for candidate in cases:
+            with self.subTest(candidate=candidate["notices"][0].get("id")):
+                self.assert_invalid(candidate)
+
+    def test_duplicate_ids_and_orphan_local_destinations_fail(self):
+        duplicate = copy.deepcopy(self.document)
+        duplicate["notices"].append(copy.deepcopy(duplicate["notices"][0]))
+        self.assert_invalid(duplicate)
+
+        document = copy.deepcopy(self.document)
+        document["notices"] = [document["notices"][0]]
+        with tempfile.TemporaryDirectory() as temp:
+            app = Path(temp) / "app"
+            app.mkdir()
+            with self.assertRaises(BoardError):
+                BUILDER["validate_document"](document, ROOT, app, {"observations/OBS-0013.html"})
+
+        bad_destination = copy.deepcopy(self.document)
+        bad_destination["notices"][0]["destination"] = "https://example.invalid/OBS-0013.html"
+        self.assert_invalid(bad_destination)
+
+    def test_stale_static_output_is_detected(self):
+        expected = self.render(self.document)
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "activity.html"
+            output.write_text(expected + "\nold output", encoding="utf-8")
+            with self.assertRaisesRegex(BoardError, "stale"):
+                BUILDER["current_output"](expected, output)
+            output.write_text(expected, encoding="utf-8")
+            BUILDER["current_output"](expected, output)
+
+    def test_rendering_is_independent_of_git_metadata(self):
+        service = {
+            "id": "SERVICE-0002",
+            "kind": "service",
+            "state": "published",
+            "provenance": "synthetic approved copy",
+            "attribution": "Custodial Services",
+            "heading": "Synthetic service note",
+            "paragraphs": ["A synthetic service note for an isolated determinism test."],
+        }
+        document = {"schema_version": 1, "notices": [service]}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            app = root / "app"
+            app.mkdir()
+            git = root / ".git"
+            git.mkdir()
+            ref = git / "HEAD"
+            ref.write_text("first synthetic revision", encoding="utf-8")
+            first = BUILDER["render_page"](document, self.template, root, app, ())
+            ref.write_text("unrelated synthetic revision", encoding="utf-8")
+            second = BUILDER["render_page"](document, self.template, root, app, ())
+            self.assertEqual(first, second)
+
+
+    def test_rendering_is_independent_of_real_temporary_git_history(self):
+        document = self.document
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            app = root / "app"
+            data_dir = root / "data"
+            tools_dir = root / "tools"
+            app.mkdir()
+            data_dir.mkdir()
+            tools_dir.mkdir()
+            source_bytes = SOURCE.read_bytes()
+            source_copy = data_dir / "activity-board.json"
+            source_copy.write_bytes(source_bytes)
+            template_bytes = (ROOT / "tools/activity-board-template.html").read_bytes()
+            template_copy = tools_dir / "activity-board-template.html"
+            template_copy.write_bytes(template_bytes)
+            referenced = set()
+            for notice in document["notices"]:
+                if "destination" in notice:
+                    referenced.add(notice["destination"])
+                if "annotation" in notice:
+                    referenced.add(notice["annotation"]["destination"])
+            for relative in sorted(referenced):
+                target = app / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((APP / relative).read_bytes())
+            referenced_bytes = {path: (app / path).read_bytes() for path in referenced}
+            provenance = {
+                notice["provenance"]
+                for notice in document["notices"]
+                if notice["provenance"].startswith("reports/")
+            }
+            for relative in sorted(provenance):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / relative).read_bytes())
+            provenance_bytes = {path: (root / path).read_bytes() for path in provenance}
+            history = root / "history-only.txt"
+            history.write_text("first unrelated history state", encoding="utf-8")
+
+            def git(*args):
+                return subprocess.run(
+                    ["git", "-C", str(root), *args],
+                    check=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                ).stdout.strip()
+
+            git("init", "--quiet")
+            git("config", "user.name", "Temporary Board Test")
+            git("config", "user.email", "temporary-board-test@example.invalid")
+            git("add", "-A")
+            git("commit", "--quiet", "-m", "fixed authored Board inputs")
+            first_head = git("rev-parse", "HEAD")
+            first = BUILDER["render_page"](document, self.template, root, app, self.manifest)
+
+            history.write_text("second unrelated history state", encoding="utf-8")
+            git("add", "history-only.txt")
+            git("commit", "--quiet", "-m", "unrelated temporary history")
+            second_head = git("rev-parse", "HEAD")
+            second = BUILDER["render_page"](document, self.template, root, app, self.manifest)
+
+            self.assertNotEqual(first_head, second_head)
+            self.assertEqual(first.encode("utf-8"), second.encode("utf-8"))
+            self.assertEqual(source_copy.read_bytes(), source_bytes)
+            self.assertEqual(provenance_bytes, {path: (root / path).read_bytes() for path in provenance})
+            self.assertEqual(referenced_bytes, {path: (app / path).read_bytes() for path in referenced})
+    def test_fragment_validator_rejects_missing_board_target(self):
+        with tempfile.TemporaryDirectory() as temp:
+            app = Path(temp) / "app"
+            app.mkdir()
+            (app / "activity.html").write_text('<a href="#missing-kind">Missing kind</a>', encoding="utf-8")
+            with self.assertRaisesRegex(BoardError, "Broken local fragment"):
+                BUILDER["check_local_links"](app, ("activity.html",))
+    def test_staging_copies_exact_manifest_and_excludes_unreferenced_fixture(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            app = root / "app"
+            for relative in self.manifest:
+                source = APP / relative
+                target = app / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+            excluded = app / "observations/evidence/EXCLUDED-FIXTURE.txt"
+            excluded.parent.mkdir(parents=True, exist_ok=True)
+            excluded.write_text("harmless excluded fixture", encoding="utf-8")
+            staged = BUILDER["stage_site"](app, root / "staged", self.manifest)
+            tree = {path.relative_to(staged).as_posix() for path in staged.rglob("*") if path.is_file()}
+            self.assertEqual(tree, set(self.manifest))
+            self.assertFalse((staged / "observations/evidence/EXCLUDED-FIXTURE.txt").exists())
+
+    def test_staging_rejects_a_broken_link_to_an_excluded_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            app = root / "app"
+            app.mkdir()
+            (app / "index.html").write_text('<a href="evidence/receipt.html">Receipt</a>', encoding="utf-8")
+            evidence = app / "evidence/receipt.html"
+            evidence.parent.mkdir()
+            evidence.write_text("private test fixture", encoding="utf-8")
+            with self.assertRaisesRegex(BoardError, "Broken local link"):
+                BUILDER["stage_site"](app, root / "staged", ("index.html",))
+
+    def test_staging_rejects_manifest_symlink_escape(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            app = root / "app"
+            app.mkdir()
+            outside = root / "outside.html"
+            outside.write_text("not part of app", encoding="utf-8")
+            (app / "index.html").symlink_to(outside)
+            with self.assertRaisesRegex(BoardError, "Symlink"):
+                BUILDER["stage_site"](app, root / "staged", ("index.html",))
+
+    def test_pages_uploads_only_the_staged_directory(self):
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn('python3 tools/build_activity.py --stage "$RUNNER_TEMP/limen-pages"', workflow)
+        self.assertIn("path: ${{ runner.temp }}/limen-pages", workflow)
+        self.assertNotIn("path: app", workflow)
+    def test_release_guidance_checks_authored_board_and_manifest_not_git_feed(self):
+        guidance = (ROOT / "docs/RELEASE-OBSERVATORY.md").read_text(encoding="utf-8")
+        self.assertIn("stable IDs, authored order", guidance)
+        self.assertIn("tools/pages-manifest.txt", guidance)
+        self.assertIn("Git-history changes without authored-data changes must not alter Board content.", guidance)
+        self.assertNotIn("generated feed", guidance.lower())
+        self.assertNotIn("reachable commit count", guidance)
+        self.assertIn("8c95129", guidance)
+        self.assertIn("static kind anchors", guidance)
+        self.assertIn("every notice remains visible without JavaScript", guidance)
+    def test_signed_slip_allows_first_name_or_initials_without_contact_or_link(self):
+        document = copy.deepcopy(self.document)
+        slip = next(item for item in document["notices"] if item["kind"] == "slip")
+        slip["attribution"] = "Mira"
+        page = self.render(document)
+        self.assertIn('class="entry__attribution">Mira</span>', page)
+        self.assertIn("Mira · Reception", page)
+        self.assertNotIn("mailto:", page)
+        self.assertNotIn("tel:", page)
+
+        slip["attribution"] = "M.T."
+        slip["tear_off_tabs"][2]["text"] = "M.T. · Reception"
+        page = self.render(document)
+        self.assertIn('class="entry__attribution">M.T.</span>', page)
+        self.assertIn("M.T. · Reception", page)
 
 
 if __name__ == "__main__":

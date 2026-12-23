@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Issued notices, retained in their authored form.">
+<title>Facility Activity — LIMEN</title>
+<link rel="stylesheet" href="assets/identity.css">
+<link rel="stylesheet" href="assets/activity.css">
+<link rel="icon" href="assets/limen-impossible-threshold.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="facility-header">
+  <a class="brand" href="index.html" aria-label="LIMEN — Return to Reception">LIMEN<small>DEPARTMENT OF PERCEPTUAL DISCREPANCIES</small></a>
+  <nav aria-label="Facility navigation">
+    <a href="research.html">Research</a>
+    <a href="experiments.html">Experiments</a>
+    <a href="archives.html">Archives</a>
+    <a href="index.html#observations">Observations</a>
+    <a href="induction.html">Visitor Guide</a>
+    <a href="calibration.html">Calibration</a>
+    <a href="activity.html" aria-current="page">Activity Board</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">Facility notices · Filed publications and desk slips</p>
+    <h1>Notices on file.</h1>
+    <p>Read each notice in its issued form. This register is not a live event feed.</p>
+    <p class="notice">{{board_status}}</p>
+  </section>
+  <nav class="notice-index" aria-label="Browse notice kinds">
+    <a href="#activity">All notices</a>
+{{kind_links}}
+  </nav>
+  <section id="activity" aria-label="Filed notices">
+{{notice_entries}}
+  </section>
+</main>
+<footer><p><a href="index.html">Return to Reception</a> · <a href="external-reference.html">External Reference / 00</a></p><p>Formal notices remain separate publications.</p></footer>
+</body>
+</html>
