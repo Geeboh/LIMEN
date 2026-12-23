@@ -55,6 +55,25 @@ class BoardParagraphCollector(HTMLParser):
             self.notice_id = None
 
 
+class ScriptCollector(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.scripts = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.current = {"attrs": dict(attrs), "body": ""}
+            self.scripts.append(self.current)
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["body"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.current = None
+
 class ActivityBoardTests(unittest.TestCase):
     def setUp(self):
         self.document = json.loads(SOURCE.read_text(encoding="utf-8"))
@@ -71,7 +90,12 @@ class ActivityBoardTests(unittest.TestCase):
     def test_static_wall_and_all_eight_papers_render_without_hidden_copy(self):
         page = (APP / "activity.html").read_text(encoding="utf-8")
         self.assertIn('src="assets/activity.js" defer', page)
-        self.assertNotIn("<script>", page.lower())
+        scripts = ScriptCollector()
+        scripts.feed(page)
+        self.assertEqual(len(scripts.scripts), 1)
+        self.assertEqual(scripts.scripts[0]["attrs"].get("src"), "assets/activity.js")
+        self.assertIn("defer", scripts.scripts[0]["attrs"])
+        self.assertEqual(scripts.scripts[0]["body"].strip(), "")
         self.assertIn('id="large-print" hidden', page)
         self.assertIn('id="large-print-selected" hidden', page)
         self.assertIn('id="grey-bridge" aria-pressed="false" hidden', page)
