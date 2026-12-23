@@ -3,6 +3,13 @@
 This is the shared technical version history. Research Dispatches and Public Reassurance notices remain separate publications and link to their own records.
 
 ## [Unreleased]
+
+### Facility navigation and Visitor Guide (2026-12-23)
+
+- Visitors reported different menus between departments and a missing Visitor Guide banner. All nine pages with facility navigation now use Reception’s mark, department line, seven links and link order. The mark returns to Reception and Observations opens the publishing desks.
+- The Visitor Guide opens with its own local orientation hall image and selectable introduction. The approved motto appears in the footer.
+- The validator checks static copies against Reception. The browser test compares the rendered headers and banner placement at seven viewport sizes when Chrome is available. This change concerns wayfinding only.
+
 ### T02 · Versioned primitive contracts (2026-12-23)
 - Added optional versioned `primitive_contracts` to the existing experiment registry. AUD-001 covers P-0005; VIS-001 covers P-0035, P-0042, and P-0063. Physical stimulus and subjective outcomes remain separate in contracts and exports.
 - Added a deterministic one-second H3–H8 harmonic comparison to PHONOMA. The F0-present reference adds only F0 and digitally RMS-matches both conditions. VIS-001 now offers static same-gray surround and Necker-cube orientation adaptations alongside existing P-0035 controls.
