@@ -16,13 +16,17 @@ The facility and its departments are fictional. LIMEN Research and the Departmen
 
 ### Enter the facility now
 
-**Zero install:** open [`app/index.html`](app/index.html) in a modern browser. The Reception portal works with no network. Select either:
-Optional local [Visitor Induction](app/induction.html) offers a no-audio first trial, apparatus limits, controls, and safe-use guidance.
+**Zero install:** open [`app/index.html`](app/index.html) in a modern browser. Reception works without a network connection.
+Read the optional [Visitor Induction](app/induction.html) for a no-audio first trial, apparatus limits, controls, and safe-use guidance.
 
-- **PHONOMA / Auditory Fabrication** — experimental Huggins pitch, paired-edge vowel patterns, complex Huggins pitch; headphones and comfortable volume advised. This is an educational adaptation, not a replicated study.
-- **Boundary Division / Cue Disagreement** — a genuine interactive audio/visual cue interface with response logging and local JSON export. Not a validated ventriloquism protocol.
+The three available apparatuses are:
+- **PHONOMA / Auditory Fabrication** — Huggins pitch, paired-edge vowel patterns, complex harmonics, and the P-0005 one-second H3–H8/F0 comparison.
+- **Boundary Division / Cue Disagreement** — an exploratory audio/visual cue interface with local response logging and JSON export; not a validated ventriloquism protocol.
+- **Visual Completion Lab · VIS-001** — static contour, same-gray surround, and cube-orientation comparisons; educational adaptations, not validated effects.
+Explore [Calibration](app/calibration.html), [Research](app/research.html), [Archives](app/archives.html), the [Activity Board](app/activity.html), and [External Reference / 00](app/external-reference.html).
+Recent Research records: [OBS-0011 · historical three-entry baseline](app/observations/OBS-0011.html), [OBS-0012 · candidate](app/observations/OBS-0012.html), and [OBS-0013 · candidate](app/observations/OBS-0013.html).
 
-For a local web server, at repo root: `python3 -m http.server 8765 --directory app --bind 127.0.0.1`, then visit `http://127.0.0.1:8765`. LAN use is optional; read [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) before binding to a LAN interface.
+For a local web server, from the repository root: `python3 -m http.server 8765 --directory app --bind 127.0.0.1`, then visit `http://127.0.0.1:8765`. LAN use is optional; read [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) before binding to a LAN interface.
 
 ### What is in this bootstrap?
 
@@ -30,7 +34,7 @@ For a local web server, at repo root: `python3 -m http.server 8765 --directory a
 | --- | --- | --- |
 | Founding charter, philosophical boundary | [`docs/CHARTER.md`](docs/CHARTER.md) | Draft v0.1 |
 | Comprehensive initial discovery inventory | [`atlas/phenomena.json`](atlas/phenomena.json) | **149** seeded entries; not exhaustive |
-| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 20 sources; 16 metadata or abstract checks and 4 bounded full-text checks |
+| Traceable starting bibliography | [`atlas/bibliography.json`](atlas/bibliography.json) | 23 sources; 16 metadata or abstract checks and 7 bounded full-text checks |
 | Source-level evidence rules | [`docs/RESEARCH-ATLAS.md`](docs/RESEARCH-ATLAS.md) | Defined; ongoing review required |
 | Reproducible experimental contract | [`docs/EXPERIMENT-STANDARD.md`](docs/EXPERIMENT-STANDARD.md) | Draft standard |
 | Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |

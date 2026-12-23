@@ -33,6 +33,12 @@ This package includes `.github/workflows/pages.yml`. The workflow validates the 
 
 The workflow uses no custom secrets and no paid service. For private repositories, publication policies depend on GitHub plan/settings.
 
+## Update and remove
+
+No installer is needed or supplied. For hosted Pages use, refresh after a verified deployment. To update a local copy, replace it with files from a reviewed release. To stop using it, remove the local copy and bookmark.
+
+Updating or removing the local copy does not clear browser-stored responses or exported files. They remain unless their owner explicitly clears the responses or deletes the exports.
+
 ## Advanced browser APIs
 
 AudioWorklet, microphone capture, and future WebXR often require secure contexts (HTTPS or localhost) and browser permissions. Future experiments can use those capabilities, but must provide an explicit compatibility banner and preserve baseline local demos. Do not pretend they work under file:// when they do not.
