@@ -15,6 +15,7 @@
   gap: 14px;
   padding: 13px max(20px, (100% - 1160px) / 2);
   border-bottom: 1px solid #718f8144;
+  color: #eef2e9;
   background: #0a1313ef;
   backdrop-filter: blur(16px);
   font: 15px/1.6 var(--brand-font);

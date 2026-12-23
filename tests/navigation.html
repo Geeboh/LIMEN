@@ -7,6 +7,7 @@
 window.addEventListener('load', () => {
   const output = document.querySelector('output');
   const pages = Array.from(document.querySelectorAll('iframe'));
+  const errors = new Set();
   try {
     for (const [width, height] of [[320, 720], [390, 844], [844, 390], [768, 1024], [1024, 768], [1280, 900], [1920, 1080]]) {
       let reception;
@@ -16,7 +17,7 @@ window.addEventListener('load', () => {
         const doc = frame.contentDocument;
         const header = doc.querySelector('.facility-header');
         const where = frame.src + ' at ' + width;
-        if (doc.documentElement.scrollWidth > width) throw Error('Overflow on ' + where);
+        if (doc.documentElement.scrollWidth > width) errors.add('Overflow on ' + where + ' width ' + doc.documentElement.scrollWidth);
         if (doc.documentElement.clientWidth !== width) throw Error('Unexpected viewport on ' + where);
         const signature = [header, ...header.querySelectorAll('a, small, nav')].map(el => {
           const rect = el.getBoundingClientRect();
@@ -25,19 +26,23 @@ window.addEventListener('load', () => {
           return [rect.x, rect.y, rect.width, rect.height, css.font, css.letterSpacing,
                   css.color, css.textDecorationLine, css.gap, css.backgroundColor];
         });
-        const rendered = JSON.stringify(signature);
-        reception ??= rendered;
-        if (rendered !== reception) throw Error('Header mismatch on ' + where);
+        reception ??= signature;
+        signature.forEach((values, index) => {
+          const expected = reception[index];
+          if (JSON.stringify(values) !== JSON.stringify(expected)) {
+            errors.add(where + ' element ' + index + ' differs: ' + values + ' vs ' + expected);
+          }
+        });
         if (frame.src.endsWith('/induction.html')) {
           const image = doc.querySelector('.department-hero__image');
           if (!image.naturalWidth || image.offsetWidth !== width ||
               image.getBoundingClientRect().top !== header.getBoundingClientRect().bottom) {
-            throw Error('Banner missing or displaced on ' + where);
+            errors.add('Banner missing or displaced on ' + where);
           }
         }
       }
     }
-    output.textContent = 'PASS ' + pages.length + ' pages';
+    output.textContent = errors.size ? Array.from(errors).slice(0, 10).join('\n') : 'PASS ' + pages.length + ' pages';
   } catch (error) {
     output.textContent = String(error);
   }

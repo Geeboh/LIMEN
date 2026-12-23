@@ -1,5 +1,6 @@
 """Keep Reception's static navigation usable with and without a browser."""
 import functools
+import os
 import re
 import shutil
 import subprocess
@@ -63,6 +64,8 @@ class NavigationTests(unittest.TestCase):
 
     def test_responsive_headers_in_chrome(self):
         # Optional on offline development machines. No downloads or browser driver.
+        if sys.platform.startswith("linux") and os.geteuid() == 0:
+            self.skipTest("Run Chrome as a non-root user with its sandbox enabled")
         chrome = shutil.which("google-chrome") or shutil.which("chromium")
         if not chrome or subprocess.run([chrome, "--version"], capture_output=True).returncode:
             self.skipTest("Chrome or Chromium is unavailable")
@@ -96,7 +99,9 @@ class NavigationTests(unittest.TestCase):
                 finally:
                     server.shutdown()
                     thread.join()
-            self.assertIn(f'<output>PASS {len(PAGES)} pages</output>', result.stdout, result.stdout[:1400])
+            output = re.search(r"<output>(.*?)</output>", result.stdout, re.S)
+            self.assertIsNotNone(output, result.stdout[:1000])
+            self.assertEqual(output[1], f"PASS {len(PAGES)} pages", output[1])
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
