@@ -1,6 +1,8 @@
 # Operation: Separate the Publications Before the Publications Separate Themselves
 
-You are coordinating two **independently authored** departmental publications at LIMEN.
+Close the current LIMEN tranche using the [publication cycle](../docs/RELEASE-OBSERVATORY.md#publication-workflow). Compare the reviewed candidate with the last verified public revision. Publish eligible work within the current authorization. If publication is restricted, preserve the candidate and report the precise next action.
+
+For research releases, coordinate two **independently authored** departmental publications at LIMEN. Routine maintenance does not require a new scientific observation.
 
 Read `docs/INSTITUTIONAL-STYLE.md`, `docs/RELEASE-OBSERVATORY.md`, `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`, `reports/observations/TEMPLATE.md`, `reports/reassurance/TEMPLATE.md`, `CHANGELOG.md` and the actual git diff. Collect precise completed tests, source revisions, browser/OS environments, evidence, unresolved defects and ethical/safety checks.
 
@@ -12,6 +14,6 @@ Read `docs/INSTITUTIONAL-STYLE.md`, `docs/RELEASE-OBSERVATORY.md`, `docs/OFFICE-
 
 Keep exact tests, files, error messages, browser qualifications, provenance and human findings (or **NONE — NO HUMAN DATA**) accessible in the Evidence Docket. No theatrical suffixes on headings. Any fiction is original; never reuse proprietary characters' dialogue. Preserve all adverse outcomes.
 
-Update Reception links and project state; run local tests; inspect the real CI status and public site paths when available. Complete only the bounded work in this session and state any blocked steps clearly.
+After deployment, follow the reviewed changes from Reception on the live site. Verify the matching integrity and Pages runs and the rendered Activity Board. Return the release receipt, including any withheld items. Carry voluntary visitor feedback into the next tranche without collecting private responses.
 
 *Research notes that the second department is an outstanding success. Public Reassurance has requested proof of the first department.*

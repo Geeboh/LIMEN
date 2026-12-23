@@ -41,12 +41,15 @@ When PR has not published, record **Department of Public Reassurance: Awaiting r
 
 ## Publication workflow
 
-1. Inspect the actual diff and completed CI logs, gather exact source hashes and experiment conditions.
-2. Draft/verify the Evidence Docket and complete the applicable technical, research and safety gates.
-3. Publish an independently authored, highly excitable **OBS-#### Research Dispatch** and its browser digest; link from Reception and update `CHANGELOG.md` with precise changes. Mark PR as awaiting response if not yet issued.
-4. When a distinct PR account has been written, publish a **PR-#### Public Reassurance Notice** and browser digest, linking OBS and the actual evidence. Link the PR notice from Reception and the Changelog.
-5. Cross-check both accounts against one evidence record. Update the ledger and project state; preserve negative findings and the original dates.
-6. Verify site paths and browser behavior for newly added pages. An automated run does not qualify subjective experience.
+Run this cycle at the end of each bounded tranche. Publish eligible work once prepublication checks pass and the owner's instructions permit it. For local-only work or a blocked release, hand off the exact candidate revision, what remains unpublished, the reason and the next action. Resume there when the restriction clears.
+
+1. **Set the scope.** Identify the last verified public revision from the Pages run and release receipt. List the changes visitors should be able to find from Reception. Keep optional additions in the backlog. A blocked study may be deferred independently of other qualified work.
+2. **Check the candidate.** Review the outgoing commits and the intended `app/` artifact for private material before any public push. Use a clean preview from reviewed files. Run the checks in [AGENTS.md](../AGENTS.md#build-contract), the runtime suite (`node --test tests/experiment-runtime.test.js`) for apparatus changes, and the applicable research, safety and lifecycle checks. Record the tested revision, conditions, results and gaps. Withhold any affected apparatus that fails its required checks.
+3. **Prepare the release.** For research changes, finish the Evidence Docket and **OBS-####** digest. Check links from Reception, Research, Experiments and Archives as applicable. Keep preparation and publication dates distinct. Update the ledger and public project state without private notes. Keep **Awaiting Public Reassurance** until an independent **PR-####** notice exists. When issued, cross-check the notice against the dispatch and its evidence. Link the notice from Reception and the ledger. Preserve original dates and adverse findings. Recheck any changes to the candidate before publishing.
+4. **Publish and verify.** Follow the existing [Pages workflow](DEPLOYMENT.md#github-pages). Every push to `main` triggers deployment, including documentation changes. Inspect the integrity and Pages results for the exact deployed revision. In a fresh browser, start at [Reception](https://geeboh.github.io/LIMEN/) and follow the changed routes on mobile and desktop. Check the new content, assets and relevant controls under `/LIMEN/`. Compare the rendered Activity Board with the generated feed and reachable commit count for that revision. Report any feed degradation separately.
+5. **Learn from visitors.** During the next tranche, review feedback visitors choose to share. Record the affected release, route, expected behaviour and observed difficulty without personal data. Prioritise reproducible defects and keep enhancements in the backlog. Treat feedback as a usability lead. Keep participant research subject to the [consent protocol](SCIENTIFIC-GOVERNANCE.md#consent-and-privacy).
+
+**Release receipt.** Return the previous and deployed revisions, workflow links, public entry points, test and feed results, remaining limitations and next actions in the handoff. Distinguish local work, deployment and verified public access. Record any failed deployment or incomplete live check explicitly. Keep lifecycle, physical-device and human qualification separate. Use the handoff or pull request for the receipt to avoid triggering another deployment solely to record the last one.
 
 ## Facility Activity Board
 

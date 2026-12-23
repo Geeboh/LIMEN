@@ -38,7 +38,10 @@ You are working in **LIMEN**, independently of Aurora, TADA, PHONOMA's old separ
 9. Classification uses changed paths and commit text. Paired `LIMEN-Classification` and `LIMEN-Classification-Reason` trailers may request an override. Scientific paths or uncertain scientific content retain all three voices even when a trailer changes the category.
 10. Show Research before Public Reassurance, with Janitor last when selected. Link only existing OBS and PR records. The generator reads Git metadata, not file contents; never copy personal Shift Notes into the feed.
 11. Preserve the canonical artwork and signage. Do not modify images or the user's approved text without asking unless directly requested.
-- Treat any local integration candidate as unreleased until current source checks and an actual Pages workflow deployment are verified. Earlier `main` deployment evidence does not verify a local candidate.
+
+## Publication at the end of each tranche
+
+Plan the [publication cycle](docs/RELEASE-OBSERVATORY.md#publication-workflow) when a tranche starts. Before moving on, publish eligible work within the approved scope and permissions, verify it from Reception on the live site and return the release receipt. If publication is withheld or blocked, identify the affected work, its last verified revision and the next action. Treat local work as unreleased until current checks and an actual Pages deployment are verified.
 
 ## Public-facing reality boundary
 
