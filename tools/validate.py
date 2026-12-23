@@ -27,6 +27,22 @@ check(all(x['evidence_status'] in ('abstract_checked','review_queue','full_text_
 check(all(x['evidence_status']!='full_text_checked' or any(source_by_id[s]['verification']=='full_text_checked' for s in x['source_ids']) for x in items),'Full-text checked phenomena cite a full-text checked source')
 check(all(x.get('source_ids') is not None for x in entries),'Registry source metadata present')
 check(all(all(s in source_ids for s in x['source_ids']) for x in entries),'Experiment registry source IDs valid')
+schema=json.loads((ROOT/'atlas/experiment.schema.json').read_text(encoding='utf-8'))
+contract_schema=schema.get('properties',{}).get('experiments',{}).get('items',{}).get('properties',{}).get('primitive_contracts',{}).get('items',{})
+contract_required={'contract_version','phenomenon_id','source_ids','evidence_status','physical_stimulus','subjective_outcome','controls','confounds','device','safety','calibration','reproducibility','failure','interaction_compatibility','lifecycle'}
+contract_lists=[x.get('primitive_contracts',[]) for x in entries]
+contracts=[contract for rows in contract_lists if isinstance(rows,list) for contract in rows if isinstance(contract,dict)]
+phenomenon_by_id={x['id']:x for x in items}
+check(set(contract_schema.get('required',[]))==contract_required,'Primitive contract schema covers required evidence and interface fields')
+check(all(isinstance(rows,list) for rows in contract_lists),'Primitive contracts use optional registry arrays')
+check(all(not isinstance(rows,list) or all(isinstance(contract,dict) for contract in rows) for rows in contract_lists),'Primitive contract arrays contain objects')
+check(all(contract_required.issubset(x) for x in contracts),'Primitive contracts contain every required field')
+contract_ids=[x.get('phenomenon_id') for x in contracts]
+check(len(contract_ids)==len(set(contract_ids)),'Primitive contracts use unique phenomenon IDs')
+check(all(isinstance(pid,str) and pid in phenomenon_by_id for pid in contract_ids),'Primitive contracts map to stable atlas IDs')
+check(all(isinstance(x.get('source_ids'),list) and set(x['source_ids']).issubset(source_ids) for x in contracts),'Primitive contract sources are valid')
+check(all(x['evidence_status']==phenomenon_by_id[x['phenomenon_id']]['evidence_status'] for x in contracts if x.get('phenomenon_id') in phenomenon_by_id),'Primitive contracts do not promote atlas evidence')
+check('P-0008' not in contract_ids,'Blocked P-0008 has no primitive implementation')
 check(all((ROOT/x['entry']).is_file() for x in entries if x['entry']),'Registry entrypoint files exist')
 app=ROOT/'app'
 for rel in ('index.html','research.html','experiments.html','calibration.html','archives.html','brand-standards.html','external-reference.html','assets/identity.css','assets/scenes.css','assets/brand-standards.css','assets/external-reference.css','assets/observation.css','assets/custodial.css','assets/limen-custodial.png','assets/limen-impossible-threshold.svg','assets/limen-impossible-threshold--mono-light.svg','assets/limen-impossible-threshold--mono-dark.svg','assets/limen-impossible-threshold--utility.svg','assets/limen-impossible-threshold--two-tone.svg','assets/limen-reception.webp','assets/atlas-seed.js','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','observations/OBS-0008.html','reassurance/PR-0001.html','custodial/closet.html','custodial/shift-notes.html'):

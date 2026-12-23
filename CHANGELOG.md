@@ -3,6 +3,15 @@
 This is the shared technical version history. Research Dispatches and Public Reassurance notices remain separate publications and link to their own records.
 
 ## [Unreleased]
+### T02 · Versioned primitive contracts (2026-12-23)
+- Added optional versioned `primitive_contracts` to the existing experiment registry. AUD-001 covers P-0005; VIS-001 covers P-0035, P-0042, and P-0063. Physical stimulus and subjective outcomes remain separate in contracts and exports.
+- Added a deterministic one-second H3–H8 harmonic comparison to PHONOMA. The F0-present reference adds only F0 and digitally RMS-matches both conditions. VIS-001 now offers static same-gray surround and Necker-cube orientation adaptations alongside existing P-0035 controls.
+- Added source records SRC-021–SRC-023. P-0005 remains `abstract_checked`; P-0042 and P-0063 remain `review_queue`. P-0008 remains blocked on inaccessible methods. No evidence promotion, participant result, calibrated output, or source-asset reuse is claimed.
+- Managed Playwright/Chromium checked standalone `file://` and allowlisted `/LIMEN/`. VIS-001 P-0035/P-0042/P-0063 neutral runs kept opaque labels and source details hidden; Guided revealed them. Keyboard/touch Start, STOP, and Reset worked at 320×640, 390×844, and 844×390 with no overflow, page/console errors, or off-origin requests. Final P-0005 file/preview smoke at 320×640 and 1280×900 kept A/B mappings hidden, blocked export after response one, and exported complete two-condition JSON after response two; no errors or off-origin requests. UI behavior only; no device/acoustic output or perception verified.
+- **LIMEN Research:** Four precisely bounded questions, and not one listener result invented. Source methods stay distinct from our original adaptations.
+- **Public Reassurance:** These software adaptations establish no perceptual effect or calibrated physical output. OBS-0013 is a candidate; no independent notice is issued.
+- **Janitor:** Four modes. No magic. Keep STOP clear.
+- Research draft: [OBS-0013](reports/observations/OBS-0013.md) · [in-world digest](app/observations/OBS-0013.html). No deployment or publication.
 ### FC-003 · Functional Calibration (2026-12-22)
 - Added an explicit, user-triggered left/right/center 440 Hz software route check to `app/calibration.html`, with low-device-volume guidance, STOP/Reset, visible AudioContext and destination diagnostics, and clear unsupported/error states.
 - STOP invalidates a pending resume and silences the active oscillator. No microphone, recording, autosave, or network. Software pan/destination values do not demonstrate physical routing, measured output, SPL, calibrated output, or hearing safety; physical calibration remains unverified.

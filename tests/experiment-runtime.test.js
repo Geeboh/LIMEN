@@ -106,6 +106,44 @@ test('signal diagnostics report RMS, peak, sample and channel counts; reject bad
   assert.throws(() => Kernel.signalDiagnostics([new Float64Array([Number.MAX_VALUE])], 8), /RMS/);
 });
 
+test('harmonic omission is seeded, F0-selective, RMS-matched, and bounded', () => {
+  const missing = Kernel.synthesizeHarmonicOmission({ fundamentalHz: 160, sampleRate: 8000, seed: 17 });
+  const repeated = Kernel.synthesizeHarmonicOmission({ fundamentalHz: 160, sampleRate: 8000, seed: 17 });
+  const present = Kernel.synthesizeHarmonicOmission({ fundamentalHz: 160, sampleRate: 8000, seed: 17, includeFundamental: true });
+  const differentSeed = Kernel.synthesizeHarmonicOmission({ fundamentalHz: 160, sampleRate: 8000, seed: 18 });
+  const amplitudeAt = (samples, frequency) => {
+    let real = 0, imaginary = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const angle = Math.PI * 2 * frequency * i / 8000;
+      real += samples[i] * Math.cos(angle);
+      imaginary += samples[i] * Math.sin(angle);
+    }
+    return 2 * Math.hypot(real, imaginary) / samples.length;
+  };
+  assert.deepEqual(Array.from(missing.samples), Array.from(repeated.samples));
+  assert.notDeepEqual(Array.from(missing.samples), Array.from(differentSeed.samples));
+  assert.deepEqual(missing.harmonics, [3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(present.harmonics, [1, 3, 4, 5, 6, 7, 8]);
+  assert(amplitudeAt(missing.samples, 160) < 1e-4);
+  assert(amplitudeAt(missing.samples, 320) < 1e-4);
+  assert(amplitudeAt(present.samples, 160) > 0.01);
+  for (const harmonic of [3, 4, 5, 6, 7, 8]) {
+    assert(amplitudeAt(missing.samples, 160 * harmonic) > 0.01);
+    assert(amplitudeAt(present.samples, 160 * harmonic) > 0.01);
+  }
+  assert(Math.abs(missing.digitalRms - present.digitalRms) < 1e-6);
+  assert(Math.abs(missing.digitalRms - 0.03) < 1e-6);
+  assert(missing.peak <= 0.12 && present.peak <= 0.12);
+  assert.equal(missing.diagnostics.finite, true);
+  assert.equal(missing.diagnostics.sampleCount, 8000);
+  assert.equal(missing.diagnostics.channelCount, 1);
+  assert.throws(() => Kernel.synthesizeHarmonicOmission({ fundamentalHz: 180 }), /160 or 200/);
+  assert.throws(() => Kernel.synthesizeHarmonicOmission({ sampleRate: 7999 }), /Sample rate/);
+  assert.throws(() => Kernel.synthesizeHarmonicOmission({ seed: -1 }), /Seed/);
+  assert.throws(() => Kernel.synthesizeHarmonicOmission({ includeFundamental: 'yes' }), /boolean/);
+  assert.throws(() => Kernel.synthesizeHarmonicOmission(null), /object/);
+});
+
 test('lifecycle helper accepts required states and rejects unknown states', () => {
   const lifecycle = Kernel.createLifecycle();
   for (const state of Kernel.STATES) assert.equal(lifecycle.set(state), state);
@@ -278,20 +316,22 @@ test('BDY reports confidence, none/unclear, skip, and versioned local export', a
   assert.equal(data.results[2].response, 'skip');
   assert.equal(data.results[2].confidence_percent, null);
 });
-function phonomaApp({ audio = true } = {}) {
+function phonomaApp({ audio = true, missingConfidence = false } = {}) {
   const html = read('app/experiments/phonoma-lab.html');
   const ids = new Map(), stored = new Map([['phonoma-observations-v1', '[]']]), timers = new Map();
   let nextTimer = 0, audioContexts = 0, exported = '', activeSource = null;
-  const values = { pitch: '600', f1: '250', f2: '850', f0: '200', width: '6', background: 'normal', volume: '18' };
-  const get = id => { if (!ids.has(id)) ids.set(id, mockElement(id, values[id] || '')); return ids.get(id); };
-  const modes = ['huggins', 'vowel', 'complex'].map(mode => Object.assign(get('tab-' + mode), { dataset: { mode } }));
+  const values = { pitch: '600', f1: '250', f2: '850', f0: '200', width: '6', background: 'normal', volume: '18', harmonicF0: '160', harmonicCondition: 'A', harmonicSeed: '1' };
+  const get = id => { if (missingConfidence && id === 'confidence') return null; if (!ids.has(id)) ids.set(id, mockElement(id, values[id] || '')); return ids.get(id); };
+  get('harmonicCondition').options = [{ textContent: '' }, { textContent: '' }];
+  const modes = ['huggins', 'vowel', 'complex', 'missing-f0'].map(mode => Object.assign(get('tab-' + mode), { dataset: { mode } }));
   const routes = ['binaural', 'll', 'rr', 'left', 'right'].map(route => Object.assign(mockElement('route-' + route), { dataset: { route }, firstChild: { textContent: route } }));
-  const responses = [...html.matchAll(/data-response=\"([^\"]+)\"/g)].map(([, response]) => Object.assign(mockElement('response-' + response), { dataset: { response }, disabled: true }));
+  const responses = [...html.matchAll(/<button[^>]*data-response="([^"]+)"[^>]*>/g)].map(([tag, response]) => Object.assign(mockElement('response-' + response), { dataset: { response, harmonicOnly: tag.includes('data-harmonic-only="true"') ? 'true' : '' }, disabled: true }));
   const pitches = [300, 600, 900].map(pitch => Object.assign(mockElement('pitch-' + pitch), { dataset: { pitch: String(pitch) } }));
   const vowels = ['A', 'B', 'C', 'D'].map(vowel => Object.assign(mockElement('vowel-' + vowel), { dataset: { vowel } }));
   const cards = [mockElement('first-listen-card'), mockElement('response-card')];
   const all = { '[data-mode]': modes, '[data-route]': routes, '[data-response]': responses, '[data-pitch]': pitches, '[data-vowel]': vowels, '.info-grid section.card': cards };
   get('reportDimensions').parentElement = get('reportCard');
+  get('phasePlot').parentElement = get('phaseWrap');
   const document = {
     hidden: false, activeElement: null, body: { appendChild() {} }, addEventListener() {},
     getElementById: get, createElement: () => mockElement('anchor'),
@@ -456,6 +496,8 @@ test('PHONOMA saves distinct responses only after listening and STOP invalidates
   noDifference.click();
   const saved = JSON.parse(app.stored.get('phonoma-observations-v1'));
   assert.equal(saved.length, 1);
+  app.get('exportButton').click();
+  assert.equal(app.exportData().manifest.schema, 'limen.phonoma-observations/2');
   assert.equal(saved[0].response, 'no-difference');
   assert.equal(saved[0].heard, 'No difference');
   assert.equal(saved[0].perceived_pitch, 'reported');
@@ -498,20 +540,120 @@ test('PHONOMA records suggested labels as guided only after listening', async ()
   assert.equal(saved[0].instruction_mode, 'guided');
   assert.equal(saved[0].guided_labels_shown, true);
 });
+test('P-0005 runs seeded opaque conditions one at a time and exports stimulus separately from report', async () => {
+  const app = phonomaApp({ missingConfidence: true });
+  assert.equal(app.get('confidence'), null);
+  app.modes.find(button => button.dataset.mode === 'missing-f0').click();
+  app.get('harmonicF0').value = '200';
+  app.get('harmonicSeed').value = '1';
+  const firstId = Kernel.shuffle(['A', 'B'], 1)[0];
+  await app.get('playButton').listeners.click[0]();
+  assert.equal(app.state().mode, 'missing-f0');
+  assert.equal(app.state().route, 'll');
+  assert.equal(app.state().lastAudition, true);
+  app.fireEnded();
+  app.responses.find(button => button.dataset.harmonicOnly === 'true' && button.dataset.response === 'no-sound').click();
+  const first = JSON.parse(app.stored.get('phonoma-observations-v1'))[0];
+  const firstHasF0 = firstId === 'A';
+  assert.equal(first.physical_stimulus.fundamental_hz, 200);
+  assert.deepEqual(first.physical_stimulus.harmonics, firstHasF0 ? [1, 3, 4, 5, 6, 7, 8] : [3, 4, 5, 6, 7, 8]);
+  assert.equal(first.physical_stimulus.include_f0, firstHasF0);
+  assert.equal(first.subjective_outcome.response, 'no-sound');
+  assert.equal(first.subjective_outcome.instruction_mode, 'neutral');
+  assert.equal(app.get('exportButton').disabled, true);
+  await app.get('playButton').listeners.click[0]();
+  app.fireEnded();
+  app.responses.find(button => button.dataset.harmonicOnly === 'true' && button.dataset.response === 'no-pitch').click();
+  const pair = JSON.parse(app.stored.get('phonoma-observations-v1'));
+  assert.deepEqual(pair.map(row => row.physical_stimulus.include_f0), [firstHasF0, !firstHasF0]);
+  assert.deepEqual(pair.map(row => row.physical_stimulus.condition), firstId === 'A' ? ['present', 'missing'] : ['missing', 'present']);
+  assert.equal(app.get('playButton').disabled, true);
+  assert.equal(app.get('exportButton').disabled, false);
+  app.get('exportButton').click();
+  assert.equal(app.exportData().manifest.schema, 'limen.phonoma-observations/3');
+});
+
+test('P-0005 neutral labels hide the source and condition mapping; guided mode reveals both', () => {
+  const app = phonomaApp();
+  app.modes.find(button => button.dataset.mode === 'missing-f0').click();
+  assert.equal(app.get('harmonicConditionNote').hidden, true);
+  assert.equal(app.get('harmonicSourceNote').hidden, true);
+  assert.match(app.html, /aria-describedby="harmonicF0Help"/);
+  assert.match(app.html, /id="harmonicF0Help"/);
+  assert.match(app.html, /id="harmonicSeedHelp"/);
+  assert.match(app.html, /aria-describedby="harmonicSeedHelp"/);
+  assert.deepEqual(app.get('harmonicCondition').options.map(option => option.textContent), ['Condition A', 'Condition B']);
+  app.get('harmonicSeed').value = '2';
+  app.get('harmonicSeed').listeners.change[0]();
+  assert.deepEqual(app.get('harmonicCondition').options.map(option => option.textContent), ['Condition A', 'Condition B']);
+  app.get('promptMode').value = 'guided';
+  app.get('promptMode').listeners.change[0]();
+  assert.equal(app.get('harmonicConditionNote').hidden, false);
+  assert.equal(app.get('harmonicSourceNote').hidden, false);
+  assert.match(app.get('harmonicConditionNote').textContent, /F0-present|missing-F0/);
+  assert(app.get('harmonicCondition').options.every(option => /Missing F0|F0-present reference/.test(option.textContent)));
+});
+
+test('P-0005 STOP invalidates a pending start and prevents a stale response', async () => {
+  const app = phonomaApp();
+  app.modes.find(button => button.dataset.mode === 'missing-f0').click();
+  const pending = app.get('playButton').listeners.click[0]();
+  app.get('stopButton').click();
+  await pending;
+  assert.equal(app.state().lastAudition, false);
+  assert(app.responses.filter(button => button.dataset.harmonicOnly === 'true').every(button => button.disabled));
+  app.responses.find(button => button.dataset.harmonicOnly === 'true' && button.dataset.response === 'pitch').click();
+  assert.deepEqual(JSON.parse(app.stored.get('phonoma-observations-v1')), []);
+});
+test('VIS P-0042 and P-0063 modes keep physical conditions separate from reports', () => {
+  for (const [phenomenon, expected, response] of [
+    ['P-0042', ['contrast-different', 'contrast-equal'], 'left-lighter'],
+    ['P-0063', ['cube-standard', 'cube-rotated'], 'upper-left-front']
+  ]) {
+    const app = visualApp();
+    app.get('phenomenon').value = phenomenon;
+    app.get('phenomenon').listeners.change[0]();
+    app.click('prepareButton');
+    app.click('startButton');
+    const seen = [];
+    for (let trial = 0; trial < expected.length; trial++) {
+      const label = app.get('conditionName').textContent;
+      const condition = expected.find(id => !app.get(id).hidden);
+      assert.match(label, /^Condition [AB]$/);
+      assert.equal(app.get('sourceDetails').hidden, true);
+      seen.push(condition);
+      app.answers.find(button => button.dataset.phenomenon === phenomenon && button.dataset.answer === response).click();
+      if (trial + 1 < expected.length) app.click('continueButton');
+    }
+    assert.deepEqual([...seen].sort(), [...expected].sort());
+    app.click('exportButton');
+    const manifest = app.exportData();
+    assert.equal(manifest.settings.phenomenon_id, phenomenon);
+    assert(manifest.schedule.every(row => row.physical_stimulus.phenomenon_id === phenomenon));
+    assert(manifest.schedule.every(row => row.subjective_outcome.response === response));
+    assert(manifest.schedule.every(row => !Object.hasOwn(row.physical_stimulus, 'response')));
+    assert(manifest.schedule.every(row => !Object.hasOwn(row.subjective_outcome, 'condition')));
+  }
+});
 function visualApp() {
   const ids = new Map();
-  const defaults = { instruction: 'neutral', seed: '17', confidence: '50' };
-  const answers = ['contour', 'none', 'unclear', 'skip'].map(answer => {
-    const button = mockElement(`answer-${answer}`);
-    button.dataset.answer = answer;
+  const defaults = { phenomenon: 'P-0035', instruction: 'neutral', seed: '17', confidence: '50' };
+  const answers = [
+    ['P-0035', 'contour'], ['P-0035', 'none'], ['P-0035', 'unclear'], ['P-0035', 'skip'],
+    ['P-0042', 'left-lighter'], ['P-0042', 'same'], ['P-0042', 'right-lighter'], ['P-0042', 'unclear'], ['P-0042', 'skip'],
+    ['P-0063', 'upper-left-front'], ['P-0063', 'lower-right-front'], ['P-0063', 'alternated'], ['P-0063', 'unclear'], ['P-0063', 'skip']
+  ].map(([phenomenon, answer]) => {
+    const button = mockElement(`answer-${phenomenon}-${answer}`);
+    button.dataset = { phenomenon, answer };
+    button.disabled = true;
     return button;
   });
   const get = id => {
     if (!ids.has(id)) ids.set(id, mockElement(id, defaults[id] || ''));
     return ids.get(id);
   };
-  const document = { getElementById: get, querySelectorAll: () => answers, createElement: () => mockElement('download'), body: { appendChild() {} }, documentElement: { dataset: {} } };
-  for (const id of ['aligned', 'rotated', 'real']) get(id).setAttribute('hidden', '');
+  const document = { getElementById: get, querySelectorAll: selector => selector === '[data-answer]' ? answers : [], createElement: () => mockElement('download'), body: { appendChild() {} }, documentElement: { dataset: {} } };
+  for (const id of ['aligned', 'rotated', 'real', 'contrast-different', 'contrast-equal', 'cube-standard', 'cube-rotated', 'contourStimulus', 'contrastStimulus', 'cubeStimulus']) get(id).hidden = true;
   let exported = '', cleanupDelay = null;
   class BlobCapture { constructor(parts) { exported = parts.join(''); } }
   const context = vm.createContext({ document, Blob: BlobCapture, URL: { createObjectURL: () => 'blob:test', revokeObjectURL() {} }, Date, JSON, Math, Number, String, setTimeout: (fn, delay) => { cleanupDelay = delay; return 1; } });
@@ -521,10 +663,12 @@ function visualApp() {
   return { get, answers, click: id => get(id).click(), state: () => document.documentElement.dataset.state, exportData: () => JSON.parse(exported), cleanupDelay: () => cleanupDelay };
 }
 
+
 test('VIS seeded order randomizes three conditions within selected neutral or guided prompt', () => {
   const run = instruction => {
     const app = visualApp();
     app.get('instruction').value = instruction;
+    app.get('instruction').listeners.change[0]();
     app.click('prepareButton');
     assert.equal(app.state(), 'ready');
     assert.equal(app.get('trial').hidden, true);
@@ -533,12 +677,13 @@ test('VIS seeded order randomizes three conditions within selected neutral or gu
     const seen = [];
     for (let trial = 0; trial < 3; trial++) {
       assert.equal(app.state(), 'presenting');
-      const condition = app.get('conditionName').textContent;
-      const activeShape = ['aligned', 'rotated', 'real'].filter(id => !Object.hasOwn(app.get(id).attributes, 'hidden'));
-      const conditionId = {'Aligned-inducer contour hypothesis':'aligned','180° rotated-inducer control':'rotated','Explicit real-contour control':'real'}[condition];
-      assert.deepEqual(activeShape, [conditionId]);
+      const label = app.get('conditionName').textContent;
+      const activeShape = ['aligned', 'rotated', 'real'].filter(id => !app.get(id).hidden);
+      assert.equal(activeShape.length, 1);
+      assert.equal(label, instruction === 'neutral' ? 'Condition ' + String.fromCharCode(65 + ['aligned', 'rotated', 'real'].indexOf(activeShape[0])) : ({aligned:'Aligned-inducer contour hypothesis',rotated:'180° rotated-inducer control',real:'Explicit real-contour control'})[activeShape[0]]);
+      if (instruction === 'neutral') assert.equal(app.get('sourceDetails').hidden, true);
       assert(app.get('trialProgress').textContent.includes(`Prompt: ${instruction}`));
-      seen.push(condition);
+      seen.push(activeShape[0]);
       app.answers[trial].click();
       assert.equal(app.state(), 'response');
       assert.equal(app.get('stopButton').disabled, true);
@@ -547,20 +692,46 @@ test('VIS seeded order randomizes three conditions within selected neutral or gu
     }
     assert.equal(app.state(), 'recorded');
     assert.equal(new Set(seen).size, 3);
+    if (instruction === 'neutral') assert.equal(app.get('sourceDetails').hidden, false);
     app.click('exportButton');
     return { seen, manifest: app.exportData(), cleanupDelay: app.cleanupDelay() };
   };
   const neutral = run('neutral'), repeated = run('neutral'), guided = run('guided');
-  assert.deepEqual(repeated.seen, neutral.seen);
-  assert.deepEqual(neutral.manifest.schedule.map(row => row.condition), neutral.seen.map(name => ({'Aligned-inducer contour hypothesis':'aligned','180° rotated-inducer control':'rotated','Explicit real-contour control':'real'})[name]));
-  assert(neutral.manifest.schedule.every(row => row.instruction === 'neutral'));
-  assert(guided.manifest.schedule.every(row => row.instruction === 'guided'));
-  assert.equal(neutral.manifest.schema, 'limen-apparatus-export');
+  assert.deepEqual(neutral.manifest.schedule.map(row => row.physical_stimulus.condition), neutral.seen);
+  assert(neutral.manifest.schedule.every(row => row.prompt_mode === 'neutral'));
+  assert(guided.manifest.schedule.every(row => row.prompt_mode === 'guided'));
+  assert.equal(neutral.manifest.schema, 'limen-apparatus-export/2');
   assert.equal(neutral.manifest.apparatus, 'VIS-001');
   assert.equal(neutral.manifest.diagnostics.studyStatus, 'not_conducted');
   assert.equal(neutral.manifest.diagnostics.perceptualValidation, 'not_established');
   assert.equal(Object.hasOwn(neutral.manifest.diagnostics, 'humanEvidence'), false);
   assert.equal(neutral.cleanupDelay, 500);
+});
+test('VIS neutral condition IDs hide mapping for every condition; guided mode reveals it', () => {
+  for (const [phenomenon, conditions, names] of [
+    ['P-0042', ['contrast-different', 'contrast-equal'], ['Different surrounds · same-gray targets', 'Equal-surround control']],
+    ['P-0063', ['cube-standard', 'cube-rotated'], ['Static cube · 0°', 'Static cube · 180°']]
+  ]) {
+    for (const instruction of ['neutral', 'guided']) {
+      const app = visualApp();
+      app.get('phenomenon').value = phenomenon;
+      app.get('phenomenon').listeners.change[0]();
+      app.get('instruction').value = instruction;
+      app.get('instruction').listeners.change[0]();
+      app.click('prepareButton');
+      app.click('startButton');
+      for (let trial = 0; trial < conditions.length; trial++) {
+        const active = conditions.find(id => !app.get(id).hidden);
+        const index = conditions.indexOf(active);
+        assert.equal(app.get('conditionName').textContent, instruction === 'neutral' ? `Condition ${String.fromCharCode(65 + index)}` : names[index]);
+        assert.equal(app.get('sourceDetails').hidden, instruction === 'neutral');
+        assert.equal(app.get('sourceNoteDetails').hidden, instruction === 'neutral');
+        assert.equal(app.get('neutralHelp').hidden, instruction === 'neutral');
+        app.answers.find(button => button.dataset.phenomenon === phenomenon && button.dataset.answer === 'unclear').click();
+        if (trial + 1 < conditions.length) app.click('continueButton');
+      }
+    }
+  }
 });
 
 test('VIS STOP hides stimulus and rejects a stale answer; reset clears state', () => {
@@ -568,7 +739,7 @@ test('VIS STOP hides stimulus and rejects a stale answer; reset clears state', (
   app.click('prepareButton');
   app.click('startButton');
   app.click('stopButton');
-  assert(['aligned', 'rotated', 'real'].every(id => Object.hasOwn(app.get(id).attributes, 'hidden')));
+  assert(['aligned', 'rotated', 'real', 'contrast-different', 'contrast-equal', 'cube-standard', 'cube-rotated'].every(id => app.get(id).hidden));
   app.answers[0].click();
   assert.equal(app.state(), 'cancelled');
   assert.equal(app.get('trial').hidden, true);

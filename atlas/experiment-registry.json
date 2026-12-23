@@ -8,10 +8,44 @@
       "type": "educational_adaptation",
       "status": "prototype_not_perceptually_validated",
       "entry": "app/experiments/phonoma-lab.html",
-      "source_ids": ["SRC-001", "SRC-002", "SRC-003"],
+      "source_ids": ["SRC-001", "SRC-002", "SRC-003", "SRC-021"],
       "equipment": ["stereo_headphones"],
       "safety": ["low_output_volume", "explicit_start", "stop_control", "no_hidden_capture"],
-      "validations": ["legacy_numerical_checks_reported", "new_browser_qualification_pending"]
+      "validations": ["legacy_numerical_checks_reported", "new_browser_qualification_pending"],
+      "primitive_contracts": [
+        {
+          "contract_version": "1.0.0",
+          "phenomenon_id": "P-0005",
+          "source_ids": ["SRC-021"],
+          "evidence_status": "abstract_checked",
+          "physical_stimulus": {
+            "modality": "auditory",
+            "construction": "One-second mono sum of H3-H8 at a source-derived F0 preset; the reference retains H3-H8 and adds only F0. Both buffers are digitally RMS-matched.",
+            "inputs": [
+              {"name": "fundamental_hz", "unit": "Hz", "range": "160 or 200", "default": 160},
+              {"name": "harmonics", "unit": "harmonic number", "range": "H3-H8", "default": "H3-H8"},
+              {"name": "include_f0", "unit": "boolean", "range": "false or true", "default": false},
+              {"name": "seed", "unit": "uint32", "range": "0-4294967295", "default": 1},
+              {"name": "duration", "unit": "seconds", "range": "fixed 1.0", "default": 1}
+            ],
+            "output": "One-second Float32 mono sample buffer at 0.03 requested digital RMS and 0.12 peak ceiling, copied to both audio channels. Digital values do not measure SPL."
+          },
+          "subjective_outcome": {
+            "measure": "Self-report of a stable pitch after the sound.",
+            "responses": ["pitch", "no-pitch", "unclear", "skip"],
+            "alternatives": ["Only a complex tone or noise was heard.", "No sound was heard.", "The report was uncertain.", "Guided wording influenced the report."]
+          },
+          "controls": ["F0-present reference retains H3-H8 and adds only F0; digital RMS is matched.", "No Huggins phase-transition condition is mixed into this mode."],
+          "confounds": ["Headphone and device response.", "System audio processing.", "Hearing differences.", "Prompt expectation and prior exposure."],
+          "device": "Web Audio; the same mono signal is routed to both channels. Headphones are preferred.",
+          "safety": ["Explicit start; one-second stimulus; STOP and RESET remain available.", "Default digital output gain is 18%; never raise it to force an effect."],
+          "calibration": "Sample RMS and peak are digital values only; SPL, physical output, channel response, and hearing safety are unmeasured.",
+          "reproducibility": {"generator_version": "1.1.0", "seed_policy": "The uint32 seed deterministically assigns component phases.", "trial_order": "The user selects one condition per explicit start; no automatic trial order."},
+          "failure": ["Reject unsupported F0, sample rate, seed, or reference flag.", "Unsupported Web Audio and playback errors remain visible.", "STOP invalidates pending work and response eligibility."],
+          "interaction_compatibility": ["Standalone mono harmonic comparison only; not composable with Huggins, vowel, or complex-Huggins modes."],
+          "lifecycle": ["idle", "configured", "ready", "presenting", "response", "recorded", "cancelled"]
+        }
+      ]
     },
     {
       "id": "BDY-001",
@@ -32,10 +66,107 @@
       "type": "educational_adaptation",
       "status": "prototype_not_perceptually_validated",
       "entry": "app/experiments/visual-lab.html",
-      "source_ids": ["SRC-019"],
+      "source_ids": ["SRC-019", "SRC-022", "SRC-023"],
       "equipment": ["steady_display"],
       "safety": ["comfortable_viewing", "explicit_start", "stop_control", "no_hidden_capture", "no_masking_or_flicker"],
-      "validations": ["seeded_order_stop_export_tests_passed", "file_and_loopback_browser_smoke_passed", "perceptual_validation_unperformed"]
+      "validations": ["existing_P-0035_browser_smoke_only", "primitive_runtime_checks_added", "new_modes_browser_qualification_pending", "perceptual_validation_unperformed"],
+      "primitive_contracts": [
+        {
+          "contract_version": "1.0.0",
+          "phenomenon_id": "P-0035",
+          "source_ids": ["SRC-019"],
+          "evidence_status": "full_text_checked",
+          "physical_stimulus": {
+            "modality": "visual",
+            "construction": "Three static SVG conditions: aligned inducer notches, 180-degree rotated notches, and an explicit real contour.",
+            "inputs": [
+              {"name": "condition", "unit": "enum", "range": "aligned|rotated|real", "default": "one of each in seeded order"},
+              {"name": "seed", "unit": "uint32", "range": "0-4294967295", "default": 2026},
+              {"name": "prompt_mode", "unit": "enum", "range": "neutral|guided", "default": "neutral"},
+              {"name": "drawing_size", "unit": "CSS pixels", "range": "responsive SVG viewBox 300x300", "default": "300x300 viewBox"}
+            ],
+            "output": "Static SVG stimulus; no masking or flicker."
+          },
+          "subjective_outcome": {
+            "measure": "Self-reported contour perception.",
+            "responses": ["contour", "none", "unclear", "skip"],
+            "alternatives": ["The discs were seen without a central contour.", "The real-contour control was not visible.", "The report was uncertain or prompt-influenced."]
+          },
+          "controls": ["Rotated-inducer control.", "Explicit real-contour visibility control."],
+          "confounds": ["Display size, luminance, viewing distance, eye movement, and guided wording."],
+          "device": "Steady display; no audio, camera, or network required.",
+          "safety": ["No flicker or masking; explicit start, STOP, RESET, and skip."],
+          "calibration": "Geometry is specified in CSS/SVG pixels; physical size, luminance, and viewing distance are not calibrated.",
+          "reproducibility": {"generator_version": "1.1.0", "seed_policy": "The uint32 seed deterministically shuffles the three conditions.", "trial_order": "One each of aligned, rotated, and real-contour conditions per prepared run."},
+          "failure": ["Reject invalid seed.", "STOP or RESET cancels the order and rejects stale responses.", "Unavailable download is reported without auto-saving."],
+          "interaction_compatibility": ["Standalone static contour comparison; no masking, flicker, or simultaneous contrast/cube composition."],
+          "lifecycle": ["idle", "configured", "ready", "presenting", "response", "recorded", "cancelled"]
+        },
+        {
+          "contract_version": "1.0.0",
+          "phenomenon_id": "P-0042",
+          "source_ids": ["SRC-022"],
+          "evidence_status": "review_queue",
+          "physical_stimulus": {
+            "modality": "visual",
+            "construction": "Two identical #808080 target patches appear side by side on light and dark surrounds; the control uses equal #666666 surrounds.",
+            "inputs": [
+              {"name": "condition", "unit": "enum", "range": "contrast|equal-surround", "default": "contrast"},
+              {"name": "target_rgb", "unit": "sRGB hex", "range": "fixed #808080", "default": "#808080"},
+              {"name": "light_surround_rgb", "unit": "sRGB hex", "range": "fixed #eeeeee", "default": "#eeeeee"},
+              {"name": "dark_surround_rgb", "unit": "sRGB hex", "range": "fixed #333333", "default": "#333333"},
+              {"name": "equal_surround_rgb", "unit": "sRGB hex", "range": "fixed #666666", "default": "#666666"},
+              {"name": "seed", "unit": "uint32", "range": "0-4294967295", "default": 2026},
+              {"name": "prompt_mode", "unit": "enum", "range": "neutral|guided", "default": "neutral"}
+            ],
+            "output": "Static paired SVG target/surround comparison; no gradients, masking, or flicker."
+          },
+          "subjective_outcome": {
+            "measure": "Relative reported appearance of the two physically identical targets.",
+            "responses": ["left-lighter", "same", "right-lighter", "unclear", "skip"],
+            "alternatives": ["Equal appearance.", "The right target appeared lighter.", "The report was uncertain or prompt-influenced."]
+          },
+          "controls": ["Equal-surround pair with the same target color on both sides."],
+          "confounds": ["Uncalibrated display gamma/brightness, ambient light, viewing distance, adaptation, and eye movement."],
+          "device": "Steady display; targets are CSS/SVG colors, not measured light.",
+          "safety": ["Static stimuli only; no flicker, masking, or forced viewing."],
+          "calibration": "No display luminance, gamma, physical size, or viewing distance is calibrated; source monitor conditions are not reproduced.",
+          "reproducibility": {"generator_version": "1.1.0", "seed_policy": "The uint32 seed deterministically shuffles the contrast and equal-surround conditions.", "trial_order": "One of each condition per prepared run."},
+          "failure": ["Reject invalid seed.", "STOP or RESET cancels the order and rejects stale responses.", "Unavailable download is reported without auto-saving."],
+          "interaction_compatibility": ["Standalone paired brightness comparison; not composed with contour or cube conditions."],
+          "lifecycle": ["idle", "configured", "ready", "presenting", "response", "recorded", "cancelled"]
+        },
+        {
+          "contract_version": "1.0.0",
+          "phenomenon_id": "P-0063",
+          "source_ids": ["SRC-023"],
+          "evidence_status": "review_queue",
+          "physical_stimulus": {
+            "modality": "visual",
+            "construction": "A static line-drawn Necker cube is shown in its original or 180-degree rotated orientation; no animation or EEG.",
+            "inputs": [
+              {"name": "orientation", "unit": "degrees", "range": "0|180", "default": "one of each in seeded order"},
+              {"name": "seed", "unit": "uint32", "range": "0-4294967295", "default": 2026},
+              {"name": "prompt_mode", "unit": "enum", "range": "neutral|guided", "default": "neutral"}
+            ],
+            "output": "Static SVG cube geometry, with the selected orientation as a separate condition."
+          },
+          "subjective_outcome": {
+            "measure": "Self-reported apparent cube orientation.",
+            "responses": ["upper-left-front", "lower-right-front", "alternated", "unclear", "skip"],
+            "alternatives": ["The orientation stayed stable.", "The orientation alternated.", "No stable interpretation was reported."]
+          },
+          "controls": ["The 180-degree rotated static orientation."],
+          "confounds": ["Viewing history, expectation, display size, and eye movement."],
+          "device": "Steady display; no EEG or other sensor is used.",
+          "safety": ["Static image only; no flicker or rapid orientation switching."],
+          "calibration": "SVG geometry is not calibrated to physical size or viewing distance.",
+          "reproducibility": {"generator_version": "1.1.0", "seed_policy": "The uint32 seed deterministically shuffles the two static orientations.", "trial_order": "One of each orientation per prepared run."},
+          "failure": ["Reject invalid seed.", "STOP or RESET cancels the order and rejects stale responses.", "Unavailable download is reported without auto-saving."],
+          "interaction_compatibility": ["Standalone static ambiguity comparison; no EEG, flicker, or composition with other visual modes."],
+          "lifecycle": ["idle", "configured", "ready", "presenting", "response", "recorded", "cancelled"]
+        }
+      ]
     },
     {
       "id": "COM-001",

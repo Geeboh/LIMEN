@@ -11,6 +11,7 @@ class TestFoundations(unittest.TestCase):
         cls.atlas=json.loads((ROOT/'atlas/phenomena.json').read_text())['phenomena']
         cls.bib=json.loads((ROOT/'atlas/bibliography.json').read_text())['sources']
         cls.experiments=json.loads((ROOT/'atlas/experiment-registry.json').read_text())['experiments']
+        cls.schema=json.loads((ROOT/'atlas/experiment.schema.json').read_text())
 
     def test_atlas_record_unique(self):
         self.assertEqual(len({i['id'] for i in self.atlas}), len(self.atlas))
@@ -31,6 +32,43 @@ class TestFoundations(unittest.TestCase):
             if x['entry']:
                 self.assertTrue((ROOT/x['entry']).is_file(),x['id'])
             self.assertNotEqual(x['status'],'controlled_replicated')
+    def test_primitive_contract_schema_and_source_mapping(self):
+        item_schema=self.schema['properties']['experiments']['items']['properties']
+        contract_schema=item_schema['primitive_contracts']['items']
+        required={
+            'contract_version','phenomenon_id','source_ids','evidence_status',
+            'physical_stimulus','subjective_outcome','controls','confounds','device',
+            'safety','calibration','reproducibility','failure',
+            'interaction_compatibility','lifecycle'
+        }
+        self.assertEqual(set(contract_schema['required']),required)
+        contracts=[contract for row in self.experiments for contract in row.get('primitive_contracts',[])]
+        by_id={row['id']:row for row in self.atlas}
+        known_sources={row['id'] for row in self.bib}
+        dois=[row['doi'] for row in self.bib if row.get('doi')]
+        self.assertEqual(len(dois),len(set(dois)))
+        self.assertNotIn('SRC-024',known_sources)
+        self.assertEqual(len(contracts),4)
+        self.assertEqual({row['phenomenon_id'] for row in contracts},{'P-0005','P-0035','P-0042','P-0063'})
+        for contract in contracts:
+            self.assertTrue(required.issubset(contract))
+            self.assertRegex(contract['contract_version'],r'^\d+\.\d+\.\d+$')
+            self.assertTrue(set(contract['source_ids']).issubset(known_sources))
+            self.assertEqual(contract['evidence_status'],by_id[contract['phenomenon_id']]['evidence_status'])
+            self.assertTrue({'construction','inputs','output'}.issubset(contract['physical_stimulus']))
+            self.assertTrue({'measure','responses','alternatives'}.issubset(contract['subjective_outcome']))
+            for item in contract['physical_stimulus']['inputs']:
+                self.assertTrue({'name','unit','range','default'}.issubset(item))
+            self.assertNotIn('response',contract['physical_stimulus'])
+            self.assertNotIn('condition',contract['subjective_outcome'])
+        self.assertEqual(by_id['P-0005']['evidence_status'],'abstract_checked')
+        self.assertEqual(by_id['P-0035']['evidence_status'],'full_text_checked')
+        self.assertEqual(by_id['P-0042']['evidence_status'],'review_queue')
+        self.assertEqual(by_id['P-0063']['evidence_status'],'review_queue')
+        self.assertNotIn('P-0008',{row['phenomenon_id'] for row in contracts})
+        self.assertEqual(by_id['P-0008']['evidence_status'],'abstract_checked')
+        self.assertIn('SRC-005',by_id['P-0008']['source_ids'])
+
     def test_required_signage(self):
         html=(ROOT/'app/index.html').read_text()
         for s in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES','WELCOME TO LIMEN.','You are here.','We are still determining where that is.'):
@@ -55,12 +93,12 @@ class TestFoundations(unittest.TestCase):
         page=(ROOT/'app/experiments/visual-lab.html').read_text(encoding='utf-8')
         self.assertIn('Banica &amp; Schwarzkopf (2016)',page)
         self.assertIn('CC BY 4.0',page)
-        self.assertIn('this page uses no masking or flicker.',page)
+        self.assertIn('page uses no masking or flicker.', page)
         self.assertNotIn('src="https://',page)
         self.assertNotIn('src="http://',page)
         self.assertIn('href="experiments/visual-lab.html"',(ROOT/'app/index.html').read_text(encoding='utf-8'))
         record=next(row for row in self.experiments if row['id']=='VIS-001')
-        self.assertEqual(record['source_ids'],['SRC-019'])
+        self.assertEqual(record['source_ids'],['SRC-019','SRC-022','SRC-023'])
         self.assertEqual(record['status'],'prototype_not_perceptually_validated')
         self.assertIn('explicit_start',record['safety'])
         self.assertIn('stop_control',record['safety'])

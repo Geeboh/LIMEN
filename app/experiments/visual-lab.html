@@ -14,76 +14,131 @@ main{max-width:54rem;margin:auto;padding:1rem}.stimulus{display:block;width:min(
 <a class="skip-link" href="#main-content">Skip main content</a>
 <header><a class="brand" href="../index.html">LIMEN</a><nav aria-label="Facility navigation"><a href="../index.html">Reception</a><a href="../induction.html">Visitor guide</a><a href="../experiments.html">Experiments</a><a href="../research.html">Research</a></nav></header>
 <main id="main-content">
-<p class="eyebrow">VIS-001 · Offline educational adaptation</p><h1>Visual Completion Lab</h1>
-<p>This static comparison asks whether you perceive a square-like contour implied by four notched discs. It is an educational adaptation, not the original protocol or evidence about human participants.</p>
-<details class="panel"><summary>Source and limits</summary><p>Banica &amp; Schwarzkopf (2016), <cite>PLOS ONE</cite> 11(8), e0161177, <a href="https://doi.org/10.1371/journal.pone.0161177">open access, CC BY 4.0</a>. The source used four 2.2° inducers in a 4.3° square; its target was triangular completion. Experiment 1 analyzed 17 participants and excluded 2 after they failed a real-contour visibility check. It included real-contour and 180° rotated-inducer controls; masked conditions repeated mask, stimulus, and blank frames. This page arranges discs around a square-like center, unlike the source triangle; it is not a replication. No figures or data are reused; this page uses no masking or flicker.</p><p>The drawing uses CSS pixels without fixed physical size or visual-angle calibration; browser zoom, scaling, and display alter its dimensions. Stimuli remain static rather than timed. Screen size, viewing distance, display, vision, attention, and individual differences affect what is visible. No shape, unclear, and skipped responses are valid; no experience is universal or guaranteed.</p></details>
+<p class="eyebrow">VIS-001 · Offline educational adaptation</p><h1>Visual Comparison Lab</h1>
+<p>This static visual comparison records reports about a presented image. It is an educational adaptation, not an original protocol or evidence about participants.</p>
+<details id="sourceDetails" class="panel"><summary>Source and limits</summary><p>Banica &amp; Schwarzkopf (2016), <cite>PLOS ONE</cite> 11(8), e0161177, <a href="https://doi.org/10.1371/journal.pone.0161177">open access, CC BY 4.0</a>. The source used four 2.2° inducers in a 4.3° square; target was triangular completion. Experiment 1 analyzed 17 participants and excluded 2 failed real-contour visibility check. It included real-contour and 180° rotated-inducer controls; masked conditions repeated mask, stimulus, and blank frames. This page arranges discs around a square-like center, unlike the source triangle; it is not replication. No figures or data reused; page uses no masking or flicker.</p><p>The drawing uses CSS pixels without fixed physical size or visual-angle calibration; browser zoom, scaling, and display alter dimensions. Stimuli remain static rather than timed. Screen size, viewing distance, display, vision, attention, and individual differences affect visibility. No shape, unclear, and skipped responses are valid; no experience is universal or guaranteed.</p></details>
 <section class="panel" aria-labelledby="setup-title"><h2 id="setup-title">Set up</h2><ul><li>Use a steady, comfortable display in a quiet place; keep your usual glasses if needed.</li><li>Look at the center without straining. No audio, camera, or network is needed.</li><li>Choose neutral or guided prompts and a seed. Prepare does not show a stimulus.</li></ul>
+<label for="phenomenon">Primitive</label> <select id="phenomenon"><option value="P-0035">P-0035</option><option value="P-0042">P-0042</option><option value="P-0063">P-0063</option></select>
+<details id="sourceNoteDetails"><summary>Source and adaptation limits</summary><p id="sourceNote">Banica &amp; Schwarzkopf (2016), SRC-019. Static aligned-inducer, rotated-inducer, and real-contour comparison; not the source study protocol.</p></details>
 <label for="instruction">Prompt style</label> <select id="instruction"><option value="neutral">Neutral</option><option value="guided">Guided</option></select>
 <label for="seed">Order seed (0–4294967295)</label> <input id="seed" type="number" min="0" max="4294967295" step="1" value="2026">
 <div class="controls"><button id="prepareButton" type="button">Prepare order</button><button id="startButton" type="button" disabled>Start</button><button id="stopButton" type="button" disabled>STOP</button><button id="resetButton" type="button">Reset</button></div>
 <p id="status" class="status" role="status" aria-live="polite">Idle. Nothing is shown or recorded.</p></section>
 <section id="trial" class="trial panel" hidden aria-labelledby="trial-title"><h2 id="trial-title">Trial</h2><p id="trialPrompt"></p><p id="conditionName" class="condition"></p>
-<svg class="stimulus" viewBox="0 0 300 300" role="img" aria-labelledby="stim-title stim-desc"><title id="stim-title">Visual comparison stimulus</title><desc id="stim-desc">Four dark discs around an empty center. Choose whether you perceive a shape, no shape, or are unsure.</desc>
+<svg id="contourStimulus" class="stimulus" viewBox="0 0 300 300" role="img" aria-labelledby="stim-title stim-desc"><title id="stim-title">Visual comparison stimulus</title><desc id="stim-desc">Four dark discs arranged around a center.</desc>
 <g id="aligned" hidden><circle cx="85" cy="85" r="30"/><path class="cut" d="M85 85 L115 85 A30 30 0 0 1 85 115Z"/><circle cx="215" cy="85" r="30"/><path class="cut" d="M215 85 L215 115 A30 30 0 0 1 185 85Z"/><circle cx="85" cy="215" r="30"/><path class="cut" d="M85 215 L115 215 A30 30 0 0 0 85 185Z"/><circle cx="215" cy="215" r="30"/><path class="cut" d="M215 215 L215 185 A30 30 0 0 0 185 215Z"/></g>
 <g id="rotated" hidden><circle cx="85" cy="85" r="30"/><path class="cut" d="M85 85 L55 85 A30 30 0 0 0 85 55Z"/><circle cx="215" cy="85" r="30"/><path class="cut" d="M215 85 L245 85 A30 30 0 0 0 215 55Z"/><circle cx="85" cy="215" r="30"/><path class="cut" d="M85 215 L55 215 A30 30 0 0 1 85 245Z"/><circle cx="215" cy="215" r="30"/><path class="cut" d="M215 215 L245 215 A30 30 0 0 1 215 245Z"/></g>
 <g id="real" hidden><circle cx="85" cy="85" r="30"/><circle cx="215" cy="85" r="30"/><circle cx="85" cy="215" r="30"/><circle cx="215" cy="215" r="30"/><rect class="contour" x="85" y="85" width="130" height="130"/></g></svg>
+<svg id="contrastStimulus" class="stimulus" viewBox="0 0 300 300" role="img" aria-labelledby="contrast-title contrast-desc" hidden><title id="contrast-title">Visual comparison stimulus</title><desc id="contrast-desc">Two targets in a visual field.</desc><g id="contrast-different" hidden><rect x="15" y="35" width="125" height="230" rx="8" fill="#eeeeee"/><rect x="160" y="35" width="125" height="230" rx="8" fill="#333333"/><rect x="47" y="112" width="60" height="60" fill="#808080"/><rect x="192" y="112" width="60" height="60" fill="#808080"/></g><g id="contrast-equal" hidden><rect x="15" y="35" width="125" height="230" rx="8" fill="#666666"/><rect x="160" y="35" width="125" height="230" rx="8" fill="#666666"/><rect x="47" y="112" width="60" height="60" fill="#808080"/><rect x="192" y="112" width="60" height="60" fill="#808080"/></g></svg>
+<svg id="cubeStimulus" class="stimulus" viewBox="0 0 300 300" role="img" aria-labelledby="cube-title cube-desc" hidden><title id="cube-title">Static visual stimulus</title><desc id="cube-desc">A static line drawing.</desc><g id="cube-standard" hidden><path class="contour" d="M75 105L175 105L175 205L75 205Z M125 55L225 55L225 155L125 155Z M75 105L125 55M175 105L225 55M175 205L225 155M75 205L125 155"/></g><g id="cube-rotated" hidden><path class="contour" transform="rotate(180 150 130)" d="M75 105L175 105L175 205L75 205Z M125 55L225 55L225 155L125 155Z M75 105L125 55M175 105L225 55M175 205L225 155M75 205L125 155"/></g></svg>
 <p id="trialProgress"></p>
-<div class="choices" aria-label="Response"><button type="button" data-answer="contour">I perceived a shape</button><button type="button" data-answer="none">No shape</button><button type="button" data-answer="unclear">Unclear</button><button type="button" data-answer="skip">Skip</button></div>
+<div class="choices" id="choices" aria-label="Response"><button type="button" data-phenomenon="P-0035" data-answer="contour">I perceived a contour</button><button type="button" data-phenomenon="P-0035" data-answer="none">No contour</button><button type="button" data-phenomenon="P-0035" data-answer="unclear">Unclear</button><button type="button" data-phenomenon="P-0035" data-answer="skip">Skip</button><button type="button" data-phenomenon="P-0042" data-answer="left-lighter" hidden>Left appears lighter</button><button type="button" data-phenomenon="P-0042" data-answer="same" hidden>Same</button><button type="button" data-phenomenon="P-0042" data-answer="right-lighter" hidden>Right appears lighter</button><button type="button" data-phenomenon="P-0042" data-answer="unclear" hidden>Unclear</button><button type="button" data-phenomenon="P-0042" data-answer="skip" hidden>Skip</button><button type="button" data-phenomenon="P-0063" data-answer="upper-left-front" hidden>Upper-left face appears front</button><button type="button" data-phenomenon="P-0063" data-answer="lower-right-front" hidden>Lower-right face appears front</button><button type="button" data-phenomenon="P-0063" data-answer="alternated" hidden>Orientation alternated</button><button type="button" data-phenomenon="P-0063" data-answer="unclear" hidden>Unclear</button><button type="button" data-phenomenon="P-0063" data-answer="skip" hidden>Skip</button></div>
 <label for="confidence">Confidence: <output id="confidenceValue" for="confidence">50%</output></label><input id="confidence" type="range" min="0" max="100" value="50"><p>Confidence is your certainty in this response, not a measure of vision or accuracy.</p><button id="continueButton" type="button" hidden>Continue</button></section>
 <section class="panel"><h2>Local response data</h2><p id="responseScope">Responses are your local self-reports, not data from a conducted study or evidence about other people. Nothing is saved automatically. Export downloads your responses to this device; delete the downloaded file yourself. Reset clears this page's in-memory responses.</p><button id="exportButton" type="button" disabled>Export JSON</button><p id="exportStatus" role="status" aria-live="polite"></p></section>
-<details class="panel"><summary>Controls and troubleshooting</summary><ul><li><strong>Prepare order:</strong> creates three trials, one each for the three conditions in the chosen prompt style, in seeded shuffled order.</li><li><strong>Start:</strong> explicitly reveals one stimulus. Answer before moving on.</li><li><strong>STOP:</strong> immediately hides the stimulus and cancels the run. Reset to begin again.</li><li><strong>Reset:</strong> returns to idle and clears unsaved responses and order.</li><li>If contours are hard to see, increase ordinary display brightness or move closer; do not strain. Compare the real-contour control to check visibility.</li></ul><p>Expected impressions vary: some may report a square-like contour, others the discs alone, a different shape, or no clear impression. No response is expected or guaranteed.</p></details>
+<details id="neutralHelp" class="panel"><summary>Controls and troubleshooting</summary><ul><li><strong>Prepare order:</strong> creates three trials, one each of three conditions in chosen prompt style, in seeded shuffled order.</li><li><strong>Start:</strong> explicitly reveals one stimulus. Answer before moving on.</li><li><strong>STOP:</strong> immediately hides stimulus and cancels run. Reset begins again.</li><li><strong>Reset:</strong> returns idle and clears unsaved responses and order.</li><li>If contours are hard to see, increase ordinary display brightness or move closer; do not strain. Compare the real-contour control to check visibility.</li></ul><p>Expected impressions vary: some may report square-like contour, others discs alone, different impressions, or no clear impression. Reports are personal and not scored.</p></details>
 <p><a href="../experiments.html">Return to Experiments</a> · <a href="../index.html">Return to Reception</a></p>
 </main>
 <script src="apparatus-kernel.js"></script>
 <script>
 (() => {
   'use strict';
-  const kernel = window.LimenApparatusKernel, life = kernel.createLifecycle();
-  const byId = id => document.getElementById(id), records = [];
-  let order = [], position = 0, generation = 0, current = null;
-  const status = text => { byId('status').textContent = text; };
-  const setState = next => { life.set(next); document.documentElement.dataset.state = next; };
-  const setStimulus = condition => {
-    for (const id of ['aligned', 'rotated', 'real']) {
-      if (id === condition) byId(id).removeAttribute('hidden');
-      else byId(id).setAttribute('hidden', '');
+  const kernel = window.LimenApparatusKernel, life = kernel.createLifecycle(), byId = id => document.getElementById(id), records = [];
+  const modes = {
+    'P-0035': {
+      conditions: ['aligned', 'rotated', 'real'],
+      names: {aligned: 'Aligned-inducer contour hypothesis', rotated: '180° rotated-inducer control', real: 'Explicit real-contour control'},
+      neutral: 'Look at the display, then report what you perceive. There is no right answer.',
+      guided: 'Consider the center and four disc notches. Report only what you perceive; this page is not the source study.',
+      source: 'P-0035 · SRC-019. Banica & Schwarzkopf (2016) used triangular completion, masking, and study-specific controls. This square-like static adaptation is not replication; no source figures or data are reused.'
+    },
+    'P-0042': {
+      conditions: ['contrast-different', 'contrast-equal'],
+      names: {'contrast-different': 'Different surrounds · same-gray targets', 'contrast-equal': 'Equal-surround control'},
+      neutral: 'Compare the two centers. Report whether the left or right appears lighter, whether they look the same, or whether the result is unclear.',
+      guided: 'The two center patches use the same requested RGB value. Surround context may affect reported appearance; no response is expected.',
+      source: 'P-0042 · SRC-022. Shi et al. (2013) studied seven adults at 57 cm on a linearized display across 396 conditions. This simple same-gray surround comparison is an original uncalibrated adaptation, not a replication. Reuse terms were not verified; no source assets are reused.'
+    },
+    'P-0063': {
+      conditions: ['cube-standard', 'cube-rotated'],
+      names: {'cube-standard': 'Static cube · 0°', 'cube-rotated': 'Static cube · 180°'},
+      neutral: 'Look at the static drawing and report which orientation, if any, you perceive. Unclear is a valid response.',
+      guided: 'A static line drawing can support different orientation reports. Report only your experience; no answer is expected.',
+      source: 'P-0063 · SRC-023. Maksimenko et al. (2021) studied ambiguous Necker-cube images with 18 participants and EEG. This static educational adaptation does not reproduce the protocol or EEG; no source figures or stimuli are reused.'
     }
   };
-  const conditionName = condition => ({aligned:'Aligned-inducer contour hypothesis',rotated:'180° rotated-inducer control',real:'Explicit real-contour control'})[condition];
+  let phenomenon = 'P-0035', order = [], position = 0, generation = 0, current = null;
+  const status = text => { byId('status').textContent = text; };
+  const setState = next => { life.set(next); document.documentElement.dataset.state = next; };
+  function setStimulus(condition) {
+    byId('contourStimulus').hidden = phenomenon !== 'P-0035';
+    byId('contrastStimulus').hidden = phenomenon !== 'P-0042';
+    byId('cubeStimulus').hidden = phenomenon !== 'P-0063';
+    for (const id of ['aligned', 'rotated', 'real', 'contrast-different', 'contrast-equal', 'cube-standard', 'cube-rotated']) byId(id).hidden = id !== condition;
+  }
+  function updateMode() {
+    const selected = modes[phenomenon];
+    byId('sourceNote').textContent = selected.source;
+    const neutral = byId('instruction').value === 'neutral' && life.state !== 'recorded';
+    byId('sourceDetails').hidden = neutral;
+    byId('sourceNoteDetails').hidden = neutral;
+    byId('neutralHelp').hidden = neutral;
+    byId('stim-desc').textContent = phenomenon === 'P-0035' ? 'Four dark discs arranged around a center.' : phenomenon === 'P-0042' ? 'Two identical gray targets on two surrounds.' : 'A static line drawing.';
+    byId('choices').setAttribute('aria-label', phenomenon === 'P-0035' ? 'Contour response' : phenomenon === 'P-0042' ? 'Relative brightness response' : 'Orientation response');
+    document.querySelectorAll('[data-answer]').forEach(button => { button.hidden = button.dataset.phenomenon !== phenomenon; button.disabled = true; });
+  }
+  byId('instruction').addEventListener('change', updateMode);
+  function conditionName(condition) {
+    if (byId('instruction').value === 'guided') return modes[phenomenon].names[condition];
+    return 'Condition ' + String.fromCharCode(65 + modes[phenomenon].conditions.indexOf(condition));
+  }
   function present() {
-    if (position >= order.length) { current = null; byId('trial').hidden = true; byId('startButton').disabled = true; byId('stopButton').disabled = true; setState('recorded'); status('Run complete. Responses remain in memory until export or reset.'); return; }
+    if (position >= order.length) { current = null; byId('trial').hidden = true; byId('startButton').disabled = true; byId('stopButton').disabled = true; setState('recorded'); byId('sourceDetails').hidden = false; byId('sourceNoteDetails').hidden = false; byId('neutralHelp').hidden = false; status('Run complete. Responses remain in memory until export or reset.'); return; }
     current = order[position];
     byId('trial').hidden = false; byId('continueButton').hidden = true;
     byId('conditionName').textContent = conditionName(current.condition);
-    byId('trialPrompt').textContent = current.instruction === 'guided' ? `Consider the center and the four disc notches. This is the ${conditionName(current.condition).toLowerCase()}; report only what you perceive.` : 'Look at the display, then report what you perceive. There is no right answer.';
+    byId('trialPrompt').textContent = current.instruction === 'guided' ? modes[phenomenon].guided : modes[phenomenon].neutral;
     byId('trialProgress').textContent = `Trial ${position + 1} of ${order.length}. Prompt: ${current.instruction}.`;
     setStimulus(current.condition); setState('presenting'); byId('stopButton').disabled = false; status('Stimulus visible. Choose a response or STOP.');
+    document.querySelectorAll('[data-answer]').forEach(button => { button.disabled = button.dataset.phenomenon !== phenomenon; });
     byId('startButton').disabled = true;
   }
+  byId('phenomenon').addEventListener('change', () => {
+    if (records.length) { byId('phenomenon').value = phenomenon; status('Export or RESET saved responses before changing primitive.'); return; }
+    const selected = byId('phenomenon').value;
+    if (!modes[selected]) return;
+    generation++; phenomenon = selected; order = []; position = 0; current = null;
+    setStimulus(null); byId('trial').hidden = true; byId('startButton').disabled = true; byId('stopButton').disabled = true; byId('exportButton').disabled = true;
+    setState('idle'); updateMode(); status('Idle. Nothing shown or recorded.');
+  });
   byId('prepareButton').addEventListener('click', () => {
     const seed = Number(byId('seed').value);
     if (byId('seed').value.trim() === '' || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) { status('Enter a whole-number seed from 0 to 4294967295.'); return; }
-    generation++; records.length = 0; const instruction = byId('instruction').value; order = kernel.shuffle(['aligned','rotated','real'].map(condition => ({condition,instruction})), seed);
-    position = 0; current = null; byId('trial').hidden = true; byId('exportButton').disabled = true; byId('startButton').disabled = false; byId('stopButton').disabled = false; setState('ready'); status(`Ready. Seed ${seed}; three conditions with ${instruction} prompts. Start when ready.`);
+    generation++; records.length = 0; const instruction = byId('instruction').value;
+    order = kernel.shuffle(modes[phenomenon].conditions.map(condition => ({condition, instruction})), seed);
+    position = 0; current = null; setStimulus(null); byId('trial').hidden = true; byId('exportButton').disabled = true; byId('startButton').disabled = false; byId('stopButton').disabled = false; setState('ready');
+    if (instruction === 'neutral') { byId('sourceDetails').hidden = true; byId('sourceNoteDetails').hidden = true; byId('neutralHelp').hidden = true; }
+    status(`Ready. Seed ${seed}; ${order.length === 3 ? 'three' : order.length === 2 ? 'two' : 'one'} conditions with ${instruction} prompts. Start when ready.`);
   });
   byId('startButton').addEventListener('click', () => { if (life.state === 'ready' || life.state === 'response') present(); });
-  byId('stopButton').addEventListener('click', () => { generation++; current = null; order = []; setStimulus(null); byId('trial').hidden = true; byId('startButton').disabled = true; byId('stopButton').disabled = true; setState('cancelled'); status('Stopped. No further response will be accepted. Reset to clear or prepare a new run.'); });
-  byId('resetButton').addEventListener('click', () => { generation++; current = null; order = []; position = 0; records.length = 0; setStimulus(null); byId('trial').hidden = true; byId('startButton').disabled = true; byId('stopButton').disabled = true; byId('continueButton').hidden = true; byId('exportButton').disabled = true; byId('exportStatus').textContent = ''; setState('idle'); status('Idle. Nothing is shown or recorded.'); });
+  byId('stopButton').addEventListener('click', () => { generation++; current = null; order = []; setStimulus(null); byId('trial').hidden = true; byId('startButton').disabled = true; byId('stopButton').disabled = true; setState('cancelled'); status('Stopped. No further response will be accepted. RESET clears the run.'); });
+  byId('resetButton').addEventListener('click', () => { generation++; current = null; order = []; position = 0; records.length = 0; setStimulus(null); byId('trial').hidden = true; byId('startButton').disabled = true; byId('stopButton').disabled = true; byId('continueButton').hidden = true; byId('exportButton').disabled = true; byId('exportStatus').textContent = ''; setState('idle'); updateMode(); status('Idle. Nothing is shown or recorded.'); });
   byId('confidence').addEventListener('input', event => { byId('confidenceValue').textContent = `${event.currentTarget.value}%`; });
   for (const button of document.querySelectorAll('[data-answer]')) button.addEventListener('click', event => {
-    if (life.state !== 'presenting' || !current) return;
+    if (life.state !== 'presenting' || !current || event.currentTarget.hidden) return;
     const run = generation;
-    records.push({trial: position + 1, condition: current.condition, instruction: current.instruction, response: event.currentTarget.dataset.answer, confidence: Number(byId('confidence').value)});
+    records.push({trial: position + 1, physical_stimulus: {phenomenon_id: phenomenon, condition: current.condition}, subjective_outcome: {response: event.currentTarget.dataset.answer, confidence: Number(byId('confidence').value)}, prompt_mode: current.instruction});
     current = null; setStimulus(null); setState('response'); byId('trialPrompt').textContent = 'Response recorded in memory only.'; byId('continueButton').hidden = false; byId('exportButton').disabled = false; byId('stopButton').disabled = true; status('Response recorded in memory. Continue or reset.');
     byId('continueButton').onclick = () => { if (run !== generation || life.state !== 'response') return; position++; byId('stopButton').disabled = false; present(); };
   });
   byId('exportButton').addEventListener('click', () => {
     if (!records.length) return;
-    const manifest = kernel.createManifest({schema:'limen-apparatus-export',apparatus:'VIS-001',version:'1.0.0',exportedAt:new Date().toISOString(),generator:{name:'LIMEN apparatus kernel',version:kernel.VERSION},seed:Number(byId('seed').value),settings:{instruction:byId('instruction').value,conditions:['aligned','rotated','real'],masking:false,flicker:false},diagnostics:{automaticSave:false,studyStatus:'not_conducted',perceptualValidation:'not_established'},schedule:records});
-    const blob = new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}), url = URL.createObjectURL(blob), link = document.createElement('a');
-    link.href = url; link.download = 'limen-vis-001.json'; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 500); byId('exportStatus').textContent = 'JSON export downloaded. Delete the file yourself when no longer wanted.';
+    try {
+      const manifest = kernel.createManifest({schema: 'limen-apparatus-export/2', apparatus: 'VIS-001', version: '1.1.0', exportedAt: new Date().toISOString(), generator: {name: 'LIMEN apparatus kernel', version: kernel.VERSION}, seed: Number(byId('seed').value), settings: {phenomenon_id: phenomenon, source_ids: phenomenon === 'P-0035' ? ['SRC-019'] : phenomenon === 'P-0042' ? ['SRC-022'] : ['SRC-023'], prompt_mode: byId('instruction').value, conditions: modes[phenomenon].conditions, masking: false, flicker: false}, diagnostics: {automaticSave: false, studyStatus: 'not_conducted', perceptualValidation: 'not_established', calibrated: false}, schedule: records});
+      const blob = new Blob([JSON.stringify(manifest, null, 2)], {type: 'application/json'}), url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = 'limen-vis-001.json'; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 500); byId('exportStatus').textContent = 'JSON export downloaded. Delete the file yourself when no longer wanted.';
+    } catch (error) { byId('exportStatus').textContent = 'Export failed: ' + error.message; }
   });
-  byId('stopButton').disabled = true;
+  updateMode(); setStimulus(null); byId('stopButton').disabled = true;
 })();
 </script>
 </body>

@@ -15,8 +15,69 @@
           "title": {"type": "string"},
           "status": {"type": "string", "enum": ["research_proposal", "not_implemented", "prototype_not_perceptually_validated", "physical_stimulus_verified", "participant_behavior_observed", "controlled_replicated"]},
           "entry": {"type": ["string", "null"]},
-          "source_ids": {"type": "array", "items": {"type": "string"}}
+      "source_ids": {"type": "array", "items": {"type": "string"}},
+      "primitive_contracts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["contract_version", "phenomenon_id", "source_ids", "evidence_status", "physical_stimulus", "subjective_outcome", "controls", "confounds", "device", "safety", "calibration", "reproducibility", "failure", "interaction_compatibility", "lifecycle"],
+          "properties": {
+            "contract_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+            "phenomenon_id": {"type": "string", "pattern": "^P-[0-9]{4}$"},
+            "source_ids": {"type": "array", "items": {"type": "string"}},
+            "evidence_status": {"type": "string", "enum": ["review_queue", "abstract_checked", "full_text_checked", "independently_replicated", "controversial", "not_supported"]},
+            "physical_stimulus": {
+              "type": "object",
+              "required": ["modality", "construction", "inputs", "output"],
+              "properties": {
+                "modality": {"type": "string", "enum": ["auditory", "visual"]},
+                "construction": {"type": "string"},
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["name", "unit", "range", "default"],
+                    "properties": {
+                      "name": {"type": "string"},
+                      "unit": {"type": "string"},
+                      "range": {"type": "string"},
+                      "default": {}
+                    }
+                  }
+                },
+                "output": {"type": "string"}
+              }
+            },
+            "subjective_outcome": {
+              "type": "object",
+              "required": ["measure", "responses", "alternatives"],
+              "properties": {
+                "measure": {"type": "string"},
+                "responses": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+                "alternatives": {"type": "array", "items": {"type": "string"}}
+              }
+            },
+            "controls": {"type": "array", "items": {"type": "string"}},
+            "confounds": {"type": "array", "items": {"type": "string"}},
+            "device": {"type": "string"},
+            "safety": {"type": "array", "items": {"type": "string"}},
+            "calibration": {"type": "string"},
+            "reproducibility": {
+              "type": "object",
+              "required": ["generator_version", "seed_policy", "trial_order"],
+              "properties": {
+                "generator_version": {"type": "string"},
+                "seed_policy": {"type": "string"},
+                "trial_order": {"type": "string"}
+              }
+            },
+            "failure": {"type": "array", "items": {"type": "string"}},
+            "interaction_compatibility": {"type": "array", "items": {"type": "string"}},
+            "lifecycle": {"type": "array", "items": {"type": "string"}}
+          }
         }
+      }
+    }
       }
     }
   }

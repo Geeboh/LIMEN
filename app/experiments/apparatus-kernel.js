@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const STATES = Object.freeze(['idle', 'configured', 'ready', 'presenting', 'response', 'recorded', 'cancelled']);
 
   function seedNumber(seed) {
@@ -108,7 +108,35 @@
     };
   }
 
-  const api = Object.freeze({ VERSION, STATES, createRandom, shuffle, signalDiagnostics, createManifest, createLifecycle });
+  function synthesizeHarmonicOmission(options = {}) {
+    if (!isRecord(options)) throw new TypeError('Harmonic stimulus options must be an object.');
+    const fundamentalHz = options.fundamentalHz === undefined ? 160 : options.fundamentalHz;
+    const sampleRate = options.sampleRate === undefined ? 48000 : options.sampleRate;
+    const seed = options.seed === undefined ? 1 : seedNumber(options.seed);
+    const includeFundamental = options.includeFundamental === undefined ? false : options.includeFundamental;
+    if (fundamentalHz !== 160 && fundamentalHz !== 200) throw new RangeError('Fundamental frequency must be 160 or 200 Hz.');
+    if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 192000) throw new RangeError('Sample rate must be an integer from 8000 to 192000 Hz.');
+    if (typeof includeFundamental !== 'boolean') throw new TypeError('F0-present reference flag must be boolean.');
+
+    const harmonics = includeFundamental ? [1, 3, 4, 5, 6, 7, 8] : [3, 4, 5, 6, 7, 8];
+    const phases = new Float64Array(9), random = createRandom(seed), samples = new Float32Array(sampleRate);
+    for (let harmonic = 1; harmonic <= 8; harmonic++) phases[harmonic] = random() * Math.PI * 2;
+    let energy = 0, peak = 0;
+    for (let i = 0; i < samples.length; i++) {
+      let sample = 0;
+      for (const harmonic of harmonics) sample += Math.sin(Math.PI * 2 * fundamentalHz * harmonic * i / sampleRate + phases[harmonic]);
+      samples[i] = sample;
+      energy += sample * sample;
+      peak = Math.max(peak, Math.abs(sample));
+    }
+    if (!(energy > 0) || !Number.isFinite(energy) || !(peak > 0)) throw new Error('Harmonic stimulus could not be generated.');
+    const gain = Math.min(0.03 / Math.sqrt(energy / samples.length), 0.12 * (1 - Math.pow(2, -23)) / peak);
+    for (let i = 0; i < samples.length; i++) samples[i] *= gain;
+    const diagnostics = signalDiagnostics([samples], sampleRate);
+    return { samples, sampleRate, durationSeconds: 1, fundamentalHz, harmonics, includeFundamental, seed, digitalRms: diagnostics.rms, peak: diagnostics.peak, diagnostics };
+  }
+
+  const api = Object.freeze({ VERSION, STATES, createRandom, shuffle, signalDiagnostics, createManifest, createLifecycle, synthesizeHarmonicOmission });
   root.LimenApparatusKernel = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

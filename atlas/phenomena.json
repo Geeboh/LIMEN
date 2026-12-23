@@ -91,7 +91,8 @@
       "readiness": "P1",
       "evidence_status": "abstract_checked",
       "source_ids": [
-        "SRC-002"
+        "SRC-002",
+        "SRC-021"
       ],
       "modality": "Auditory",
       "interaction_operators": [
@@ -99,8 +100,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "Lau & Werner (2012) full text confirms infant missing-F0 stimuli with source-defined harmonic sets; source levels and durations were not extracted. This new short, RMS-matched adult/browser adaptation is not replication; preserve abstract_checked.",
+      "last_reviewed": "2026-12-23"
     },
     {
       "id": "P-0006",
@@ -155,8 +156,8 @@
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Source abstract or bibliographic record checked; protocol specifics require full-text extraction.",
-      "last_reviewed": "2026-12-12"
+      "verification_note": "Frane (2024) is a legitimate lead; AES lists open access, but the official PDF returned HTTP 403/Cloudflare. Full methods, stimuli, sample, controls, and analysis remain inaccessible; keep implementation blocked.",
+      "last_reviewed": "2026-12-23"
     },
     {
       "id": "P-0009",
@@ -777,15 +778,15 @@
       "mechanism_hypothesis": "context dependent appearance",
       "readiness": "P1",
       "evidence_status": "review_queue",
-      "source_ids": [],
+      "source_ids": ["SRC-022"],
       "modality": "Visual",
       "interaction_operators": [
         "to_be_mapped"
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
-      "last_reviewed": null
+      "verification_note": "Shi et al. (2013) full methods reviewed: seven adults, linearized monitor at 57 cm, 396 conditions, six widths, three comparator luminances, and gradient backgrounds. The simple static browser comparison is an original uncalibrated adaptation; rights terms were not verified.",
+      "last_reviewed": "2026-12-23"
     },
     {
       "id": "P-0043",
@@ -1157,15 +1158,15 @@
       "mechanism_hypothesis": "multistable 3D interpretation",
       "readiness": "P1",
       "evidence_status": "review_queue",
-      "source_ids": [],
+      "source_ids": ["SRC-023"],
       "modality": "Visual",
       "interaction_operators": [
         "to_be_mapped"
       ],
       "safety_review": "required",
       "demo_status": "not_implemented",
-      "verification_note": "Known-name catalogue seed, not yet tied to a verified primary source.",
-      "last_reviewed": null
+      "verification_note": "Maksimenko et al. (2021) full protocol uses static ambiguous Necker-cube/orientation stimuli, 18 participants, and EEG. This static educational adaptation does not reproduce the protocol or EEG; no evidence-status promotion.",
+      "last_reviewed": "2026-12-23"
     },
     {
       "id": "P-0064",

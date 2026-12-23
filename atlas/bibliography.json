@@ -233,6 +233,46 @@
       "rights_note": "Article states CC BY 4.0; any reuse must preserve attribution.",
       "limits": "Spatial audiovisual localization and common-versus-independent-cause model fits in specific experiments; one analysis reuses prior data. Does not validate causal-inference claims across tasks or establish any LIMEN composition."
     }
+  ,
+  {
+    "id": "SRC-021",
+    "authors": "Lau & Werner (2012)",
+    "title": "Perception of missing fundamental pitch by 3- and 4-month-old human infants",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528754/",
+    "doi": "10.1121/1.4763991",
+    "kind": "primary",
+    "reviewed": "2026-12-23",
+    "verification": "full_text_checked",
+ "access_note": "Full article and methods accessible through PubMed Central. Infant observer-based procedure, sound booth, insert earphones, and harmonic structures reviewed. Exact source levels and durations and any adult-browser response protocol remain unverified.",
+ "rights_note": "No source figures or recordings reused; reuse terms for source assets not verified.",
+ "limits": "Experiment III reports separate groups of 10 three-month-old infants and 11 adults; these counts do not describe the other experiments. Source stimuli include F0+H2–H9 and omitted-F0 H3–H8, H5–H10, and H7–H12; Experiment II also uses H2–H7, H4–H9, and H6–H11. Experiment II applies 60–260 Hz masking; Experiment III uses −12 dB/octave filtering and pink-noise controls. LIMEN’s short H3–H8 stimulus and F0-added reference are an original digital-RMS-matched adaptation, not a replication. The unverified levels, durations, and adult-browser response protocol are access/protocol gaps, not contradictory evidence. Seither-Preisler et al. (2010) is an accessible adult lead, but its competing spectral-pitch task does not qualify this matched comparison; no source ID is allocated."
+  },
+  {
+    "id": "SRC-022",
+    "authors": "Shi, Cui, Troncoso, Macknik & Martinez-Conde (2013)",
+    "title": "Effect of stimulus width on simultaneous contrast",
+    "url": "https://peerj.com/articles/146/",
+    "doi": "10.7717/peerj.146",
+    "kind": "primary",
+    "reviewed": "2026-12-23",
+    "verification": "full_text_checked",
+    "access_note": "Full methods accessible. Seven adults viewed stimuli at 57 cm on a linearized monitor; the study used 396 conditions, six stimulus widths, three comparator luminances, and a gradient background.",
+    "rights_note": "PeerJ reuse terms were not verified; no source figures or stimuli reused.",
+    "limits": "LIMEN’s same-gray light/dark-surround comparison and equal-surround control are original, uncalibrated browser stimuli, not the study’s procedure or a calibrated replication."
+  },
+  {
+    "id": "SRC-023",
+    "authors": "Maksimenko et al. (2021)",
+    "title": "Effect of repetition on the behavioral and neuronal responses to ambiguous Necker cube images",
+    "url": "https://www.nature.com/articles/s41598-021-82688-1",
+    "doi": "10.1038/s41598-021-82688-1",
+    "kind": "primary",
+    "reviewed": "2026-12-23",
+    "verification": "full_text_checked",
+    "access_note": "Full article and protocol accessible. The study used static ambiguous-cube and orientation manipulations with 18 participants and EEG.",
+    "rights_note": "No source figures or stimuli reused; source-asset reuse terms were not verified.",
+    "limits": "LIMEN’s static cube/orientation comparison is an educational adaptation; it does not reproduce the study protocol, EEG measurement, or participant effects."
+  }
   ]
   ,
   "candidate_review_queue": [
