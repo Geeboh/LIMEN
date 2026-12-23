@@ -44,4 +44,8 @@ The project is a research programme. The status **planned** must not be promoted
 - Updated atlas records and experiment registry where affected.
 - Observation Report and technical changelog.
 - No silent modification of previously published trial methods or data.
-- At each tranche boundary, follow the [publication cycle](docs/RELEASE-OBSERVATORY.md#publication-workflow). Carry visitor feedback and deferred work into planning for the next tranche.
+At tranche boundaries, review the applicable [publication cycle](docs/RELEASE-OBSERVATORY.md#publication-workflow) and carry authorized deferred work forward. No OBS, PR, pair, placeholder, or public reaction is automatically due; silence is valid.
+
+## PARALLAX Tranche 03 (PX-T03) — HOLD
+
+**HOLD — partial, not qualified; no resumption authorized.** Keep the current-browser matrix unverified. Do not expand, qualify, publish, or claim completion. This hold authorizes no further Tranche 03 work. See [Editorial Continuity](docs/EDITORIAL-CONTINUITY.md) and the [PARALLAX checkpoint](docs/FOUNDATION-CONSOLIDATION.md).

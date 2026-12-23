@@ -36,7 +36,9 @@ For an existing facility, start from the latest verified Pages revision and the 
 
 **T3 — Experiment kernel scope:** propose a small schema and capture conventions for auditable trials. Do **not** over-engineer or refactor the PHONOMA legacy demonstration before its regression behavior is measured. Prefer minimal changes that preserve working experiments.
 
-**T4 — Release Observatory:** write or amend one accurate Observation Report and `CHANGELOG.md` describing actual changes, tests, limitations and outstanding anomalies. Two INDEPENDENT publication desks: LIMEN Research writes excitable, ethically serious `OBS-####` dispatches, and the Department of Public Reassurance publishes its own later `PR-####` clarification notices. The Changelog preserves accurate details and links both accounts, or says `Awaiting Public Reassurance` until the reply exists. No genre-label headings; never fabricate outcomes, tests, participants or claims of background work.
+**PARALLAX Tranche 03 (PX-T03) — HOLD.** This is separate from work-package T3 above. It remains partial and unqualified; its current-browser matrix is unverified. Do not expand, qualify, publish, or mark complete. No task resumes the hold without explicit owner authorization and a separately accepted scope. See `docs/EDITORIAL-CONTINUITY.md`.
+
+**T4 — Release Observatory:** assess authorized changes and evidence; decide whether any Research record is warranted. No routine change or tranche boundary compels an OBS, PR, pair, status marker, or reaction. Preserve technical history under the applicable release rules; do not fabricate publication or expose build metadata. Follow `docs/EDITORIAL-CONTINUITY.md`.
 
 **T5 — Public entrance qualification:** Use `prompts/03-RELEASE-OBSERVATION.md` for the current tranche. Verify links, assets, keyboard access, README banner, privacy, licensing and the static site in supported browsers. Return the release receipt with the actual public revision, or the reason publication is pending.
 

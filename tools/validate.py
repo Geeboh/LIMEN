@@ -57,8 +57,10 @@ check(r'href=\"' not in obs_html and r'src=\"' not in obs_html,'OBS-0010 href/sr
 for target in re.findall(r'(?:href|src)="([^"]+)"',obs_html):
     if not target.startswith(('http:','https:','#','mailto:')):
         check((obs_page.parent/target.split('#',1)[0]).is_file(),f'OBS-0010 local target exists: {target}')
-for rel in ('activity.html','assets/activity.css','assets/activity.js','assets/limen-research.webp','assets/limen-experiments.webp','assets/limen-calibration.webp','assets/limen-archives.webp'):
+for rel in ('activity.html','assets/activity.css','assets/laundry-line-doodle.svg','assets/limen-research.webp','assets/limen-experiments.webp','assets/limen-calibration.webp','assets/limen-archives.webp'):
     check((app/rel).is_file(),f'Site asset {rel}')
+for rel in ('data/activity-board.json','tools/activity-board-template.html','tools/build_activity.py','tools/pages-manifest.txt'):
+    check((ROOT/rel).is_file(),f'Activity Board source or Pages manifest {rel}')
 check((ROOT/'reports/observations/OBS-0009.md').is_file(),'Research report reports/observations/OBS-0009.md')
 check((ROOT/'reports/observations/OBS-0010.md').is_file(),'Research report reports/observations/OBS-0010.md')
 portal=(app/'index.html').read_text(encoding='utf-8')

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "notices": [
+    {
+      "id": "OBS-0013",
+      "kind": "research",
+      "state": "published",
+      "provenance": "reports/observations/OBS-0013.md",
+      "attribution": "LIMEN Research",
+      "date": "2026-12-23",
+      "heading": "A measurement needs a report",
+      "paragraphs": [
+        "P-0008’s full methods remain unavailable. We want those details next, before proposing an adaptation—an unanswered source question is a marvelous reason to keep looking!"
+      ],
+      "destination": "observations/OBS-0013.html",
+      "annotations": ["Separate wall notice linked to the issued dispatch; no outcome claim."]
+    },
+    {
+      "id": "PR-0001",
+      "kind": "reassurance",
+      "state": "published",
+      "provenance": "reports/reassurance/PR-0001.md",
+      "attribution": "Department of Public Reassurance",
+      "date": "2026-12-13",
+      "heading": "Keep the two records separate",
+      "paragraphs": [
+        "We learned of the new desk through Research’s announcement. Our practical request is a brief notice before the next organizational name is announced."
+      ],
+      "destination": "reassurance/PR-0001.html",
+      "annotations": ["Existing issued notice; this wall item adds no follow-up."]
+    },
+    {
+      "id": "SLIP-0001",
+      "kind": "slip",
+      "state": "published",
+      "provenance": "approved fictional flatmate request copy",
+      "heading": "Flatmate request",
+      "paragraphs": [
+        "Flatmate wanted. I work nights. You can have the room that gets the morning sun. I’ll be in the other one with the blankets up at the window.",
+        "Please ask at Reception if interested."
+      ],
+      "tear_off_tabs": [
+        {"state": "missing"},
+        {"state": "missing"},
+        {"state": "remaining", "text": "Mira · Reception"}
+      ]
+    },
+    {
+      "id": "SLIP-0002",
+      "kind": "slip",
+      "state": "published",
+      "provenance": "approved fictional stationery copy",
+      "heading": "Stationery allocation",
+      "paragraphs": ["For a paper or pencil, ask at Reception."],
+      "annotation": {
+        "id": "ANNOTATION-0001",
+        "target_id": "SLIP-0002",
+        "kind": "doodle",
+        "destination": "assets/laundry-line-doodle.svg",
+        "alt": "A laundry line with three socks; the sock on the right is the smallest."
+      }
+    },
+    {
+      "id": "SERVICE-0001",
+      "kind": "service",
+      "state": "published",
+      "provenance": "approved Custodial Services notice",
+      "attribution": "Custodial Services",
+      "heading": "East Lift",
+      "paragraphs": [
+        "Please leave the chair in the lift. On Thursdays, it takes forty minutes to reach the second floor."
+      ]
+    }
+  ]
+}

@@ -40,8 +40,8 @@ For a local web server, from the repository root: `python3 -m http.server 8765 -
 | Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
 | Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Two separate formal publication streams; the custodian's manually written shift notes remain unofficial |
-| Facility Activity Board | [`app/activity.html`](app/activity.html), `tools/build_activity.py` | Generated during the Pages build from reachable Git history; no generated feed commit and no claimed research results |
-| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Pages publishes `app/`; the Activity Board is a build-time snapshot |
+| Facility Activity Board | [`app/activity.html`](app/activity.html), [`data/activity-board.json`](data/activity-board.json) | Authored notices render as a static visitor page; Pages publishes only `app/` |
+| Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Pages publishes the `app/` site; Activity Board content is authored and static |
 
 ## Core research distinction
 

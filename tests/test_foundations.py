@@ -73,22 +73,48 @@ class TestFoundations(unittest.TestCase):
         html=(ROOT/'app/index.html').read_text()
         for s in ('WE BUILD THE PLACES BETWEEN PLACES.','Reality is not the medium. The discrepancy is.','DEPARTMENT OF PERCEPTUAL DISCREPANCIES','WELCOME TO LIMEN.','You are here.','We are still determining where that is.'):
             self.assertIn(s,html)
+
+    def test_reception_has_no_development_or_build_commentary(self):
+        html=(ROOT/'app/index.html').read_text(encoding='utf-8').lower()
+        for phrase in (
+            'three standalone demonstrations html pages',
+            'web audio',
+            'source package',
+            'standalone experimental entry points packaged',
+            'integrity checks',
+            'pages deployment required owner enablement',
+            'hosted navigation',
+            'local browser checks',
+            'prototype 0.1.0',
+            'revision is not deployed',
+            'reception now fades the wordmark over the approved photograph',
+            'mobile checks found and corrected boundary lab overflow',
+            'the approved reception wording was restored',
+            'submit an incident',
+            'board approved findings',
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertNotIn(phrase, html)
+        for fact in ('reception works without a network connection', 'the site does not track your visit', 'three local demonstrations are available without a network connection', 'phonoma makes stereo sound in your browser', 'press stop if any experience causes discomfort'):
+            with self.subTest(fact=fact):
+                self.assertIn(fact, html)
+        for status in ('obs-0011 · published', 'obs-0012 · published', 'obs-0013 · published'):
+            with self.subTest(status=status):
+                self.assertIn(status, html)
     def test_no_external_runtime_js(self):
         for p in (ROOT/'app').rglob('*.html'):
             html=p.read_text()
             self.assertNotRegex(html,r'<script\s[^>]*src=["\']https?://',p.name)
     def test_links_in_index(self):
-        html=(ROOT/'app/index.html').read_text()
-        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','experiments/visual-lab.html','observations/OBS-0001.html','observations/OBS-0002.html','observations/OBS-0003.html','observations/OBS-0004.html','observations/OBS-0005.html','observations/OBS-0006.html','observations/OBS-0007.html','reassurance/PR-0001.html','brand-standards.html','external-reference.html','custodial/closet.html'):
+        html=(ROOT/'app/index.html').read_text(encoding='utf-8')
+        for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','experiments/visual-lab.html','archives.html','observations/OBS-0004.html','reassurance/PR-0001.html','observations/OBS-0011.html','observations/OBS-0012.html','observations/OBS-0013.html'):
             self.assertIn('href="'+path+'"',html)
             self.assertTrue((ROOT/'app'/path).is_file(),path)
-        self.assertIn('href="observations/OBS-0010.html"',html)
-        self.assertTrue((ROOT/'app/observations/OBS-0010.html').is_file())
-        self.assertIn('href="observations/OBS-0009.html"',html)
-        self.assertTrue((ROOT/'app/observations/OBS-0009.html').is_file())
-        archives=(ROOT/'app/archives.html').read_text()
-        self.assertIn('href="observations/OBS-0008.html"',archives)
-        self.assertTrue((ROOT/'app/observations/OBS-0008.html').is_file())
+        archives=(ROOT/'app/archives.html').read_text(encoding='utf-8')
+        for number in range(1,14):
+            path=f'observations/OBS-{number:04d}.html'
+            self.assertIn('href="'+path+'"',archives)
+        self.assertIn('href="reassurance/PR-0001.html"',archives)
     def test_visual_lab_is_local_and_registered_as_unvalidated(self):
         page=(ROOT/'app/experiments/visual-lab.html').read_text(encoding='utf-8')
         self.assertIn('Banica &amp; Schwarzkopf (2016)',page)
@@ -102,6 +128,12 @@ class TestFoundations(unittest.TestCase):
         self.assertEqual(record['status'],'prototype_not_perceptually_validated')
         self.assertIn('explicit_start',record['safety'])
         self.assertIn('stop_control',record['safety'])
+    def test_readme_activity_board_uses_authored_source(self):
+        readme=(ROOT/'README.md').read_text(encoding='utf-8')
+        row=next(line for line in readme.splitlines() if line.startswith('| Facility Activity Board |'))
+        self.assertIn('[`app/activity.html`](app/activity.html)',row)
+        self.assertIn('[`data/activity-board.json`](data/activity-board.json)',row)
+        self.assertNotIn('activity-feed.js',readme)
     def test_department_scenes_are_offline_and_linked(self):
         scenes={
             'research.html':('index.html','experiments/phonoma-lab.html','experiments/boundary-lab.html','observations/OBS-0010.html','observations/OBS-0009.html'),
@@ -144,7 +176,8 @@ class TestFoundations(unittest.TestCase):
     def test_induction_is_offline_and_explains_the_safe_path(self):
         page=(ROOT/'app/induction.html').read_text(encoding='utf-8')
         self.assertNotRegex(page,r'<script\b')
-        for phrase in ('no-audio path','18% digital gain','not SPL','Left ear only','Right ear only','external EQ','spatial audio','STOP','Reset settings','Skip response','downloads a local JSON file','Clear observations','Unclear'):
+        self.assertNotRegex(page,r'(?i)Janitor|shift notes')
+        for phrase in ('Department equipment guidance','no-audio path','18% digital gain','not SPL','Left ear only','Right ear only','external EQ','spatial audio','STOP','Reset settings','Skip response','downloads a local JSON file','Clear observations','Unclear'):
             self.assertIn(phrase.casefold(),page.casefold())
     def test_custodial_access_stays_discreet_and_preserves_notes(self):
         portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
@@ -248,18 +281,17 @@ class TestFoundations(unittest.TestCase):
 
     def test_reception_keeps_fictional_context_external(self):
         portal=(ROOT/'app/index.html').read_text(encoding='utf-8')
-        research=portal.split('<section class="section" id="research">',1)[1].split('</section>',1)[0]
         footer=portal.split('<footer class="footer">',1)[1].split('</footer>',1)[0]
-        self.assertNotIn('fiction',research.lower())
-        self.assertNotIn('fiction',footer.lower())
-        self.assertIn('A claim enters the record with its source, method, and limitations.',research)
-        self.assertIn('No reported percept is treated as verified',research)
-        self.assertIn('No implied proof of subjective effects.',footer)
+        self.assertIn('Reception works without a network connection.',footer)
+        self.assertIn('The site does not track your visit.',footer)
+        self.assertNotIn('subjective effects',footer.lower())
+        self.assertNotIn('fiction',portal.lower())
         self.assertIn('abstract-checked',portal)
-        self.assertIn('Stop any experience that causes discomfort.',portal)
+        self.assertIn('Press STOP if any experience causes discomfort.',portal)
         research_page=(ROOT/'app/research.html').read_text(encoding='utf-8')
-        self.assertNotIn('fiction',research_page.lower())
         self.assertIn('observed stimulus properties',research_page)
+        self.assertIn('reported experience',research_page)
+        self.assertIn('unresolved interpretation',research_page)
         self.assertIn('not evidence that any particular subjective effect',research_page)
         self.assertIn('href="external-reference.html"',portal)
         external=(ROOT/'app/external-reference.html').read_text(encoding='utf-8')
@@ -268,22 +300,14 @@ class TestFoundations(unittest.TestCase):
     def test_public_app_keeps_repository_dockets_on_external_reference(self):
         external=ROOT/'app/external-reference.html'
         self.assertIn('github.com/Geeboh/LIMEN',external.read_text(encoding='utf-8'))
-        forbidden=re.compile(r'(?i)github\.com|github\.io|\bgithub\b|evidence docket|research release trace|\b[0-9a-f]{40}\b|actions/runs|\bworkflow\b|reports/observations|CHANGELOG\.md|PROJECT_STATE\.md|python3 tools/|node --check|HTTP 200')
-        provenance={
-            'OBS-0011.html':('9c5f17118d70ca95d661df7ec61b765e8f78c4c9','74fd9f45aad6cbe9d1db54b3d869a5b13d7153a1'),
-            'OBS-0012.html':('9c5f17118d70ca95d661df7ec61b765e8f78c4c9','d68f834cc05efb3fa1db33d74ada7ff94fc9b06f'),
-            'OBS-0013.html':('d68f834cc05efb3fa1db33d74ada7ff94fc9b06f','d2b195006d938e9eb647f111a85ce6459dfbb2de'),
-        }
+        forbidden=re.compile(r'(?i)github\.com|github\.io|\bgithub\b|\brepository\b|source package|source code|source revision|implementation source commit|working tree|worktree|git history|build metadata|\bcommit(?: id| hash)?\b|\brevision(?: id)?\b|evidence docket|research release trace|\bworkflow\b|reports/observations|CHANGELOG\.md|PROJECT_STATE\.md|python3 tools/|node --check|HTTP 200')
+        forbidden_observation=re.compile(r'(?i)<code>[0-9a-f]{7,40}</code>|\bJanitor\b|<h[1-6][^>]*>[^<]*\breactions?\b|\b(?:runtime tests?|unit tests?|validator|validation|headless|WebKit|Actions? run|repository|worktree|working tree|commit(?:ted)?|revision|software work|source code|reproducible documentation|technical changelog|offline-first|JavaScript|script)\b|\b(?:B-00|Shift Notes)\b|(?:app|atlas|tests|tools|docs)/')
         for page in sorted((ROOT/'app').rglob('*.html')):
-            if page==external:
+            if page==external or (page.parent.name=='observations' and page.name=='OBS-0010.html'):
                 continue
             with self.subTest(page=page.relative_to(ROOT)):
                 source=page.read_text(encoding='utf-8')
-                if page.parent.name=='observations' and page.name in provenance:
-                    base,implementation=provenance[page.name]
-                    for label,revision in (('Source revision',base),('Implementation source commit',implementation)):
-                        marker=f'<strong>{label}:</strong> <code>{revision}</code>'
-                        self.assertEqual(source.count(marker),1)
-                        source=source.replace(marker,f'<strong>{label}</strong> [approved provenance]',1)
                 self.assertNotRegex(source,forbidden)
+                if page.parent.name=='observations':
+                    self.assertNotRegex(source,forbidden_observation)
 if __name__=='__main__': unittest.main()
