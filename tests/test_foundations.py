@@ -269,9 +269,21 @@ class TestFoundations(unittest.TestCase):
         external=ROOT/'app/external-reference.html'
         self.assertIn('github.com/Geeboh/LIMEN',external.read_text(encoding='utf-8'))
         forbidden=re.compile(r'(?i)github\.com|github\.io|\bgithub\b|evidence docket|research release trace|\b[0-9a-f]{40}\b|actions/runs|\bworkflow\b|reports/observations|CHANGELOG\.md|PROJECT_STATE\.md|python3 tools/|node --check|HTTP 200')
+        provenance={
+            'OBS-0011.html':('9c5f17118d70ca95d661df7ec61b765e8f78c4c9','74fd9f45aad6cbe9d1db54b3d869a5b13d7153a1'),
+            'OBS-0012.html':('9c5f17118d70ca95d661df7ec61b765e8f78c4c9','d68f834cc05efb3fa1db33d74ada7ff94fc9b06f'),
+            'OBS-0013.html':('d68f834cc05efb3fa1db33d74ada7ff94fc9b06f','d2b195006d938e9eb647f111a85ce6459dfbb2de'),
+        }
         for page in sorted((ROOT/'app').rglob('*.html')):
             if page==external:
                 continue
             with self.subTest(page=page.relative_to(ROOT)):
-                self.assertNotRegex(page.read_text(encoding='utf-8'),forbidden)
+                source=page.read_text(encoding='utf-8')
+                if page.parent.name=='observations' and page.name in provenance:
+                    base,implementation=provenance[page.name]
+                    for label,revision in (('Source revision',base),('Implementation source commit',implementation)):
+                        marker=f'<strong>{label}:</strong> <code>{revision}</code>'
+                        self.assertEqual(source.count(marker),1)
+                        source=source.replace(marker,f'<strong>{label}</strong> [approved provenance]',1)
+                self.assertNotRegex(source,forbidden)
 if __name__=='__main__': unittest.main()

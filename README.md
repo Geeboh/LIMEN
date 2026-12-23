@@ -24,7 +24,7 @@ The three available apparatuses are:
 - **Boundary Division / Cue Disagreement** — an exploratory audio/visual cue interface with local response logging and JSON export; not a validated ventriloquism protocol.
 - **Visual Completion Lab · VIS-001** — static contour, same-gray surround, and cube-orientation comparisons; educational adaptations, not validated effects.
 Explore [Calibration](app/calibration.html), [Research](app/research.html), [Archives](app/archives.html), the [Activity Board](app/activity.html), and [External Reference / 00](app/external-reference.html).
-Recent Research records: [OBS-0011 · historical three-entry baseline](app/observations/OBS-0011.html), [OBS-0012 · candidate](app/observations/OBS-0012.html), and [OBS-0013 · candidate](app/observations/OBS-0013.html).
+Recent Research records: [OBS-0011 · Published; historical three-entry baseline](app/observations/OBS-0011.html), [OBS-0012 · Published](app/observations/OBS-0012.html), and [OBS-0013 · Published](app/observations/OBS-0013.html).
 
 For a local web server, from the repository root: `python3 -m http.server 8765 --directory app --bind 127.0.0.1`, then visit `http://127.0.0.1:8765`. LAN use is optional; read [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) before binding to a LAN interface.
 

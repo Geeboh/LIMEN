@@ -33,6 +33,7 @@ When PR has not published, record **Department of Public Reassurance: Awaiting r
 - Test logs and file identities are not theatrical material. Do not invent a sample size, study, version, link, safety assessment, commit, or passed test.
 - A passing CI run proves only what CI tested. No human perceptual effect is established without actual protocol and participant results.
 - Use **NOT TESTED**, **NOT DEPLOYED**, and **NO PARTICIPANT RESULTS** where applicable.
+- Static Pages has no installer. Clean local-archive first use was checked; hosted first use and repeat refresh remain **NOT TESTED**. Upgrade preserving browser responses, an injected failed Pages upgrade with verified prior-site rollback, and removing a local copy/bookmark while retaining browser and exported responses also remain **NOT TESTED**. Do not mark ready until applicable native lifecycle evidence is recorded; no production failure will be injected.
 - Protect informed participation, privacy, stop/bypass, and participant comfort.
 - Keep the artistically fictional department's speeches separate from measured evidence by attribution and actual methods, not `— FICTION`/`— FACTUAL ACCOUNT`/`— PLAIN FACTS` suffixes.
 - Do not replace an unsuccessful perceptual experiment with a successful joke.
