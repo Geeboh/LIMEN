@@ -105,6 +105,16 @@ class TestFoundations(unittest.TestCase):
         for p in (ROOT/'app').rglob('*.html'):
             html=p.read_text()
             self.assertNotRegex(html,r'<script\s[^>]*src=["\']https?://',p.name)
+    def test_pages_workflow_has_no_empty_with_block(self):
+        workflow=(ROOT/'.github/workflows/pages.yml').read_text(encoding='utf-8')
+        lines=workflow.splitlines()
+        for number,line in enumerate(lines,1):
+            if line.strip()=='with:':
+                following=next((item for item in lines[number:] if item.strip()),'')
+                current_indent=len(line)-len(line.lstrip())
+                child_indent=len(following)-len(following.lstrip())
+                with self.subTest(line=number):
+                    self.assertGreater(child_indent,current_indent,'with: must have inputs')
     def test_links_in_index(self):
         html=(ROOT/'app/index.html').read_text(encoding='utf-8')
         for path in ('experiments/phonoma-lab.html','experiments/boundary-lab.html','experiments/visual-lab.html','archives.html','observations/OBS-0004.html','reassurance/PR-0001.html','observations/OBS-0011.html','observations/OBS-0012.html','observations/OBS-0013.html'):
