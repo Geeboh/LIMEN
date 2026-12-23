@@ -12,7 +12,7 @@
 
 LIMEN is an **open, browser-first research and creative laboratory** for studying and composing with the gaps among physical stimuli, expectations, inferred objects, conscious perception, and actions. It does **not** claim to create arbitrary experiences on demand: that is the ambition to investigate, with measurements and controls.
 
-The facility and its departments are fictional. LIMEN Research and the Department of Public Reassurance are separate formal publishers. The custodian's private shift notes provide a third, unofficial voice; they are not a formal publication or scientific evidence. All claims about research and test results must remain factual.
+The facility and its departments are fictional. LIMEN Research and the Department of Public Reassurance are separate formal publishers. The custodian’s manually authored shift notes are public, unofficial visitor copy, not a formal publication or scientific evidence. Research and test claims remain factual.
 
 ### Enter the facility now
 
@@ -40,7 +40,7 @@ For a local web server, from the repository root: `python3 -m http.server 8765 -
 | Browser reception and initial demonstrations | [`app/`](app/) | Local and hosted headless WebKit smoke passed; physical listening not qualified |
 | Programme and gated milestones | [`ROADMAP.md`](ROADMAP.md) | Planned |
 | Research Dispatches and Public Reassurance notices | [`reports/observations/`](reports/observations/), [`reports/reassurance/`](reports/reassurance/), [`CHANGELOG.md`](CHANGELOG.md) | Two separate formal publication streams; the custodian's manually written shift notes remain unofficial |
-| Facility Activity Board | [`app/activity.html`](app/activity.html), [`data/activity-board.json`](data/activity-board.json) | Authored notices render as a static visitor page; Pages publishes only `app/` |
+| Facility Activity Board | [`app/activity.html`](app/activity.html), [`data/activity-board.json`](data/activity-board.json) | Authored eight-paper wall with readable static notices and optional close-reading controls; Pages publishes only `app/` |
 | Local validation and Pages workflows | [`tools/`](tools/), [`.github/workflows/`](.github/workflows/) | Pages publishes the `app/` site; Activity Board content is authored and static |
 
 ## Core research distinction
@@ -61,7 +61,7 @@ For a local web server, from the repository root: `python3 -m http.server 8765 -
 - **Perceptual Compiler (future):** searches for stimuli that make a target percept more likely for a particular calibrated listener.
 - **Experience Composer (future):** combines tested primitives and interaction operators while preserving honest evidence labels.
 
-The Activity Board lists commits reachable from the Pages build's `HEAD`. It is a build-time snapshot, not live activity, and includes no timestamps or claims about deployment, tests, or research outcomes. See [Release Observatory](docs/RELEASE-OBSERVATORY.md) for its limits.
+The Activity Board is an authored physical notice wall, not a build log or reaction feed. Its notices remain readable without JavaScript. See [Release Observatory](docs/RELEASE-OBSERVATORY.md) for publication boundaries.
 
 ### Initial release and commissioning
 

@@ -1,9 +1,4 @@
-# OFFICE OF PUBLIC REASSURANCE
-
-**Circular PR-001 | Evidentiary Containment and Public Confidence Management**  
-**Public-facing name:** Department of Public Reassurance.  
-**Administrative title:** Office of Public Reassurance, Clarification & Unforeseen Consequences (OPRCUC). The abbreviation is under review.  
-**Current spokesperson:** The Acting Deputy Assistant Director of Public Reassurance (*appointment, office and continuing employment unconfirmed*).
+# Department of Public Reassurance
 
 > Our mandate is to reassure the public that there is a reasonable explanation for everything. We do not currently have one, but the position remains sound.
 
@@ -15,16 +10,11 @@ LIMEN Research publishes its own `OBS-####` records. This office independently d
 
 Research does not need our stylistic approval to declare that a new corridor is *magnificent*. A public scientific claim still requires actual tests and evidence. Neither Research nor this office may claim that an experiment altered someone's perception until appropriate human evidence exists.
 
-| Staff / function | Register | Responsibility |
-| --- | --- | --- |
-| LIMEN Research | Childlike scientific joy, unstoppable ideas, intense devotion to ethical procedure | Publish OBS dispatches and exact Evidence Dockets without waiting for PR's prose |
-| Department of Public Reassurance | Overworked, politely horrified, carefully accurate | Independently respond when a specific dispatch or incident warrants a notice; silence is allowed |
-| Records function | Neutral and exact | Preserve provenance, timestamps, checks, limits, participant counts, and unknowns; not a character or narrator |
 
-No PR record does not require a placeholder or public reaction. Where an existing record uses **Awaiting Public Reassurance**, it reports absence only; it does not promise work or a future response.
+No PR record requires a placeholder or reaction. Do not add an “Awaiting” marker; preserve any existing historical wording unchanged and do not imply future work.
 Use `docs/EDITORIAL-CONTINUITY.md` as the single source of truth for staff roles, visitor reality, silence, and reaction boundaries.
 
-## The PR officer's constraints
+## Department responsibilities
 
 1. **Never fabricate, omit, or soften an adverse technical fact.** A records function records a missing microphone only if the absence was actually verified.
 2. State exactly what was built, what was tested, what passed, what failed, and what was not tested. Never turn `not tested` into `passed`, `unobserved` into `observed`, or `not deployed` into `live`.
@@ -67,4 +57,4 @@ Reject any report that:
 - Omits equipment, stimulus version, input conditions or uncertainty when making a scientific claim.
 - Uses copyrighted dialogue from an existing franchise in place of original LIMEN writing.
 
-**The Office's working principle:** Accuracy includes knowing when no notice is warranted.
+**The department’s working principle:** Accuracy includes knowing when no notice is warranted.

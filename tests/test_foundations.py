@@ -248,7 +248,9 @@ class TestFoundations(unittest.TestCase):
         self.assertNotIn('github.com',digest.lower())
         policy=(ROOT/'docs/RELEASE-OBSERVATORY.md').read_text(encoding='utf-8')
         self.assertIn('PR-####',policy)
-        self.assertIn('Awaiting Public Reassurance',policy)
+        self.assertIn('independent and optional',policy)
+        self.assertIn('leave the ledger silent',policy)
+        self.assertNotIn('Awaiting Public Reassurance',policy)
         self.assertTrue((ROOT/'reports/reassurance/TEMPLATE.md').is_file())
         self.assertIn('PR-0001',(ROOT/'CHANGELOG.md').read_text(encoding='utf-8'))
     def test_release_documents_remain_off_public_pages(self):

@@ -64,7 +64,7 @@ At a tranche boundary, assess authorized work and actual release readiness. Publ
 
 ## Departmental voice
 
-Follow `docs/EDITORIAL-CONTINUITY.md` as the single source of truth for institutional roles, visitor reality, independent staff concerns, silence, public reactions, and the PX-T03 hold. Research may be exuberant about questions; Public Reassurance remains independently factual; the custodian remains unofficial.
+Follow `docs/EDITORIAL-CONTINUITY.md` as the single source for roles, evidence boundaries, authorized ordinary characterization, silence, and the PX-T03 hold. Research remains evidence-bound; Public Reassurance remains an independent factual publisher; the custodian remains unofficial. The Activity Board is not a reaction feed.
 - Use administrative language for atmosphere only; keep engineering, safety, and evidence content explicit, auditable, and precise.
 - Use the approved LIMEN mark in `app/assets/limen-impossible-threshold.svg`. Generate color variants from that canonical SVG with `python3 tools/build_brand_variants.py`; keep their geometry identical.
 - Use the shared brand font, weight and tracking tokens in `app/assets/identity.css`. The font matches the Reception navigation. Do not add a font dependency or redraw the mark per department.

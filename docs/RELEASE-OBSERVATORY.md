@@ -2,7 +2,7 @@
 
 **Directive OBS-002 — Research does not ask permission to be excited. Public Reassurance does not ask permission to be concerned.**
 
-LIMEN has three distinct voices but only two formal publication streams. LIMEN Research and the Department of Public Reassurance publish official records. The custodian's manually written shift notes are private and unofficial. The Activity Board may display reactions in all three voices; it is not a publication. Keep research results tied to evidence and do not invent participants, measurements, or findings.
+LIMEN has three distinct voices but two formal publication streams. LIMEN Research and the Department of Public Reassurance issue official records. The custodian’s manually authored shift notes are public, unofficial visitor copy, not a formal publication or private evidence. The Activity Board is an authored notice wall, not a reaction feed. Keep research claims evidence-bound; never invent participants, measurements, or findings.
 
 ## Publication A — LIMEN Research Dispatches
 
@@ -18,15 +18,15 @@ Research can publish after technical/research/safety gates pass **without waitin
 
 Public Reassurance learns what Research has already told the public and issues a separate, independently signed, increasingly strained response. It links the original OBS record, explains what is technically verified, records adverse findings and requests that Research cease using the term “mostly unbounded” in grant applications.
 
-PR is **not** a second heading written by the same fictional author. Its response may appear in a later commit. Do not invent a publication date, timed delay, current work status or a promise of background activity. Until issued, label the record **Awaiting Public Reassurance**.
+PR is **not** a second heading by the same author. It may publish independently when a specific matter warrants a separate record. Do not invent dates, delays, current status, or background activity. An absent PR is silence, not a task or waiting state; retain any historical wording only as unchanged record text.
 
 When already-published evidence needs correction, use a dated PR notice and linked OBS erratum; preserve the historical original.
 
 ## The shared Ledger — CHANGELOG.md
 
-Keep normal version numbers and real details about code, test outcomes, deployment and limitations. Phrase the release heading and descriptions as LIMEN's jubilant apparatus announcements. A **clearly identified Public Reassurance interjection** appears below the corresponding release when published, linking the separate `PR-####` notice. The interjection reads like a department trying to repair a statement issued before it was consulted—not the scientists becoming sober halfway through a sentence.
+Keep normal version numbers and factual engineering, test, deployment, limitation, and publication-link details. Do not add an in-character Public Reassurance interjection or attributed reaction to the Changelog.
 
-When PR has not published, record **Department of Public Reassurance: Awaiting response**. Later add the actual notice with an attributed intervention without removing the prior factual history.
+When no PR has been issued, leave the ledger silent; do not add an “Awaiting response” marker or imply future work. Preserve prior factual history.
 
 ## Non-negotiable evidence gates
 
@@ -45,7 +45,7 @@ Run this cycle at the end of each bounded tranche. Publish eligible work once pr
 
 1. **Set the scope.** Identify the last verified public revision from the Pages run and release receipt. List the changes visitors should be able to find from Reception. Keep optional additions in the backlog. A blocked study may be deferred independently of other qualified work.
 2. **Check the candidate.** Review the outgoing commits and the intended `app/` artifact for private material before any public push. Use a clean preview from reviewed files. Run the checks in [AGENTS.md](../AGENTS.md#build-contract), the runtime suite (`node --test tests/experiment-runtime.test.js`) for apparatus changes, and the applicable research, safety and lifecycle checks. Record the tested revision, conditions, results and gaps. Withhold any affected apparatus that fails its required checks.
-3. **Prepare the release.** For research changes, finish the Evidence Docket and **OBS-####** digest. Check links from Reception, Research, Experiments and Archives as applicable. Keep preparation and publication dates distinct. Update the ledger and public project state without private notes. Keep **Awaiting Public Reassurance** until an independent **PR-####** notice exists. When issued, cross-check the notice against the dispatch and its evidence. Link the notice from Reception and the ledger. Preserve original dates and adverse findings. Recheck any changes to the candidate before publishing.
+3. **Prepare release.** For Research changes, finish the Evidence Docket and `OBS-####` digest. Check applicable facility links. Keep preparation and publication dates distinct. Update the ledger and public state without private notes. `PR-####` is independent and optional, published only for an actual matter; when issued, cross-check it against the source and link it separately. Without PR, leave the ledger silent. Preserve original dates and adverse findings. Recheck candidate changes before publishing.
 4. **Publish and verify.** Follow the existing [Pages workflow](DEPLOYMENT.md#github-pages). Every push to `main` triggers deployment, including documentation changes. Inspect the exact deployed revision. In a fresh browser, start [Reception](https://geeboh.github.io/LIMEN/) and follow changed routes on mobile and desktop. Check content, assets, and relevant controls under `/LIMEN/`. Compare the static Board with `data/activity-board.json`: stable IDs, authored order, kinds, correct attributions and dates, full text, and local destinations. Include a validated public SVG doodle annotation only as a child of its parent slip; exclude drafts, provenance, and internal editorial notes. Run `python3 tools/build_activity.py --check`; verify staged tree against `tools/pages-manifest.txt` and local links. Git-history changes without authored-data changes must not alter Board content. Report stale Board output or artifact-manifest failures separately.
 5. **Learn from visitors.** During the next tranche, review feedback visitors choose to share. Record the affected release, route, expected behaviour and observed difficulty without personal data. Prioritise reproducible defects and keep enhancements in the backlog. Treat feedback as a usability lead. Keep participant research subject to the [consent protocol](SCIENTIFIC-GOVERNANCE.md#consent-and-privacy).
 
@@ -53,10 +53,10 @@ Run this cycle at the end of each bounded tranche. Publish eligible work once pr
 
 ## Facility Activity Board
 
-`data/activity-board.json` is the canonical authored source. `tools/build_activity.py` validates IDs, issuers, dates, text, local links, and nested annotation target IDs before rendering no-JavaScript `app/activity.html`. An SVG doodle annotation is a distinct validated child attached to a parent slip, rendered only inside that parent and removed with it; it is never a standalone logo or novelty item. Drafts, provenance, and internal editorial notes stay private.
+`data/activity-board.json` is the canonical authored source. Edit an existing notice there, run `python3 tools/build_activity.py`, and preserve placement and artwork unless a separately accepted design change requires otherwise. `tools/build_activity.py` validates IDs, issuers, dates, text, local links, images, and child annotations before rendering no-JavaScript `app/activity.html`. Eight authored papers appear on the physical wall; OBS-0013 and PR-0001 remain compact linked catalogue entries. Doodles and torn tabs stay attached to their parent paper. Drafts, provenance, and editorial annotations stay out of visitor output.
 
 Pages checks the rendered Board and local links, then copies only files listed in `tools/pages-manifest.txt` into a temporary staging directory. The source and staged trees must both have valid local links. Evidence and unlisted files are excluded; any referenced target missing from the manifest fails staging. The Board does not use Git history.
-Inspection of `8c95129` found no visitor-facing kind filter in `app/activity.html` or `app/assets/activity.js`. This edition uses static kind anchors; every notice remains visible without JavaScript.
+The Board has an authored spatial order and progressive close-reading, comparison, and large-print controls. Every paper and link remains readable without JavaScript. It is not a reaction feed or build log.
 
 ## Source of truth
 
@@ -67,4 +67,3 @@ Inspection of `8c95129` found no visitor-facing kind filter in `app/activity.htm
 - Shared ledger: `CHANGELOG.md`.
 - Publication requirements: `docs/INSTITUTIONAL-STYLE.md`, `docs/OFFICE-OF-PUBLIC-REASSURANCE.md`, `docs/SCIENTIFIC-GOVERNANCE.md`.
 
-*The Department of Public Reassurance has objected to being listed as a “secondary sensory system”. Research would like to know if an objection can be measured in decibels.*

@@ -1,6 +1,9 @@
 activity.html
 archives.html
 assets/activity.css
+assets/fish-doodle.svg
+assets/moggins-photo.jpg
+assets/activity.js
 assets/atlas-seed.js
 assets/brand-standards.css
 assets/custodial.css
