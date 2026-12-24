@@ -2,63 +2,35 @@
   "schema_version": 1,
   "notices": [
     {
-      "id": "OBS-0013",
-      "kind": "research",
-      "state": "published",
-      "provenance": "reports/observations/OBS-0013.md",
-      "attribution": "LIMEN Research",
-      "date": "2026-12-23",
-      "heading": "A measurement needs a report",
-      "paragraphs": [
-        "P-0008’s full methods remain unavailable. We want those details next, before proposing an adaptation—an unanswered source question is a marvelous reason to keep looking!"
-      ],
-      "destination": "observations/OBS-0013.html",
-      "annotations": ["Separate wall notice linked to the issued dispatch; no outcome claim."]
-    },
-    {
-      "id": "PR-0001",
-      "kind": "reassurance",
-      "state": "published",
-      "provenance": "reports/reassurance/PR-0001.md",
-      "attribution": "Department of Public Reassurance",
-      "date": "2026-12-13",
-      "heading": "Keep the two records separate",
-      "paragraphs": [
-        "We learned of the new desk through Research’s announcement. Our practical request is a brief notice before the next organizational name is announced."
-      ],
-      "destination": "reassurance/PR-0001.html",
-      "annotations": ["Existing issued notice; this wall item adds no follow-up."]
-    },
-    {
-      "id": "SLIP-0001",
+      "id": "SLIP-0003",
       "kind": "slip",
       "state": "published",
-      "provenance": "approved fictional flatmate request copy",
-      "heading": "Flatmate request",
+      "provenance": "approved fictional staff notice copy",
+      "heading": "HAVE YOU SEEN MOGGINS?",
       "paragraphs": [
-        "Flatmate wanted. I work nights. You can have the room that gets the morning sun. I’ll be in the other one with the blankets up at the window.",
-        "Please ask at Reception if interested."
+        "If you see him, please tell June in Records.",
+        "Home! Thank you. — June",
+        "Can we leave the picture up?"
       ],
-      "tear_off_tabs": [
-        {"state": "missing"},
-        {"state": "missing"},
-        {"state": "remaining", "text": "Mira · Reception"}
-      ]
+      "image": {
+        "src": "assets/moggins-photo.jpg",
+        "alt": "Grainy black-and-white photograph of Moggins, a tuxedo cat looking toward the camera."
+      },
+      "display_label": "STAFF NOTICE"
     },
     {
-      "id": "SLIP-0002",
+      "id": "SLIP-0004",
       "kind": "slip",
       "state": "published",
-      "provenance": "approved fictional stationery copy",
-      "heading": "Stationery allocation",
-      "paragraphs": ["For a paper or pencil, ask at Reception."],
-      "annotation": {
-        "id": "ANNOTATION-0001",
-        "target_id": "SLIP-0002",
-        "kind": "doodle",
-        "destination": "assets/laundry-line-doodle.svg",
-        "alt": "A laundry line with three socks; the sock on the right is the smallest."
-      }
+      "provenance": "approved informal Research demonstration copy",
+      "heading": "We used the same grey twice.",
+      "paragraphs": [
+        "We thought this would settle the argument.",
+        "It has not.",
+        "This informal demonstration uses an uncalibrated display, not a trial. Read VIS-001 in context."
+      ],
+      "destination": "experiments/visual-lab.html",
+      "display_label": "LIMEN RESEARCH · INFORMAL DEMONSTRATION"
     },
     {
       "id": "SERVICE-0001",
@@ -69,6 +41,118 @@
       "heading": "East Lift",
       "paragraphs": [
         "Please leave the chair in the lift. On Thursdays, it takes forty minutes to reach the second floor."
+      ],
+      "display_label": "CUSTODIAL SERVICES"
+    },
+    {
+      "id": "SLIP-0005",
+      "kind": "slip",
+      "state": "published",
+      "provenance": "approved unsigned break-room note",
+      "heading": "Please don’t microwave fish in the break room.",
+      "paragraphs": [
+        "My coat hangs in there."
+      ],
+      "image": {
+        "src": "assets/fish-doodle.svg",
+        "alt": "Small blue biro drawing of a fish."
+      },
+      "display_label": "BREAK ROOM"
+    },
+    {
+      "id": "SLIP-0001",
+      "kind": "slip",
+      "state": "published",
+      "provenance": "approved fictional flatmate request copy",
+      "heading": "Flatmate wanted",
+      "paragraphs": [
+        "Flatmate wanted. I work nights. You can have the room that gets the morning sun. I’ll be in the other one with the blankets up at the window.",
+        "Please ask at Reception if interested."
+      ],
+      "tear_off_tabs": [
+        {
+          "state": "missing"
+        },
+        {
+          "state": "missing"
+        },
+        {
+          "state": "remaining",
+          "text": "Mira"
+        },
+        {
+          "state": "remaining",
+          "text": "Reception"
+        }
+      ],
+      "display_label": ""
+    },
+    {
+      "id": "SLIP-0006",
+      "kind": "slip",
+      "state": "published",
+      "provenance": "approved informal desk slip copy",
+      "heading": "We have received six tangerines.",
+      "paragraphs": [
+        "Would the sender please explain."
+      ],
+      "display_label": "OFFICE OF PUBLIC REASSURANCE"
+    },
+    {
+      "id": "SLIP-0007",
+      "kind": "slip",
+      "state": "published",
+      "provenance": "approved informal reminder copy",
+      "heading": "Milk!",
+      "paragraphs": [],
+      "display_label": ""
+    },
+    {
+      "id": "SLIP-0002",
+      "kind": "slip",
+      "state": "published",
+      "provenance": "approved fictional stationery copy",
+      "heading": "Stationery allocation",
+      "paragraphs": [
+        "For a paper or pencil, ask at Reception."
+      ],
+      "annotation": {
+        "id": "ANNOTATION-0001",
+        "target_id": "SLIP-0002",
+        "kind": "doodle",
+        "destination": "assets/laundry-line-doodle.svg",
+        "alt": "A laundry line with three socks; the sock on the right is the smallest."
+      },
+      "display_label": ""
+    },
+    {
+      "id": "OBS-0013",
+      "kind": "research",
+      "state": "filed",
+      "provenance": "reports/observations/OBS-0013.md",
+      "attribution": "LIMEN Research",
+      "date": "2026-12-23",
+      "heading": "Four bounded primitives, no perceptual promise",
+      "paragraphs": [],
+      "destination": "observations/OBS-0013.html",
+      "record_metadata": [
+        "Published by: LIMEN Research",
+        "Published: 2026-12-23"
+      ]
+    },
+    {
+      "id": "PR-0001",
+      "kind": "reassurance",
+      "state": "filed",
+      "provenance": "reports/reassurance/PR-0001.md",
+      "attribution": "Department of Public Reassurance",
+      "date": "2026-12-13",
+      "heading": "Regarding Alleged Invention of Second Department",
+      "paragraphs": [],
+      "destination": "reassurance/PR-0001.html",
+      "record_metadata": [
+        "Published by: Department of Public Reassurance",
+        "Published: 2026-12-13"
       ]
     }
   ]

@@ -55,6 +55,25 @@ class BoardParagraphCollector(HTMLParser):
             self.notice_id = None
 
 
+class ScriptCollector(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.scripts = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.current = {"attrs": dict(attrs), "body": ""}
+            self.scripts.append(self.current)
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["body"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.current = None
+
 class ActivityBoardTests(unittest.TestCase):
     def setUp(self):
         self.document = json.loads(SOURCE.read_text(encoding="utf-8"))
@@ -68,47 +87,43 @@ class ActivityBoardTests(unittest.TestCase):
         with self.assertRaises(BoardError):
             self.render(document)
 
-    def test_static_board_displays_authored_full_notices_without_javascript(self):
+    def test_static_wall_and_all_eight_papers_render_without_hidden_copy(self):
         page = (APP / "activity.html").read_text(encoding="utf-8")
-        self.assertNotIn("<script", page.lower())
-        self.assertIn("A measurement needs a report", page)
-        self.assertIn("Keep the two records separate", page)
-        self.assertNotIn("Four bounded primitives, no perceptual promise", page)
-        self.assertNotIn("Regarding the Alleged Invention of a Second Department", page)
-        self.assertIn("Flatmate wanted. I work nights. You can have the room that gets the morning sun. I’ll be in the other one with the blankets up at the window.", page)
-        self.assertIn("Please ask at Reception if interested.", page)
-        self.assertIn("East Lift", page)
+        self.assertIn('src="assets/activity.js" defer', page)
+        scripts = ScriptCollector()
+        scripts.feed(page)
+        self.assertEqual(len(scripts.scripts), 1)
+        self.assertEqual(scripts.scripts[0]["attrs"].get("src"), "assets/activity.js")
+        self.assertIn("defer", scripts.scripts[0]["attrs"])
+        self.assertEqual(scripts.scripts[0]["body"].strip(), "")
+        self.assertIn('id="large-print" hidden', page)
+        self.assertIn('id="large-print-selected" hidden', page)
+        self.assertIn('id="grey-bridge" aria-pressed="false" hidden', page)
+        for identifier in ("SLIP-0001", "SLIP-0002", "SLIP-0003", "SLIP-0004", "SLIP-0005", "SLIP-0006", "SLIP-0007", "SERVICE-0001"):
+            self.assertNotIn(f">{identifier}</span>", page)
+        self.assertIn('class="entry__kind">CUSTODIAL SERVICES</p>', page)
+        self.assertIn("STAFF NOTICES", page)
+        for identifier in ("SLIP-0003", "SLIP-0004", "SERVICE-0001", "SLIP-0005", "SLIP-0001", "SLIP-0006", "SLIP-0007", "SLIP-0002"):
+            self.assertIn(f'data-notice-id="{identifier}"', page)
+        paper_order = ("SLIP-0003", "SLIP-0004", "SERVICE-0001", "SLIP-0005", "SLIP-0001", "SLIP-0006", "SLIP-0007", "SLIP-0002")
+        self.assertEqual([page.index(f'data-notice-id="{identifier}"') for identifier in paper_order], sorted(page.index(f'data-notice-id="{identifier}"') for identifier in paper_order))
+        self.assertIn('alt="Grainy black-and-white photograph of Moggins, a tuxedo cat looking toward the camera."', page)
+        self.assertIn("Home! Thank you. — June", page)
+        self.assertIn("Can we leave the picture up?", page)
+        self.assertIn("We used the same grey twice.", page)
+        self.assertIn('class="grey-target grey-target--dark"', page)
+        self.assertIn('class="grey-target grey-target--light"', page)
         self.assertIn("Please leave the chair in the lift. On Thursdays, it takes forty minutes to reach the second floor.", page)
-        service_start = page.index('data-notice-id="SERVICE-0001"')
-        service_entry = page[service_start:page.index("</article>", service_start)]
-        self.assertIn('class="entry__attribution">Custodial Services</span>', service_entry)
-        self.assertNotIn("<a ", service_entry)
-        self.assertNotIn("<time ", service_entry)
-        slip_start = page.index('data-notice-id="SLIP-0001"')
-        slip_entry = page[slip_start:page.index("</article>", slip_start)]
-        self.assertNotIn("<a ", slip_entry)
-        self.assertNotIn("<time ", slip_entry)
-        self.assertNotIn("entry__meta", slip_entry)
-        self.assertNotIn("data-annotation-id", slip_entry)
-        self.assertNotIn("laundry-line-doodle.svg", slip_entry)
-        stationery_start = page.index('data-notice-id="SLIP-0002"')
-        stationery_entry = page[stationery_start:page.index("</article>", stationery_start)]
-        self.assertIn("Stationery allocation", stationery_entry)
-        self.assertIn("For a paper or pencil, ask at Reception.", stationery_entry)
-        self.assertIn('data-annotation-id="ANNOTATION-0001" data-target-id="SLIP-0002"', stationery_entry)
-        self.assertIn('src="assets/laundry-line-doodle.svg"', stationery_entry)
-        self.assertIn('alt="A laundry line with three socks; the sock on the right is the smallest."', stationery_entry)
-        self.assertEqual(slip_entry.count('class="entry__tab entry__tab--missing"'), 2)
-        self.assertEqual(slip_entry.count('class="entry__tab entry__tab--remaining"'), 1)
-        first_missing = slip_entry.index("entry__tab--missing")
-        second_missing = slip_entry.index("entry__tab--missing", first_missing + 1)
-        remaining = slip_entry.index("entry__tab--remaining")
-        self.assertLess(first_missing, second_missing)
-        self.assertLess(second_missing, remaining)
-        self.assertIn("The remaining tab reads Mira · Reception.", slip_entry)
-        self.assertNotIn('data-notice-id="MARK-0001"', page)
+        self.assertIn("Please don’t microwave fish in the break room.", page)
+        self.assertIn("My coat hangs in there.", page)
+        self.assertIn("We have received six tangerines.", page)
+        self.assertIn("Would the sender please explain.", page)
+        self.assertIn("Milk!", page)
+        self.assertEqual(page.count('class="entry__tab entry__tab--missing"'), 2)
+        self.assertIn('data-annotation-id="ANNOTATION-0001" data-target-id="SLIP-0002"', page)
         self.assertIn('href="observations/OBS-0013.html"', page)
         self.assertIn('href="reassurance/PR-0001.html"', page)
+        self.assertIn('id="filed-title">Earlier issued records', page)
         self.assertNotIn("Janitor", page)
         self.assertNotIn("reactions", page.lower())
 
@@ -125,7 +140,7 @@ class ActivityBoardTests(unittest.TestCase):
         )
         rendered = BoardParagraphCollector()
         rendered.feed((APP / "activity.html").read_text(encoding="utf-8"))
-        expected = {item["id"]: item["paragraphs"] for item in self.document["notices"] if item["state"] == "published"}
+        expected = {item["id"]: item["paragraphs"] for item in self.document["notices"] if item["state"] in {"published", "filed"}}
         self.assertEqual(rendered.paragraphs, expected)
 
     def test_equal_dates_keep_authored_order_and_long_copy_round_trips(self):
@@ -162,8 +177,8 @@ class ActivityBoardTests(unittest.TestCase):
         self.assertEqual(rendered.paragraphs["SLIP-0191"], ["Second text stays second."])
     def test_static_kind_anchors_keep_the_full_list_and_deep_links(self):
         page = (APP / "activity.html").read_text(encoding="utf-8")
-        self.assertNotIn("<script", page.lower())
-        kinds = tuple(dict.fromkeys(item["kind"] for item in self.document["notices"] if item["state"] == "published"))
+        self.assertIn('src="assets/activity.js" defer', page)
+        kinds = tuple(dict.fromkeys(item["kind"] for item in self.document["notices"] if item["state"] in {"published", "filed"}))
         self.assertIn('href="#activity"', page)
         for kind in kinds:
             self.assertIn(f'href="#kind-{kind}"', page)
@@ -175,7 +190,7 @@ class ActivityBoardTests(unittest.TestCase):
         self.assertTrue(expected_fragments <= set(parsed.ids))
         for item in self.document["notices"]:
             self.assertIn(f'notice-{item["id"]}', parsed.ids)
-        self.assertEqual(len(parsed.paragraphs), sum(item["state"] == "published" for item in self.document["notices"]))
+        self.assertEqual(len(parsed.paragraphs), sum(item["state"] in {"published", "filed"} for item in self.document["notices"]))
         BUILDER["check_local_links"](APP, self.manifest)
 
     def test_empty_collection_has_a_readable_static_empty_state(self):
@@ -198,14 +213,27 @@ class ActivityBoardTests(unittest.TestCase):
         self.assertIn("entry__tabs", page)
     def test_public_projection_omits_internal_provenance_state_and_annotations(self):
         document = copy.deepcopy(self.document)
-        slip = next(item for item in document["notices"] if item["kind"] == "slip")
+        slip = next(item for item in document["notices"] if item["id"] == "SLIP-0001")
         slip["annotations"] = ["PRIVATE-EDITORIAL-ANNOTATION"]
         page = self.render(document)
         self.assertIn("Flatmate wanted. I work nights.", page)
         self.assertNotIn("PRIVATE-EDITORIAL-ANNOTATION", page)
         self.assertNotIn("reports/observations/OBS-0013.md", page)
-        self.assertNotIn("authorized fictional staff copy", page)
-        self.assertNotIn("published", page.lower())
+        self.assertNotIn("approved fictional flatmate request copy", page)
+        archived = next(item for item in document["notices"] if item["id"] == "OBS-0013")
+        reassurance = next(item for item in document["notices"] if item["id"] == "PR-0001")
+        self.assertEqual(archived["paragraphs"], [])
+        self.assertIn("Four bounded primitives, no perceptual promise", page)
+        self.assertIn("Published by: LIMEN Research", page)
+        self.assertIn('href="observations/OBS-0013.html"', page)
+        self.assertNotIn("P-0035 keeps its existing contour controls", page)
+        self.assertEqual(reassurance["paragraphs"], [])
+        self.assertIn("Regarding Alleged Invention of Second Department", page)
+        self.assertIn('href="reassurance/PR-0001.html"', page)
+        self.assertNotIn("We become aware Research's announcement", page)
+        missing_metadata = copy.deepcopy(document)
+        next(item for item in missing_metadata["notices"] if item["id"] == "OBS-0013").pop("record_metadata")
+        self.assert_invalid(missing_metadata)
 
     def test_draft_service_notice_is_valid_but_never_rendered(self):
         service = {
@@ -236,6 +264,22 @@ class ActivityBoardTests(unittest.TestCase):
         self.assertIn("Custodial Services notice", page)
         self.assertIn("Custodial Services", page)
         self.assertIn("Please return the empty trolley to its marked bay.", page)
+
+    def test_notice_images_require_safe_manifested_files_and_alt_text(self):
+        invalid_path = copy.deepcopy(self.document)
+        moggins = next(item for item in invalid_path["notices"] if item["id"] == "SLIP-0003")
+        moggins["image"]["src"] = "../private/photo.jpg"
+        self.assert_invalid(invalid_path)
+
+        invalid_alt = copy.deepcopy(self.document)
+        next(item for item in invalid_alt["notices"] if item["id"] == "SLIP-0003")["image"]["alt"] = " "
+        self.assert_invalid(invalid_alt)
+
+        missing_file = copy.deepcopy(self.document)
+        next(item for item in missing_file["notices"] if item["id"] == "SLIP-0003")["image"]["src"] = "assets/missing-photo.jpg"
+        manifest = set(self.manifest) | {"assets/missing-photo.jpg"}
+        with self.assertRaises(BoardError):
+            BUILDER["validate_document"](missing_file, ROOT, APP, manifest)
 
     def test_markup_is_rendered_as_text_and_bad_fields_dates_and_issuers_fail(self):
         document = copy.deepcopy(self.document)
@@ -357,6 +401,8 @@ class ActivityBoardTests(unittest.TestCase):
                     referenced.add(notice["destination"])
                 if "annotation" in notice:
                     referenced.add(notice["annotation"]["destination"])
+                if "image" in notice:
+                    referenced.add(notice["image"]["src"])
             for relative in sorted(referenced):
                 target = app / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -462,24 +508,25 @@ class ActivityBoardTests(unittest.TestCase):
         self.assertIn("Git-history changes without authored-data changes must not alter Board content.", guidance)
         self.assertNotIn("generated feed", guidance.lower())
         self.assertNotIn("reachable commit count", guidance)
-        self.assertIn("8c95129", guidance)
-        self.assertIn("static kind anchors", guidance)
-        self.assertIn("every notice remains visible without JavaScript", guidance)
-    def test_signed_slip_allows_first_name_or_initials_without_contact_or_link(self):
+        self.assertIn("authored notice wall", guidance)
+        self.assertIn("not a reaction feed", guidance)
+        self.assertIn("Every paper and link remains readable without JavaScript", guidance)
+    def test_flatmate_tabs_keep_two_gaps_and_only_mira_reception(self):
         document = copy.deepcopy(self.document)
-        slip = next(item for item in document["notices"] if item["kind"] == "slip")
-        slip["attribution"] = "Mira"
+        slip = next(item for item in document["notices"] if item["id"] == "SLIP-0001")
+        tabs = slip["tear_off_tabs"]
+        self.assertEqual([tab["state"] for tab in tabs], ["missing", "missing", "remaining", "remaining"])
+        self.assertEqual([tab.get("text") for tab in tabs[2:]], ["Mira", "Reception"])
         page = self.render(document)
-        self.assertIn('class="entry__attribution">Mira</span>', page)
-        self.assertIn("Mira · Reception", page)
+        self.assertEqual(page.count('class="entry__tab entry__tab--missing"'), 2)
+        self.assertEqual(page.count('class="entry__tab entry__tab--remaining"'), 2)
+        self.assertIn("Two hand-cut tabs are missing. The remaining tabs read Mira and Reception.", page)
         self.assertNotIn("mailto:", page)
         self.assertNotIn("tel:", page)
 
-        slip["attribution"] = "M.T."
-        slip["tear_off_tabs"][2]["text"] = "M.T. · Reception"
-        page = self.render(document)
-        self.assertIn('class="entry__attribution">M.T.</span>', page)
-        self.assertIn("M.T. · Reception", page)
+        unsafe_name = copy.deepcopy(document)
+        next(item for item in unsafe_name["notices"] if item["id"] == "SLIP-0001")["tear_off_tabs"][2]["text"] = "Jane"
+        self.assert_invalid(unsafe_name)
 
 
 if __name__ == "__main__":

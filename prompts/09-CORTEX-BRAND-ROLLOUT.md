@@ -40,7 +40,7 @@ This handoff is not evidence that rollout happened and does not by itself author
 
 **Staff rehearsal — editorial exercise only, not history or visitor copy:** the former “standardised entrance” spark may be used only to discuss voice. Never present it as an announcement or evidence that a rollout occurred.
 
-A separate PR may respond after an actual OBS publication, in its own record and voice. It is not automatic. **Awaiting Public Reassurance** means no PR record exists; it does not promise delayed work. Keep the facts and limits complete in any actual Evidence Docket.
+A separate PR may respond after an actual OBS publication, in its own record and voice. It is not automatic. An absent PR is silence, not an assigned task or future work. Keep facts and limits complete in any actual Evidence Docket.
 
 The custodial notes are an existing visitor artifact of eight manually authored entries. Do not append or rewrite a note as part of this rollout. Their in-world “Not for distribution” wording does not make them private source material. Any future note requires separate authorization and must not invent research outcomes or dates.
 

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Issued notices, retained in their authored form.">
-<title>Facility Activity — LIMEN</title>
+<meta name="description" content="Staff notices on the LIMEN corridor board.">
+<title>Staff Notices · LIMEN</title>
 <link rel="stylesheet" href="assets/identity.css">
 <link rel="stylesheet" href="assets/activity.css">
 <link rel="icon" href="assets/limen-impossible-threshold.svg" type="image/svg+xml">
@@ -21,21 +21,29 @@
     <a href="activity.html" aria-current="page">Activity Board</a>
   </nav>
 </header>
-<main>
-  <section class="intro">
-    <p class="eyebrow">Facility notices · Filed publications and desk slips</p>
-    <h1>Notices on file.</h1>
-    <p>Read each notice in its issued form. This register is not a live event feed.</p>
-    <p class="notice">{{board_status}}</p>
-  </section>
-  <nav class="notice-index" aria-label="Browse notice kinds">
-    <a href="#activity">All notices</a>
-{{kind_links}}
-  </nav>
-  <section id="activity" aria-label="Filed notices">
+<main class="board-page">
+  <h1 class="sr-only">Staff notices</h1>
+  <p class="board-intro">Staff notices · All papers and their text appear below.</p>
+  <section class="wall" id="activity" aria-label="Staff notices on a corkboard">
+    <div class="wall__fascia"><img src="assets/limen-impossible-threshold--mono-light.svg" alt=""><span>LIMEN</span><i aria-hidden="true"></i><strong>STAFF NOTICES</strong></div>
+    <div class="wall__papers">
 {{notice_entries}}
+    </div>
+    <div class="wall__ledge" aria-hidden="true"><span></span><b></b></div>
   </section>
+  <div class="corridor-tile-band" aria-hidden="true"></div>
+  <section class="filed-notices" aria-labelledby="filed-title"><h2 id="filed-title">Earlier issued records</h2>{{filed_entries}}</section>
+  <nav class="notice-index" aria-label="Jump to notice type"><a href="#activity">Whole board</a>{{kind_links}}</nav>
+  <section class="reading-tools" aria-label="Notice reading controls">
+    <button type="button" id="step-back" hidden>Step back to the whole board</button>
+    <button type="button" id="large-print" hidden>Large print all notices</button>
+    <button type="button" id="large-print-selected" hidden>Large print selected notice</button>
+    <button type="button" id="grey-bridge" aria-pressed="false" hidden>Join the grey squares</button>
+    <span id="board-status" role="status" aria-live="polite">All paper text appears on this page.</span>
+  </section>
+  <dialog id="large-print-dialog" aria-labelledby="large-print-title"><div class="print-head"><h2 id="large-print-title">Large print · Staff notices</h2><button type="button" id="close-print">Close</button></div><div id="print-content"></div></dialog>
 </main>
-<footer><p><a href="index.html">Return to Reception</a> · <a href="external-reference.html">External Reference / 00</a></p><p>Formal notices remain separate publications.</p></footer>
+<footer><p><a href="index.html">Return to Reception</a> · <a href="external-reference.html">External Reference / 00</a></p><p><a href="archives.html">Earlier issued records in Archives</a></p></footer>
+<script src="assets/activity.js" defer></script>
 </body>
 </html>

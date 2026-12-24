@@ -1,6 +1,6 @@
 # Editorial Continuity — Staff Reference
 
-**Scope:** PER-01, PER-02, PER-03, PER-09. This is the single staff source for voice, continuity, rehearsal, and the PARALLAX hold. It is not a dispatch, evidence record, visitor page, or release receipt; it remains outside `app/` and Pages. Facts below belong to their named source, not to a new story.
+**Scope:** PER-01, PER-02, PER-03, PER-09. This staff source guides voice, continuity, rehearsal, and the PARALLAX hold. Historical records and evidence claims stay source-bound; new characterization is allowed under PER-02. This is not a dispatch, evidence record, visitor page, or release receipt; it remains outside `app/` and Pages.
 
 ## PER-01 — Institutional constitution
 
@@ -12,14 +12,14 @@
 
 **One project break.** For public visitor materials, `EXTERNAL REFERENCE / 00` is the sole deliberate out-of-character project disclosure. Elsewhere, keep the visitor setting intact without hiding facts. Safety, consent, scientific limits, and actual status must always be plain, direct, and adjacent to the relevant interaction. Internal documentation may discuss the project plainly.
 
-**Public reactions and metadata.** Never create automatic or per-commit reactions. Never expose public build metadata, including commit IDs, build IDs, workflow runs, test logs, timestamps, or generated history. A manually authored reaction is still not a formal publication and is never required.
+**Public reactions and metadata.** The Activity Board is an authored notice wall, not a reaction feed. Do not generate automatic, per-commit, paired, or required reactions. Never expose public build metadata, including commit IDs, build IDs, workflow runs, test logs, timestamps, or generated history.
 
 **Language.** Keep identity wording and literal safety controls from `INSTITUTIONAL-STYLE.md`. Slogans and sign-offs are not templates. Keep factual claims evidence-bound, and never imitate copyrighted characters.
 
 ### Decision checklist
 
 1. Is this visitor fiction, plain safety/science, or staff-only editorial material? Keep each in its proper register.
-2. Which actual source supports every factual sentence? Preserve its date, scope, author, and uncertainty; do not infer an event from silence.
+2. Does a factual claim, event, quotation, formal date, identity, or research result have a source? Preserve its scope and uncertainty. Ordinary fictional characterization may be newly authored, but never present it as evidence or a recorded event.
 3. Does the text assign concerns to the right role without making any role omniscient?
 4. Could silence stand instead of a reply, reaction, status marker, or extra record? Prefer silence when no separate need is evidenced.
 5. Does the prose claim to resolve what a visitor perceived? Remove that claim.
@@ -30,7 +30,7 @@
 
 ## PER-02 — Character bibles
 
-The distinctions below separate text-supported characterization from editorial inference. Unknown inner life stays unknown.
+These bibles distinguish established canon from authorized fictional characterization. Read OBS-0004, PR-0001, then published Shift note 004 in sequence; keep their disagreement about a new department versus a second publication stream unresolved. Formal records, dates, quotations, identities, participant accounts, and scientific claims remain evidence-bound. Writers may invent ordinary habits, feelings, relationships, fears, pet theories, frustrations, fondness, and private joys consistent with canon. Do not attribute them to a source, invent an employee biography, or require private writing or personal interludes.
 
 ### LIMEN Research
 
@@ -38,8 +38,8 @@ The distinctions below separate text-supported characterization from editorial i
 - **Notices:** apparatus, source status, methods, and the limits of what was measured. OBS-0003 and OBS-0005 repeatedly separate software qualification and literature review from human perception.
 - **Protects:** participant consent, the evidence boundary, and negative or unmeasured outcomes. These are explicit in OBS-0004 and its docket.
 - **Misread / correction:** “invented another department” is Research’s exuberant headline. PR-0001 narrows the actual change to a second publication stream and independent notice template. Keep the joke; do not assert a new physical office.
-- **Fears, resentments, relationships beyond PR, and private enjoyments:** not established. Do not supply them. The public emotion range is delight tempered by explicit procedural caution, not unrestricted confidence.
-- **Rhythm and silence:** Research may publish without waiting for PR’s prose. It must not imply a response exists before a separate PR record does. No personal schedule, private thought, or off-page activity is evidenced.
+- **Voice in practice:** Research loves a question enough to interrupt lunch to show a control. Convey delight, uncertainty, stubbornness, tenderness, or failure through a concrete question or action, not a slogan or claimed result. Ordinary, consistent fictional traits may be authored without being historical facts.
+- **Rhythm and silence:** Research can publish without waiting for Public Reassurance. Do not infer a response, personal schedule, or historical event from silence.
 
 ### Department of Public Reassurance
 
@@ -48,8 +48,8 @@ The distinctions below separate text-supported characterization from editorial i
 - **Protects:** complete public facts, risks, and uncertainty. It does not erase Research’s record or invent an answer to it.
 - **Misread / correction:** the “invention” is a quoted Research claim, not PR’s finding. PR’s response is specific to OBS-0004; do not turn it into a general rivalry or claim every dispatch requires a notice.
 - **Resentments:** the public copy shows irritation at late notice and excessive exclamation marks. Keep frustration courteous and aimed at process, never at participants.
-- **Fears, private enjoyments, personal relationships, and later resolution of its notice request:** not established. No continuing private grievance or current pending work can be inferred.
-- **Rhythm and silence:** PR-0001 is a separate response dated 2026-12-13. The sources record its request for advance notice but do not record whether that request was later answered. Do not call it currently open or resolved without a later source.
+- **Voice in practice:** Public Reassurance is competent, courteous, protective, and capable of remembering the exact wording it asked to have removed. Give a concern a concrete consequence to prevent; it may approve or say nothing. Avoid generic software-status phrasing and do not make a response compulsory.
+- **Rhythm and silence:** PR-0001 is a separate response dated 2026-12-13. The records do not say whether its request for advance notice was answered. Do not call it currently open or resolved without a later source.
 
 ### Custodial character
 
@@ -58,7 +58,7 @@ The distinctions below separate text-supported characterization from editorial i
 - **Protects, cautiously inferred:** service access, clear passage, and equipment from avoidable mess. Treat this as an editorial reading of notes 002–006, not an explicit motive or safety qualification.
 - **Resentments, documented:** unmeasured desks and wasteful bin ordering (note 004), a bent cart wheel after an invisible spill (note 006), and supply or sign decisions that create more work (notes 001 and 003). Keep resentment practical, not cruel.
 - **Misreads / doubt:** note 003 treats a lack of complaints as uncertain evidence that nobody returned. That is the narrator’s comic guess, not a verified event. Other impossible details remain in-world descriptions, not scientific observations.
-- **Fears, private enjoyments, name, family, and relationships:** not established. Do not invent them. “Personal notes” and “Not for distribution” are visitor-facing, in-world labels; they do not make the page private evidence.
+- **Voice in practice:** The Janitor knows the building through practical work, not science; he wonders why people do things. He may be generous, tired, petty, or proud of a job. Keep his voice ordinary and non-cryptic inside the established custodial writing. Do not add private writing, a new diary entry, a compulsory oddity, prop, or catchphrase; preserve the eight existing notes and the understated existing discovery path.
 - **Rhythm and silence:** the public page displays eight manually authored notes in descending number order, 008–001, with no dates. Do not infer chronology from that order or add off-page history. Note 004 links OBS-0004 and PR-0001; that cross-link does not establish when the note was written.
 
 ## PER-03 — Continuity ledger

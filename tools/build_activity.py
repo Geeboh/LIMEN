@@ -20,7 +20,7 @@ TEMPLATE = ROOT / "tools/activity-board-template.html"
 APP = ROOT / "app"
 OUTPUT = APP / "activity.html"
 MANIFEST = ROOT / "tools/pages-manifest.txt"
-FIELDS = {"id", "kind", "state", "provenance", "heading", "paragraphs", "attribution", "date", "destination", "annotations", "annotation", "tear_off_tabs"}
+FIELDS = {"id", "kind", "state", "provenance", "heading", "paragraphs", "attribution", "date", "destination", "annotations", "annotation", "tear_off_tabs", "image", "display_label", "record_metadata"}
 REQUIRED = {"id", "kind", "state", "provenance", "heading", "paragraphs"}
 ID_PATTERNS = {
     "research": re.compile(r"OBS-\d{4}\Z"),
@@ -118,14 +118,22 @@ def validate_document(document, repo_root=ROOT, app_root=APP, manifest=None):
         if identifier in seen:
             raise BoardError(f"Duplicate Activity Board ID: {identifier}")
         seen.add(identifier)
-        if not isinstance(notice["state"], str) or notice["state"] not in {"published", "draft"}:
+        if not isinstance(notice["state"], str) or notice["state"] not in {"published", "filed", "draft"}:
             raise BoardError(f"{identifier} has an invalid publication state")
         for key in ("provenance", "heading"):
             if not isinstance(notice[key], str) or not notice[key].strip():
                 raise BoardError(f"{identifier} has an empty or invalid {key}")
+        if "display_label" in notice and (kind not in {"slip", "service"} or not isinstance(notice["display_label"], str) or (not notice["display_label"].strip() and identifier not in {"SLIP-0001", "SLIP-0002", "SLIP-0007"})):
+            raise BoardError(f"{identifier} has an invalid visible paper label")
+        if "record_metadata" in notice and (notice["state"] != "filed" or not isinstance(notice["record_metadata"], list) or not notice["record_metadata"] or any(not isinstance(text, str) or not text.strip() for text in notice["record_metadata"])):
+            raise BoardError(f"{identifier} has invalid filed-record metadata")
+        if notice["state"] == "filed" and "record_metadata" not in notice:
+            raise BoardError(f"{identifier} needs exact catalogue metadata")
         paragraphs = notice["paragraphs"]
-        if not isinstance(paragraphs, list) or not paragraphs or any(not isinstance(text, str) or not text.strip() for text in paragraphs):
+        if not isinstance(paragraphs, list) or any(not isinstance(text, str) or not text.strip() for text in paragraphs) or (not paragraphs and notice["state"] != "filed" and identifier != "SLIP-0007"):
             raise BoardError(f"{identifier} needs non-empty paragraph text")
+        if identifier == "SLIP-0007" and (notice["heading"] != "Milk!" or paragraphs):
+            raise BoardError("SLIP-0007 must remain the single-word Milk reminder")
         attribution = notice.get("attribution")
         expected_issuer = ISSUERS.get(kind)
         if expected_issuer and attribution != expected_issuer:
@@ -134,8 +142,8 @@ def validate_document(document, repo_root=ROOT, app_root=APP, manifest=None):
             raise BoardError(f"{identifier} has an invalid attribution")
         if kind == "slip" and attribution is not None and not SLIP_ATTRIBUTION.fullmatch(attribution):
             raise BoardError(f"{identifier} has an invalid first-name or initials attribution")
-        if kind == "slip" and ("destination" in notice or any(CONTACT_DETAIL.search(text) for text in paragraphs)):
-            raise BoardError(f"{identifier} cannot publish contact details or a destination")
+        if kind == "slip" and any(CONTACT_DETAIL.search(text) for text in paragraphs):
+            raise BoardError(f"{identifier} cannot publish contact details")
         if "date" in notice:
             value = notice["date"]
             if not isinstance(value, str):
@@ -152,6 +160,8 @@ def validate_document(document, repo_root=ROOT, app_root=APP, manifest=None):
             raise BoardError(f"{identifier} provenance must identify its Reassurance record")
         if kind in {"research", "reassurance"}:
             checked_file(repo_root, notice["provenance"], "publication provenance")
+        if kind == "slip" and "destination" in notice and (identifier != "SLIP-0004" or notice["destination"] != "experiments/visual-lab.html"):
+            raise BoardError(f"{identifier} has an unsupported destination")
         if "destination" in notice:
             target = safe_relative_path(notice["destination"], "local destination")
             if notice["destination"] not in manifest:
@@ -161,18 +171,23 @@ def validate_document(document, repo_root=ROOT, app_root=APP, manifest=None):
                 raise BoardError(f"{identifier} destination does not match its Research record")
             if kind == "reassurance" and notice["destination"] != f"reassurance/{identifier}.html":
                 raise BoardError(f"{identifier} destination does not match its Reassurance record")
+        if "image" in notice:
+            image = notice["image"]
+            if not isinstance(image, dict) or set(image) != {"src", "alt"} or not isinstance(image["alt"], str) or not image["alt"].strip():
+                raise BoardError(f"{identifier} has an invalid image description")
+            image_path = safe_relative_path(image["src"], "notice image")
+            if image["src"] not in manifest:
+                raise BoardError(f"{identifier} image is not in the Pages manifest")
+            checked_file(app_root, image_path.as_posix(), "notice image")
         if "tear_off_tabs" in notice:
             tabs = notice["tear_off_tabs"]
-            if kind != "slip" or not isinstance(tabs, list) or len(tabs) != 3:
-                raise BoardError(f"{identifier} has unsupported tear-off tab positions")
-            if tabs[0] != {"state": "missing"} or tabs[1] != {"state": "missing"}:
-                raise BoardError(f"{identifier} must retain the two missing tabs at the left")
-            remaining = tabs[2]
-            if not isinstance(remaining, dict) or set(remaining) != {"state", "text"} or remaining["state"] != "remaining" or not isinstance(remaining["text"], str):
-                raise BoardError(f"{identifier} needs one labelled remaining tab")
-            label = re.fullmatch(r"((?:[A-Z][a-z]{1,19}|(?:[A-Z]\.){1,3})) · Reception", remaining["text"])
-            if not label or (attribution is not None and label.group(1) != attribution):
-                raise BoardError(f"{identifier} tab must show only a first name or initials and Reception")
+            if kind != "slip" or not isinstance(tabs, list) or len(tabs) != 4:
+                raise BoardError(f"{identifier} must contain two gaps and two remaining tabs")
+            if tabs[:2] != [{"state": "missing"}, {"state": "missing"}]:
+                raise BoardError(f"{identifier} must retain exactly two missing tabs first")
+            remaining = tabs[2:]
+            if any(not isinstance(tab, dict) or set(tab) != {"state", "text"} or tab["state"] != "remaining" for tab in remaining) or [tab["text"] for tab in remaining] != ["Mira", "Reception"]:
+                raise BoardError(f"{identifier} must show only Mira and Reception on the two remaining tabs")
         if "annotation" in notice:
             annotation = notice["annotation"]
             fields = {"id", "target_id", "kind", "destination", "alt"}
@@ -200,41 +215,53 @@ def html_text(value):
 
 
 def render_entries(notices):
-    published = [notice for notice in notices if notice["state"] == "published"]
-    entries = []
+    entries, filed_entries = [], []
+    rendered = [notice for notice in notices if notice["state"] in {"published", "filed"}]
     seen_kinds = set()
-    for notice in published:
+    for notice in rendered:
         kind = notice["kind"]
         identifier = html_text(notice["id"])
         kind_anchor = f' id="kind-{kind}"' if kind not in seen_kinds else ""
         seen_kinds.add(kind)
-        block = [f'<article id="notice-{identifier}" class="entry entry--{kind}" data-notice-id="{identifier}">']
-        block.append(f'<p class="entry__kind">{LABELS[kind]} · <span>{identifier}</span></p>')
+        archive_class = " entry--filed" if notice["state"] == "filed" else ""
+        block = [f'<article id="notice-{identifier}" class="entry entry--{kind}{archive_class} notice--{identifier.lower()}" data-notice-id="{identifier}">']
+        if notice.get("display_label"):
+            block.append(f'<p class="entry__kind">{html_text(notice["display_label"])}</p>')
+        elif "display_label" not in notice:
+            block.append(f'<p class="entry__kind">{LABELS[kind]} · <span>{identifier}</span></p>')
         metadata = []
-        if "attribution" in notice:
-            metadata.append(f'<span class="entry__attribution">{html_text(notice["attribution"])}</span>')
-        if "date" in notice:
-            value = html_text(notice["date"])
-            metadata.append(f'<time datetime="{value}">{value}</time>')
-        if metadata:
-            block.append(f'<p class="entry__meta">{" · ".join(metadata)}</p>')
+        if "record_metadata" in notice:
+            block.append(f'<p class="entry__meta">{"<br>".join(html_text(text) for text in notice["record_metadata"])}</p>')
+        elif not notice.get("display_label"):
+            if "attribution" in notice:
+                metadata.append(f'<span class="entry__attribution">{html_text(notice["attribution"])}</span>')
+            if "date" in notice:
+                value = html_text(notice["date"])
+                metadata.append(f'<time datetime="{value}">{value}</time>')
+            if metadata:
+                block.append(f'<p class="entry__meta">{" · ".join(metadata)}</p>')
         block.append(f'<h2{kind_anchor}>{html_text(notice["heading"])}</h2>')
-        block.append('<div class="entry__body">')
-        block.extend(f'<p>{html_text(text)}</p>' for text in notice["paragraphs"])
-        block.append("</div>")
+        if notice.get("image"):
+            image = notice["image"]
+            block.append(f'<img class="entry__picture" src="{html_text(image["src"])}" alt="{html_text(image["alt"])}">')
+        if notice["id"] == "SLIP-0004":
+            block.append('<div class="comparison" role="img" aria-label="Two identical grey targets. The left target has a dark surround; the right target has a light surround."><span class="grey-target grey-target--dark"></span><span class="grey-target grey-target--light"></span></div>')
+        if notice["paragraphs"]:
+            block.append('<div class="entry__body">')
+            block.extend(f'<p>{html_text(text)}</p>' for text in notice["paragraphs"])
+            block.append("</div>")
         if notice.get("destination"):
             destination = html_text(notice["destination"])
-            block.append(f'<p class="entry__destination"><a href="{destination}">Read the complete issued record · {identifier}</a></p>')
+            label = "VIS-001 · Read the visual demonstration in context" if notice["id"] == "SLIP-0004" else f"Read the complete issued record · {identifier}"
+            block.append(f'<p class="entry__destination"><a href="{destination}">{label}</a></p>')
         if notice.get("annotation"):
             annotation = notice["annotation"]
-            child_id = html_text(annotation["id"])
-            target_id = html_text(annotation["target_id"])
-            destination = html_text(annotation["destination"])
-            alt = html_text(annotation["alt"])
+            child_id, target_id = html_text(annotation["id"]), html_text(annotation["target_id"])
+            destination, alt = html_text(annotation["destination"]), html_text(annotation["alt"])
             block.append(f'<figure class="entry__annotation" data-annotation-id="{child_id}" data-target-id="{target_id}"><img src="{destination}" alt="{alt}"></figure>')
         if notice.get("tear_off_tabs"):
             tabs = notice["tear_off_tabs"]
-            aria_label = html_text(f"Two hand-cut tabs are missing. The remaining tab reads {tabs[2]['text']}.")
+            aria_label = "Two hand-cut tabs are missing. The remaining tabs read Mira and Reception."
             block.append(f'<div class="entry__tabs" role="img" aria-label="{aria_label}">')
             for tab in tabs:
                 if tab["state"] == "missing":
@@ -243,22 +270,24 @@ def render_entries(notices):
                     block.append(f'<span class="entry__tab entry__tab--remaining" aria-hidden="true">{html_text(tab["text"])}</span>')
             block.append("</div>")
         block.append("</article>")
-        entries.append("\n".join(block))
-    return "\n".join(entries), len(published)
-
+        (filed_entries if notice["state"] == "filed" else entries).append("\n".join(block))
+    return "\n".join(entries), "\n".join(filed_entries), sum(n["state"] == "published" for n in notices)
 def render_kind_links(notices):
-    kinds = dict.fromkeys(notice["kind"] for notice in notices if notice["state"] == "published")
+    kinds = dict.fromkeys(notice["kind"] for notice in notices if notice["state"] in {"published", "filed"})
     return "\n".join(f'<a href="#kind-{kind}">{html_text(LABELS[kind])}</a>' for kind in kinds)
 
 
 def render_page(document, template, repo_root=ROOT, app_root=APP, manifest=None):
     notices = validate_document(document, repo_root, app_root, manifest)
-    if any(template.count(slot) != 1 for slot in ("{{board_status}}", "{{kind_links}}", "{{notice_entries}}")):
-        raise BoardError("Activity Board template needs one status, kind links, and entries slot")
-    entries, count = render_entries(notices)
-    kind_links = render_kind_links(notices)
-    status = f"{count} authored notices on file." if count else "No notices are currently posted."
-    return template.replace("{{board_status}}", html_text(status)).replace("{{kind_links}}", kind_links).replace("{{notice_entries}}", entries)
+    slots = ("{{kind_links}}", "{{notice_entries}}", "{{filed_entries}}")
+    if any(template.count(slot) != 1 for slot in slots):
+        raise BoardError("Activity Board template needs one kind-links, wall, and filed-records slot")
+    entries, filed_entries, count = render_entries(notices)
+    if not count:
+        entries = "<p class=\"empty-state\">No notices are currently posted.</p>"
+    return (template.replace("{{kind_links}}", render_kind_links(notices))
+            .replace("{{notice_entries}}", entries)
+            .replace("{{filed_entries}}", filed_entries))
 
 
 class LinkCollector(HTMLParser):

@@ -7,9 +7,10 @@ This is the shared technical version history. Research Dispatches and Public Rea
 
 ### PER-07/08 · Reception and authored Activity Board (2026-12-24)
 - Replaced Reception’s package/build/deployment commentary with visitor-facing offline/no-tracking wording; retained science, safety, and existing published links/statuses. Removed the repository-material sentence from the PR-0001 HTML digest only; the Markdown source and historical record remain unchanged.
-- Updated the existing OBS-0013 and PR-0001 Board excerpts to distinguish Research’s P-0008 methods priority from Public Reassurance’s advance-notice concern. The authored source remains `data/activity-board.json`; `app/activity.html` was regenerated. The 52-file `tools/pages-manifest.txt` allowlist and its local links validated.
-- Verification: validator passed 0 problems; Python suite ran 54 tests with 1 skipped and no failures; Node passed 34 tests; navigation, both diff checks, and Activity Board check passed. Board check validated 52 Pages files and local links.
-- No OBS/PR, experiment, participant result, device/perceptual qualification, or production publication is claimed. Merge and the post-merge Pages workflow remain pending.
+- Kept OBS-0013 and PR-0001 in the Board’s compact catalogue with their titles, issuers, dates and unchanged direct record links; formal record pages remain unchanged.
+- Verification: validator, 56 Python tests, Node runtime tests, navigation sync, and the 55-file Activity Board check passed.
+### Activity Board wall and reading controls
+- Replaced the notice register with an authored corkboard; added keyboard/touch close reading, selected/all large-print views, and a reversible grey comparison. Static notices remain available without JavaScript.
 
 ### Facility navigation and Visitor Guide (2026-12-23)
 

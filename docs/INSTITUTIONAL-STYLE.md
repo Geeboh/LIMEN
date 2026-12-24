@@ -4,15 +4,15 @@
 
 ## Mandatory identity text (exact wording)
 
-> **LIMEN**  
-> DEPARTMENT OF PERCEPTUAL DISCREPANCIES  
-> **WE BUILD THE PLACES BETWEEN PLACES.**  
+> **LIMEN**\
+> DEPARTMENT OF PERCEPTUAL DISCREPANCIES\
+> **WE BUILD THE PLACES BETWEEN PLACES.**\
 > *Reality is not the medium. The discrepancy is.*
 
 At reception:
 
-> **WELCOME TO LIMEN.**  
-> *You are here.*  
+> **WELCOME TO LIMEN.**\
+> *You are here.*\
 > *We are still determining where that is.*
 
 Do not paraphrase these in banner art or UI labels. The user selected this exact identity. The approved illustration has the wall and signage; text in HTML must remain selectable, readable and accessible.
@@ -59,7 +59,7 @@ These slogans are optional lines, not required identity text, signatures, or rec
 
 The custodian is an unofficial character, not a publisher. Keep the three roles distinct without treating the custodian as a third publishing desk.
 
-**Public-reaction rule:** Reactions are optional; no automatic, per-commit, or paired Research/PR reaction is required. Any authorized manual reaction must be attributed to its role and tied to a verified subject. Do not add a waiting marker because no PR exists. If an older ledger contains **Awaiting Public Reassurance**, it states absence only, not future work. [Editorial Continuity](EDITORIAL-CONTINUITY.md) is the single source of truth for reaction and silence rules.
+**Public-reaction rule:** The Activity Board is an authored notice wall, not a reaction feed. Do not create automatic, per-commit, paired, or assigned public reactions. Silence is valid. Preserve historical issued copy without adding new waiting-status markers.
 **Never use genre labels** such as `— FICTION`, `— FACTUAL ACCOUNT, IN CHARACTER` or `— PLAIN FACTS`. Department identity, bylines and source evidence provide the necessary context. Keep literal safety buttons (**STOP**, **BYPASS**, **RESET**) and unambiguous actual results.
 
 ### Voice examples
@@ -87,9 +87,9 @@ The canonical SVG also supplies the favicon for all active app HTML pages.
 Use the correct publisher byline and a record-specific close. There is no fixed signature or auto-appended slogan. Preserve existing sign-offs as historical text; do not add them to new copy by default.
 ## Unofficial custodian character
 
-The custodial page is publicly accessible, manually authored visitor copy. Its in-world “Not for distribution” label is not a real privacy boundary. Use only the source-supported characterization in [Editorial Continuity](EDITORIAL-CONTINUITY.md); do not invent a name, off-page biography, relationships, motive, or private history. Keep this voice distinct from both publishers and outside scientific evidence.
+The custodial shift notes are public, manually authored visitor copy; their “Not for distribution” label is in-world, not a privacy boundary. Use [Editorial Continuity](EDITORIAL-CONTINUITY.md) for established canon. Writers may add ordinary, consistent fictional habits, feelings, relationships, fears, fondness, or practical frustrations without presenting them as source-backed history. Do not invent employee identities, dates, quotations, or off-page events. Do not add private writing or a new shift note as a required interlude.
 
-Tone: tersely observant, dry, irreverent, sometimes mildly spiteful, not cruel. The humour is rooted in understated contrasts between routine cleaning and physically contradictory facilities. Make an original LIMEN character, not the Scrubs janitor or any other existing character: no borrowed lines, names, signature set pieces, or impersonation. Notes are short personal accounts, not validated scientific findings or official evidence dockets. Real dispatches may inspire cross-links without inventing technical results.
+Tone: tersely observant, dry, irreverent, sometimes mildly spiteful, not cruel. Let humor come from practical work and routine, not cryptic commentary on science. Make an original LIMEN character, not a borrowed voice. Keep existing notes manual and unchanged unless a separate task asks for a specific edit; do not add a compulsory prop, catchphrase, or personal interlude. Real dispatches may inspire direct links, never invented results.
 
 **Easter egg:** Reception's tiny `B-00 / SERVICE ACCESS` footer link opens `app/custodial/closet.html`. The visual ajar door opens `app/custodial/shift-notes.html`. Keep the closet as an understated space, not a spooky portal, and retain keyboard / mobile / reduced-motion accessibility. Do not add the journal to the main navigation. The archive of shift notes may grow manually with new observations; no false background updates or dates.
 
